@@ -436,7 +436,7 @@
             <div class="grid gap-1.5 border-t border-ink-200 pt-5">
               <span class="text-sm font-bold text-ink-950">Production vectors: lockups &amp; favicons</span>
               <p class="max-w-3xl text-sm text-ink-500">
-                Use these SVGs in web and native UI. The favicon for the active product is outlined, and it also drives this page's tab icon and header tile. The wordmark sets <code class="font-mono text-xs">IAM</code> as live text in Plus Jakarta Sans 800, so a machine or PNG export without that font falls back to a system sans until the text is outlined.
+                Use these SVGs in web and native UI. The favicon for the active product is outlined, and it also drives this page's tab icon and header tile. The <code class="font-mono text-xs">IAM</code> lettering is outlined to paths (Plus Jakarta Sans 800, -0.03em tracking), so it renders identically everywhere without the font installed.
               </p>
             </div>
             <div id="logos-container" class="grid gap-3"></div>
@@ -1513,7 +1513,8 @@
       { file: 'iam-favicon-ev', label: 'IAM=EV', note: '#0E2622 base', kind: 'favicon', product: 'ev', w: 64, h: 64 },
       { file: 'iam-favicon-home', label: 'IAM=HOME', note: '#2E211B base', kind: 'favicon', product: 'home', w: 64, h: 64 },
       { file: 'iam-favicon-light', label: 'Light Paper', note: '#FAF7EF base', kind: 'favicon', w: 64, h: 64 }
-    ].map(l => ({ ...l, src: `assets/logos/svg/${l.file}.svg`, scale: l.kind === 'favicon' ? 8 : 6 }));
+    ].map(l => ({ ...l, src: `assets/logos/svg/${l.file}.svg${l.kind === 'lockup' ? '?v=outlined' : ''}`, scale: l.kind === 'favicon' ? 8 : 6 }));
+    // ?v= busts the immutable /assets/* cache: the lockups were re-saved with IAM outlined to paths.
 
     function renderLogos() {
       const p = PRODUCTS[activeProductId];

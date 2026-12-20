@@ -47,5 +47,5 @@
     <circle cx="34" cy="48" r="2.5" fill="#9DB4D6" />
   </g>
   </g>
-  <text x="74" y="45" fill="#FFFFFF" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="38" letter-spacing="-0.03em">IAM</text>
+  <path d="M76.51 45V16.69H82.4V45Z M84.18 45 93.76 16.69H101.59L111.16 45H104.74L102.84 39.22H92.47L90.57 45ZM94.1 34.09H101.21L96.88 20.72H98.47Z M112.95 45V16.69H118.65L129.25 30.75H126.59L136.89 16.69H142.59V45H136.7V23.19L139.06 23.72L128.15 37.78H127.39L116.86 23.72L118.84 23.19V45Z" fill="#FFFFFF" aria-label="IAM"/><!-- "IAM" outlined from Plus Jakarta Sans 800, -0.03em tracking -->
 </svg>

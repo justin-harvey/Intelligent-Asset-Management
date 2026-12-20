@@ -96,9 +96,10 @@ Honest-labeling discipline already in place: pricing, ROI, and financials are ma
    - Every supplied plate and the colorway sheet are JPEG data under `.png` names (checked with
      `file`), which the guide says to avoid. Ask for true lossless PNG/WebP exports and swap
      them in (rename the files when replacing: `/assets/*` is cached as immutable).
-   - The v4 wordmark and stacked-lockup SVGs set `IAM` as live `<text>` in Plus Jakarta Sans,
-     so PNG exports (and any machine without the font) fall back to a system sans. Ask for
-     versions with the text outlined to paths.
+   - The v4 wordmark and stacked-lockup SVGs shipped `IAM` as live `<text>`; it is now outlined
+     to paths here (Plus Jakarta Sans 800 static instance from the OFL variable font, shaped
+     with HarfBuzz, -0.03em tracking, matched to the live-text render within a pixel). If the
+     designer re-exports these files, outline the text again before replacing them.
    - v4 Milestone 3 leftovers: WebP conversion (only worth it from lossless sources), matching
      the registration marks on the Fathom hero plate (an art request), and Open Graph tags
      (skip while the data room is gated and noindex).
