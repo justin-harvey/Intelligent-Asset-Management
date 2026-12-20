@@ -1,4 +1,4 @@
-# Data Room Handoff — Intelligent Asset Lifecycle Orchestration
+# Data Room Handoff — Intelligent Asset Management
 
 Last updated: 2026-10-12 · Repo: github.com/justin-harvey/Intelligent-Asset-Management
 

@@ -1,6 +1,6 @@
 # M3 + M4 — Timing-Weighted Scoring, Entry Point & Acquirer Thesis
 
-**Project:** Intelligent Asset Lifecycle Orchestration · Market Research (see `MARKET-RESEARCH-PLAN.md`)
+**Project:** Intelligent Asset Management · Market Research (see `MARKET-RESEARCH-PLAN.md`)
 **Date:** 2026-10-11 · **Status:** First-pass, live-sourced · Builds on `M1-MACRO-SCAN.md` + `M2-CAUSAL-CASCADES.md`
 
 ---

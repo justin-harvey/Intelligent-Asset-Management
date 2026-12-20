@@ -1,6 +1,6 @@
 # M7 — Synthesis: 5-Year Projection, Acquisition Thesis & Go / No-Go
 
-**Project:** Intelligent Asset Lifecycle Orchestration · Market Research (see `MARKET-RESEARCH-PLAN.md`)
+**Project:** Intelligent Asset Management · Market Research (see `MARKET-RESEARCH-PLAN.md`)
 **Date:** 2026-10-11 · **Status:** Final synthesis · Integrates `M1`–`M6`
 
 > One memo. The whole arc, worked back to the single decision Justin has to make now:

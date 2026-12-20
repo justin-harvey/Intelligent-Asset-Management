@@ -37,7 +37,7 @@
         '<span style="font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1">IAM</span>' +
       '</div>' +
       '<div style="font-family:\'JetBrains Mono\',ui-monospace,SFMono-Regular,monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;font-weight:500;color:#9DB4D6;margin-bottom:10px">Confidential · Data Room</div>' +
-      '<div style="font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.25;margin-bottom:18px">Intelligent Asset Lifecycle Orchestration</div>' +
+      '<div style="font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.25;margin-bottom:18px">Intelligent Asset Management</div>' +
       '<input id="dr-pw" type="password" autocomplete="off" placeholder="Access code" ' +
       'style="width:100%;padding:11px 12px;font:inherit;font-size:15px;border:1px solid #4A515C;border-radius:8px;background:#1b1b1b;color:#fff;outline:none;margin-bottom:10px"/>' +
       '<button type="submit" style="width:100%;padding:11px 12px;font:inherit;font-size:14px;font-weight:700;background:#fff;color:#111;border:none;border-radius:8px;cursor:pointer">Enter</button>' +

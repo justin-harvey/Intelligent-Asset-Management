@@ -1,6 +1,6 @@
 # M1 — Macro Trend & 5-Year Investment-Forecast Scan
 
-**Project:** Intelligent Asset Lifecycle Orchestration · Market Research (see `MARKET-RESEARCH-PLAN.md`)
+**Project:** Intelligent Asset Management · Market Research (see `MARKET-RESEARCH-PLAN.md`)
 **Date:** 2026-10-11 · **Status:** First-pass, live-sourced · **Owner:** Justin
 
 > Purpose: justify demand top-down so it can name the entry point. Each vertical scored on the

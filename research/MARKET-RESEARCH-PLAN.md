@@ -1,4 +1,4 @@
-# Market Research Milestone Project — Intelligent Asset Lifecycle Orchestration
+# Market Research Milestone Project — Intelligent Asset Management
 
 **Status:** M1–M7 complete (desk research closed; M6 live validation is Justin's) · **Owner:** Justin · **Created:** 2026-10-11 · **Recalibrated:** 2026-10-11
 **Source brief:** `/home/nah/Downloads/asset_lifecycle_product_vision_integrated_color.html`

@@ -1,6 +1,6 @@
 # M5 + M6 — Entry-Point Spec, 5-Year Backcast & Validation Gate
 
-**Project:** Intelligent Asset Lifecycle Orchestration · Market Research (see `MARKET-RESEARCH-PLAN.md`)
+**Project:** Intelligent Asset Management · Market Research (see `MARKET-RESEARCH-PLAN.md`)
 **Date:** 2026-10-11 · Builds on `M1`–`M4`
 
 ---

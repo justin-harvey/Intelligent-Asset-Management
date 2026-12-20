@@ -6,7 +6,7 @@
 (function () {
   // "|" entries render as a thin separator between logical groups.
   var pages = [
-    ["index.html", "Asset Lifecycle Orchestration", true],
+    ["index.html", "Intelligent Asset Management", true],
     ["product.html", "Product"],
     ["architecture.html", "Architecture"],
     ["structure.html", "Structure"],

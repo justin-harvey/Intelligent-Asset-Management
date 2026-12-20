@@ -1,6 +1,6 @@
 # M2 — Causal-Cascade Mapping (all 11 verticals)
 
-**Project:** Intelligent Asset Lifecycle Orchestration · Market Research (see `MARKET-RESEARCH-PLAN.md`)
+**Project:** Intelligent Asset Management · Market Research (see `MARKET-RESEARCH-PLAN.md`)
 **Date:** 2026-10-11 · **Status:** First-pass, live-sourced · Builds on `M1-MACRO-SCAN.md`
 
 > Method: for each vertical trace the chain **macro driver → capex → automation installed →

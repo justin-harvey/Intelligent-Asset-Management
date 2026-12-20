@@ -1,4 +1,4 @@
-# Intelligent Asset Lifecycle Orchestration — Data Room
+# Intelligent Asset Management — Data Room
 
 A self-contained static data room for product direction and outreach. No build step —
 every page is plain HTML + one stylesheet. Deploy by pointing Netlify at the repo root.
