@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand — IAM | Intelligent Asset Management</title>
+  <meta name="description" content="IAM umbrella brand reference portal for IAM=HOME, IAM=EV, and IAM=Fathom: amorphous pastel gas-cloud washes, cloud-sampled data-point textures, logos, colors, typography, surfaces, prompts, and production assets." />
+
+  <!-- Data room wiring: shared gate (particle-drift must load first) + shared nav.
+       The shared nav is made non-sticky here so it scrolls away and this page's own
+       sticky #site-header stays pinned without the two overlapping. -->
+  <script src="particle-drift.js"></script>
+  <script src="gate.js"></script>
+  <script src="nav.js"></script>
+  <style>#dr-nav{position:relative!important}</style>
+
+  <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono, Material Symbols Rounded -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'Arial', 'Helvetica', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Inter"', 'Arial', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: {
+              950: '#111111',
+              800: '#222222',
+              700: '#333333',
+              500: '#555555',
+              300: '#BBBBBB',
+              200: '#DDDDDD',
+            },
+            paper: {
+              DEFAULT: '#FFFFFF',
+              field: '#FAFAFA',
+              mist: '#F3F6F9',
+            },
+            status: {
+              emerald: '#2E8B57',
+              emeraldTint: '#F1F8F3',
+              amber: '#E08E0B',
+              amberTint: '#FDF6EC',
+              crimson: '#C0392B',
+              crimsonTint: '#FDF2F2',
+            }
+          },
+          maxWidth: {
+            page: '78rem',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --active-base: #111111;
+      --active-accent: #4B5563;
+      --cloud-1: #D8CCF5;
+      --cloud-2: #B6D4F8;
+      --cloud-3: #F6CEE2;
+      --cloud-4: #C2F0E2;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle 24px technical coordinate grid */
+    .tech-grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 17, 0.038) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.038) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .editorial-h1 {
+      font-family: 'Space Grotesk', 'Inter', Arial, sans-serif;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+    }
+    .editorial-h2 {
+      font-family: 'Space Grotesk', 'Inter', Arial, sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: panelFade 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Drifting CSS nebula blobs for product architecture & example cards */
+    @keyframes driftSlowA {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(18px, -12px) scale(1.12); }
+    }
+    @keyframes driftSlowB {
+      0%, 100% { transform: translate(0px, 0px) scale(1.06); }
+      50% { transform: translate(-16px, 14px) scale(0.94); }
+    }
+    .nebula-a { animation: driftSlowA 14s ease-in-out infinite; }
+    .nebula-b { animation: driftSlowB 18s ease-in-out infinite; }
+
+    /* Plain-language jargon tooltips */
+    body.glossary-on .term {
+      border-bottom: 1px dotted #8AA0B8;
+      cursor: help;
+      position: relative;
+      display: inline;
+    }
+    body.glossary-on .term:hover,
+    body.glossary-on .term:focus {
+      outline: none;
+      border-bottom-color: #111111;
+    }
+    .term::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 8px);
+      width: min(290px, 80vw);
+      background: #111111;
+      color: #FFFFFF;
+      border: 1px solid #444444;
+      padding: 9px 12px;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: 0;
+      text-transform: none;
+      text-align: left;
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.14s ease;
+      z-index: 200;
+      pointer-events: none;
+    }
+    body.glossary-on .term:hover::after,
+    body.glossary-on .term:focus::after,
+    body.glossary-on .term.open::after {
+      opacity: 1;
+      visibility: visible;
+    }
+    body:not(.glossary-on) .term {
+      border-bottom: none;
+      cursor: inherit;
+    }
+  </style>
+</head>
+<body class="glossary-on min-h-screen flex flex-col selection:bg-ink-950 selection:text-paper">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header id="site-header" class="sticky top-0 z-40 border-b border-ink-200 bg-paper/95 backdrop-blur-md px-4 py-2.5 sm:px-6">
+    <div class="mx-auto flex max-w-page items-center justify-between gap-3">
+      <!-- IAM Umbrella Wordmark -->
+      <a href="#top" onclick="switchTab('overview'); window.scrollTo({top:0, behavior:'smooth'}); return false;" aria-label="IAM Umbrella Home" class="shrink-0 flex items-center gap-2.5 rounded-xl p-1 -ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-950">
+        <svg id="header-brand-icon" width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-colors">
+          <rect id="header-icon-bg" x="2" y="2" width="60" height="60" rx="13" fill="#111111"/>
+          <circle id="header-cloud-glow" cx="32" cy="32" r="22" fill="#D8CCF5" fill-opacity="0.22"/>
+          <path d="M18 46L32 18L46 46" stroke="#B6D4F8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 46H46" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.6"/>
+          <circle cx="32" cy="18" r="4.2" fill="#FFFFFF"/>
+          <circle id="header-node-l" cx="18" cy="46" r="4.2" fill="#D8CCF5"/>
+          <circle id="header-node-r" cx="46" cy="46" r="4.2" fill="#C2F0E2"/>
+          <circle cx="32" cy="36" r="3" fill="#F6CEE2"/>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-display text-base font-bold tracking-tight text-ink-950 flex items-center gap-1">
+            <span>IAM</span>
+            <span id="header-subbrand-badge" class="hidden sm:inline-block font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-paper-mist text-ink-700 border border-ink-200">UMBRELLA</span>
+          </span>
+          <span class="font-mono text-[9px] uppercase tracking-[0.13em] text-ink-500 hidden xl:block">Intelligent Asset Management</span>
+        </div>
+      </a>
+
+      <!-- Live Product Switcher Pill Bar -->
+      <div class="hidden md:flex items-center gap-1 rounded-2xl border border-ink-200 bg-paper-field p-1 shadow-sm" role="group" aria-label="Switch active IAM product system">
+        <button type="button" data-product="umbrella" onclick="setActiveProduct('umbrella')" class="prod-btn flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-xs font-semibold transition-all">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:#111111"></span>
+          <span>IAM</span>
+        </button>
+        <button type="button" data-product="home" onclick="setActiveProduct('home')" class="prod-btn flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-xs font-semibold transition-all">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:#2E211B"></span>
+          <span>IAM=HOME</span>
+        </button>
+        <button type="button" data-product="ev" onclick="setActiveProduct('ev')" class="prod-btn flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-xs font-semibold transition-all">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:#0E2622"></span>
+          <span>IAM=EV</span>
+        </button>
+        <button type="button" data-product="fathom" onclick="setActiveProduct('fathom')" class="prod-btn flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-xs font-semibold transition-all">
+          <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:#0C1D30"></span>
+          <span>IAM=Fathom</span>
+        </button>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button id="glossary-toggle-btn" type="button" onclick="toggleGlossary()" title="Toggle plain-language hover definitions on technical terms" class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-ink-200 bg-paper-field px-2.5 py-1.5 text-[11px] font-medium text-ink-700 hover:border-ink-950 transition-colors">
+          <span id="glossary-dot" class="w-2 h-2 rounded-full bg-status-emerald"></span>
+          <span id="glossary-label">Jargon Tips: ON</span>
+        </button>
+
+        <button type="button" onclick="openAccessModal()" class="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold text-paper transition-all shadow-sm hover:opacity-90" style="background: var(--active-base);">
+          <span>Request Access</span>
+          <span class="material-symbols-rounded text-[15px]" style="color: var(--cloud-2);" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Toggle product switcher" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border border-ink-200 text-ink-700 hover:bg-paper-field">
+          <span id="mobile-menu-icon" class="material-symbols-rounded text-[20px]">tune</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Product Switcher Drawer -->
+    <div id="mobile-nav-panel" class="hidden md:hidden pt-2.5 pb-1">
+      <div class="grid grid-cols-2 gap-1.5 rounded-2xl border border-ink-200 bg-paper-field p-2 shadow-sm font-mono text-xs">
+        <button type="button" data-product="umbrella" onclick="setActiveProduct('umbrella'); toggleMobileMenu(false);" class="prod-btn flex items-center gap-2 px-3 py-2 rounded-xl font-semibold">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:#111111"></span><span>IAM</span>
+        </button>
+        <button type="button" data-product="home" onclick="setActiveProduct('home'); toggleMobileMenu(false);" class="prod-btn flex items-center gap-2 px-3 py-2 rounded-xl font-semibold">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:#2E211B"></span><span>IAM=HOME</span>
+        </button>
+        <button type="button" data-product="ev" onclick="setActiveProduct('ev'); toggleMobileMenu(false);" class="prod-btn flex items-center gap-2 px-3 py-2 rounded-xl font-semibold">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:#0E2622"></span><span>IAM=EV</span>
+        </button>
+        <button type="button" data-product="fathom" onclick="setActiveProduct('fathom'); toggleMobileMenu(false);" class="prod-btn flex items-center gap-2 px-3 py-2 rounded-xl font-semibold">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:#0C1D30"></span><span>IAM=Fathom</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SHELL ==================== -->
+  <div id="top" class="relative flex-1">
+    <div aria-hidden="true" class="tech-grid-overlay pointer-events-none absolute inset-0"></div>
+
+    <div class="relative mx-auto max-w-page px-4 sm:px-6">
+
+      <!-- ==================== 6-TAB SUB-NAVIGATION PILL BAR ==================== -->
+      <div class="pt-6 lg:pt-8 flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label="Brand sections" class="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border border-ink-200 bg-paper-field p-1 shadow-sm">
+          <button type="button" data-tab="overview" onclick="switchTab('overview')" class="tab-btn shrink-0 rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all">Overview</button>
+          <button type="button" data-tab="color" onclick="switchTab('color')" class="tab-btn shrink-0 rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all">Color</button>
+          <button type="button" data-tab="type" onclick="switchTab('type')" class="tab-btn shrink-0 rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all">Type</button>
+          <button type="button" data-tab="surface" onclick="switchTab('surface')" class="tab-btn shrink-0 rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all">Surface</button>
+          <button type="button" data-tab="prompts" onclick="switchTab('prompts')" class="tab-btn shrink-0 rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all">Prompts</button>
+          <button type="button" data-tab="examples" onclick="switchTab('examples')" class="tab-btn shrink-0 rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all">Examples</button>
+        </nav>
+
+        <!-- Active Cloud Telemetry Indicator -->
+        <div class="hidden lg:flex items-center gap-2 rounded-2xl border border-ink-200 bg-paper px-3.5 py-2 font-mono text-[11px] text-ink-700 shadow-sm">
+          <span class="text-ink-500">ACTIVE CLOUD PALETTE:</span>
+          <span id="subnav-cloud-dots" class="flex items-center gap-1"></span>
+        </div>
+      </div>
+
+      <main class="pb-20 lg:pb-28">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: OVERVIEW                                                     -->
+        <!-- =================================================================== -->
+        <div id="panel-overview" class="tab-panel active space-y-14 lg:space-y-16 pt-6">
+
+          <!-- FULL-BLEED ATMOSPHERIC HERO CARD (Live Gas Clouds + Cloud-Sampled Data Points) -->
+          <section id="hero-card" class="relative overflow-hidden rounded-3xl border border-black/15 p-7 sm:p-12 text-paper shadow-xl transition-colors duration-500" style="background-color: var(--active-base);">
+            <canvas id="hero-canvas" class="absolute inset-0 w-full h-full block" aria-hidden="true"></canvas>
+            <div class="relative z-10 pointer-events-none grid gap-5 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.15em]">
+                <span id="hero-eyebrow" class="px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-sm border border-white/15" style="color: var(--cloud-2);">IAM UMBRELLA · ASSET LIFECYCLE ORCHESTRATION</span>
+                <span id="hero-base-chip" class="px-2.5 py-1 rounded-lg bg-black/25 backdrop-blur-sm border border-white/10 text-white/80">BASE #111111</span>
+              </div>
+              <h1 id="hero-title" class="editorial-h1 text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-white">IAM visual language.</h1>
+              <p id="hero-thesis" class="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
+                Umbrella brand system for AI-native Asset Lifecycle Orchestration. Crisp editorial proof and data-driven telemetry points float over amorphous pastel gas-cloud washes—where every product’s data nodes sample their color directly from its atmospheric cloud palette.
+              </p>
+              <div id="hero-badges" class="pt-1 flex flex-wrap items-center gap-2 font-mono text-[11px]"></div>
+            </div>
+          </section>
+
+          <!-- BRAND ARCHITECTURE GRID (4 Interactive Product Cards) -->
+          <section id="overview-architecture" class="grid gap-6">
+            <div class="grid gap-1.5 border-t border-ink-200 pt-5">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Brand architecture</p>
+              <h2 class="editorial-h2 text-2xl sm:text-3xl font-bold text-ink-950">One umbrella, four atmospheric base worlds.</h2>
+              <p class="max-w-3xl text-sm text-ink-500">
+                Select any product below to switch the live portal’s base color, drifting pastel gas-cloud wash, particle-drift data textures, and logo exports.
+              </p>
+            </div>
+            <div id="architecture-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+          </section>
+
+          <!-- 3 DESIGN PRINCIPLES STRIP -->
+          <section class="grid border-y-2 border-ink-950 sm:grid-cols-3 bg-paper">
+            <div class="grid gap-1.5 py-5 sm:pr-5">
+              <span class="font-mono text-xs font-bold text-ink-500">01</span>
+              <span class="text-sm font-bold text-ink-950">Atmospheric Calm, Clinical Proof</span>
+              <p class="text-xs text-ink-500 leading-relaxed">Dreamy, slow-drifting pastel gas clouds soften deep operational bases while tight grotesque type and NEVI/MTTR metrics deliver hard proof.</p>
+            </div>
+            <div class="grid gap-1.5 py-5 border-t border-ink-200 sm:border-t-0 sm:border-l sm:px-5">
+              <span class="font-mono text-xs font-bold text-ink-500">02</span>
+              <span class="text-sm font-bold text-ink-950">Cloud-Derived Data Textures</span>
+              <p class="text-xs text-ink-500 leading-relaxed">Data points, proximity telemetry links, and coordinate dot-matrices never use arbitrary neons—they sample directly from the active gas cloud stops.</p>
+            </div>
+            <div class="grid gap-1.5 py-5 border-t border-ink-200 sm:border-t-0 sm:border-l sm:pl-5">
+              <span class="font-mono text-xs font-bold text-ink-500">03</span>
+              <span class="text-sm font-bold text-ink-950">One Umbrella, Distinct Base Worlds</span>
+              <p class="text-xs text-ink-500 leading-relaxed">IAM owns Obsidian Ink. IAM=HOME, IAM=EV, and IAM=Fathom each anchor to a domain-native dark base paired with the <code class="font-mono text-[11px] font-bold">=</code> operator.</p>
+            </div>
+          </section>
+
+          <!-- PROTECTED LOGOS & WORKING EXPORTERS -->
+          <section id="overview-logos" class="grid gap-6 scroll-mt-24 border-t border-ink-200 pt-8">
+            <div class="grid gap-1.5">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Protected source marks</p>
+              <h2 class="editorial-h2 text-2xl sm:text-3xl font-bold text-ink-950">Logos &amp; live client-side exporters</h2>
+              <p class="max-w-3xl text-sm text-ink-500">
+                All four lockups adapt dynamically to the active product (<strong id="logos-active-name" class="text-ink-950">IAM Umbrella</strong>). Export working SVG, PNG, and JPG files directly in the browser with automatic dark-base inversion.
+              </p>
+            </div>
+            <div id="logos-container" class="grid gap-6"></div>
+          </section>
+
+          <!-- 5-CATEGORY PRODUCTION ASSET BANK -->
+          <section id="overview-assets" class="grid gap-6 scroll-mt-24 border-t border-ink-200 pt-8">
+            <div class="grid gap-1.5">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Downloadable asset bank</p>
+              <h2 class="editorial-h2 text-2xl sm:text-3xl font-bold text-ink-950">Production-ready visuals</h2>
+              <p class="max-w-3xl text-sm text-ink-500">
+                Five runtime categories combining amorphous pastel gas-cloud washes, cloud-tinted data-point textures, infrastructure scenes, square contextual washes, and SLA proof stamps.
+              </p>
+            </div>
+            <div id="asset-bank-grid" class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5"></div>
+          </section>
+
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: COLOR                                                        -->
+        <!-- =================================================================== -->
+        <div id="panel-color" class="tab-panel space-y-12 pt-6">
+          <section class="grid gap-2.5 border-b-2 border-ink-950 pb-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Color coupling architecture</p>
+            <h2 class="editorial-h1 text-3xl sm:text-4xl font-bold text-ink-950">Base Color → Pastel Gas Clouds → Data-Point Textures.</h2>
+            <p class="max-w-3xl text-sm sm:text-base text-ink-500">
+              Every IAM product follows a strict 3-stage color coupling rule. Click any swatch to copy its HEX code.
+            </p>
+          </section>
+
+          <div id="color-systems-container" class="space-y-10"></div>
+
+          <!-- Shared Operational Status Colors -->
+          <section class="space-y-4 border-t border-ink-200 pt-8">
+            <div>
+              <h3 class="editorial-h2 text-xl font-bold text-ink-950">Shared Operational Status Ramp</h3>
+              <p class="text-xs text-ink-500">Reserved strictly for live hardware health, NEVI compliance thresholds, and dispatch alerts across all four brands.</p>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-3">
+              <button type="button" onclick="copyHex('#2E8B57')" class="text-left rounded-2xl border border-ink-200 bg-paper p-3 hover:border-ink-950 transition-all flex items-center gap-3.5">
+                <span class="w-12 h-12 rounded-xl shrink-0" style="background:#2E8B57"></span>
+                <div>
+                  <span class="block text-sm font-bold text-ink-950">Healthy / Win</span>
+                  <span class="block font-mono text-xs text-ink-700">#2E8B57</span>
+                  <span class="block text-[11px] text-ink-500">NEVI &gt;97% nominal, verified SLA</span>
+                </div>
+              </button>
+              <button type="button" onclick="copyHex('#E08E0B')" class="text-left rounded-2xl border border-ink-200 bg-paper p-3 hover:border-ink-950 transition-all flex items-center gap-3.5">
+                <span class="w-12 h-12 rounded-xl shrink-0" style="background:#E08E0B"></span>
+                <div>
+                  <span class="block text-sm font-bold text-ink-950">Warning / Mid</span>
+                  <span class="block font-mono text-xs text-ink-700">#E08E0B</span>
+                  <span class="block text-[11px] text-ink-500">Active dispatch, scheduled PM</span>
+                </div>
+              </button>
+              <button type="button" onclick="copyHex('#C0392B')" class="text-left rounded-2xl border border-ink-200 bg-paper p-3 hover:border-ink-950 transition-all flex items-center gap-3.5">
+                <span class="w-12 h-12 rounded-xl shrink-0" style="background:#C0392B"></span>
+                <div>
+                  <span class="block text-sm font-bold text-ink-950">Critical / Out</span>
+                  <span class="block font-mono text-xs text-ink-700">#C0392B</span>
+                  <span class="block text-[11px] text-ink-500">OCPP fault, out-of-SLA alert</span>
+                </div>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: TYPE                                                         -->
+        <!-- =================================================================== -->
+        <div id="panel-type" class="tab-panel space-y-10 pt-6">
+          <section class="grid gap-2.5 border-b-2 border-ink-950 pb-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Typography &amp; operator syntax</p>
+            <h2 class="editorial-h1 text-3xl sm:text-4xl font-bold text-ink-950">Grotesque authority meets monospace telemetry.</h2>
+            <p class="max-w-3xl text-sm sm:text-base text-ink-500">
+              Space Grotesk and Inter anchor editorial headlines with tight negative tracking (<code class="font-mono text-xs">-0.035em</code>). JetBrains Mono powers tabular telemetry and the <code class="font-mono text-xs font-bold">=</code> sub-brand operator (<code class="font-mono text-xs">IAM=HOME</code>, <code class="font-mono text-xs">IAM=EV</code>, <code class="font-mono text-xs">IAM=Fathom</code>).
+            </p>
+          </section>
+
+          <!-- Sub-Brand Operator Syntax Showcase -->
+          <section class="grid gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl border border-ink-200 bg-paper-field p-5 space-y-1.5">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Residential / DER</span>
+              <p class="font-display text-2xl font-bold tracking-tight text-ink-950">IAM<span class="font-mono font-normal px-0.5" style="color:#B85D3B">=</span>HOME</p>
+              <p class="text-xs text-ink-500">No spaces around <code class="font-mono">=</code>. Operator tinted with accent base.</p>
+            </div>
+            <div class="rounded-2xl border border-ink-200 bg-paper-field p-5 space-y-1.5">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-ink-500">EV Charging Networks</span>
+              <p class="font-display text-2xl font-bold tracking-tight text-ink-950">IAM<span class="font-mono font-normal px-0.5" style="color:#1C7C64">=</span>EV</p>
+              <p class="text-xs text-ink-500">All-caps product suffix for acronym domains (EV, HOME).</p>
+            </div>
+            <div class="rounded-2xl border border-ink-200 bg-paper-field p-5 space-y-1.5">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Maritime &amp; Ports</span>
+              <p class="font-display text-2xl font-bold tracking-tight text-ink-950">IAM<span class="font-mono font-normal px-0.5" style="color:#1B4F7A">=</span>Fathom</p>
+              <p class="text-xs text-ink-500">Title-case suffix for named vertical platforms.</p>
+            </div>
+          </section>
+
+          <!-- Interactive Live Type Tester -->
+          <section class="rounded-2xl border border-ink-200 bg-paper-field p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="type-tester-input" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-500">Live Type Specimen — Edit operational copy</label>
+              <button type="button" onclick="resetTypeTester()" class="font-mono text-[11px] text-ink-500 hover:text-ink-950 underline">Reset</button>
+            </div>
+            <input id="type-tester-input" type="text" value="Orchestrate every DCFC charger, RTG crane, and DER battery from one telemetry layer." oninput="updateTypeTester(this.value)" class="w-full rounded-xl border border-ink-200 bg-paper px-4 py-2.5 text-sm text-ink-950 focus:outline-none focus:ring-2 focus:ring-ink-950" />
+            <div class="grid gap-3 pt-2 border-t border-ink-200">
+              <p id="type-preview-h1" class="editorial-h1 text-2xl sm:text-4xl font-bold text-ink-950">Orchestrate every DCFC charger, RTG crane, and DER battery from one telemetry layer.</p>
+              <p id="type-preview-mono" class="font-mono text-xs sm:text-sm text-ink-700 bg-paper px-3 py-1.5 rounded-lg border border-ink-200 inline-block w-fit">Orchestrate every DCFC charger, RTG crane, and DER battery from one telemetry layer.</p>
+            </div>
+          </section>
+
+          <!-- Type Scale Ladder -->
+          <section class="divide-y divide-ink-200 rounded-2xl border border-ink-200 bg-paper overflow-hidden">
+            <div class="p-5 grid gap-2 sm:grid-cols-[13rem_1fr] sm:items-baseline">
+              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Eyebrow</strong>JetBrains Mono · 11px</div>
+              <p class="font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-ink-950">IAM=EV // NEVI COMPLIANCE TELEMETRY</p>
+            </div>
+            <div class="p-5 grid gap-2 sm:grid-cols-[13rem_1fr] sm:items-baseline">
+              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Display H1</strong>Space Grotesk · 48px</div>
+              <p class="editorial-h1 text-3xl sm:text-4xl font-bold text-ink-950">Uptime is now the law.</p>
+            </div>
+            <div class="p-5 grid gap-2 sm:grid-cols-[13rem_1fr] sm:items-baseline">
+              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Section H2</strong>Space Grotesk · 28px</div>
+              <p class="editorial-h2 text-2xl font-bold text-ink-950">From raw OCPP fault to closed work order.</p>
+            </div>
+            <div class="p-5 grid gap-2 sm:grid-cols-[13rem_1fr] sm:items-baseline">
+              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Body Editorial</strong>Inter · 15px / 1.6</div>
+              <p class="text-sm text-ink-700 leading-relaxed">IAM sits above the CPMS to turn raw equipment alerts into dispatched technicians. Our flipped data play proves asset reliability so operators lower their cost of capital.</p>
+            </div>
+            <div class="p-5 grid gap-2 sm:grid-cols-[13rem_1fr] sm:items-baseline">
+              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Telemetry Mono</strong>JetBrains Mono · 12.5px</div>
+              <p class="font-mono text-xs text-ink-950 bg-paper-field border border-ink-200 px-3 py-1.5 rounded-lg inline-block">BERTH_04 // RTG-12 // MTTR: 2.9h // SMRP_SCORE: 96.4 // STATUS: NOMINAL</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: SURFACE (Interactive Gas Cloud & Data-Point Lab)             -->
+        <!-- =================================================================== -->
+        <div id="panel-surface" class="tab-panel space-y-10 pt-6">
+          <section class="grid gap-2.5 border-b-2 border-ink-950 pb-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Atmospheric surface engine</p>
+            <h2 class="editorial-h1 text-3xl sm:text-4xl font-bold text-ink-950">Gas Cloud &amp; Data-Point Lab.</h2>
+            <p class="max-w-3xl text-sm sm:text-base text-ink-500">
+              Tune the live two-layer canvas below. Notice how every floating data point and proximity telemetry line dynamically samples its color from the nearest drifting pastel gas cloud.
+            </p>
+          </section>
+
+          <!-- LIVE PLAYGROUND -->
+          <section class="rounded-3xl border border-ink-950 overflow-hidden shadow-xl transition-colors duration-500" style="background-color: var(--active-base);">
+            <div class="relative h-80 sm:h-96 w-full border-b border-white/10">
+              <canvas id="lab-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+              <div class="relative z-10 pointer-events-none p-6 flex flex-col justify-between h-full text-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                  <span id="lab-preset-label" class="uppercase tracking-widest font-semibold px-2.5 py-1 rounded-lg bg-black/30 backdrop-blur-sm border border-white/15">IAM UMBRELLA · LIVE ENGINE</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-black/30 backdrop-blur-sm border border-white/10 text-white/80">MOVE POINTER TO LINK DATA NODES</span>
+                </div>
+                <div class="max-w-md rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-4">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-white/70">Frosted Glass Telemetry Overlay</p>
+                  <p class="text-sm font-semibold text-white mt-0.5">Cloud-sampled nodes adapt instantaneously to the active base world.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="bg-paper p-5 sm:p-6 space-y-5">
+              <!-- Product Presets -->
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ink-200 pb-4">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-500">Product Preset</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="setActiveProduct('umbrella')" class="lab-preset-btn px-3 py-1.5 rounded-xl border border-ink-200 font-mono text-xs font-semibold hover:border-ink-950">IAM</button>
+                  <button type="button" onclick="setActiveProduct('home')" class="lab-preset-btn px-3 py-1.5 rounded-xl border border-ink-200 font-mono text-xs font-semibold hover:border-ink-950">IAM=HOME</button>
+                  <button type="button" onclick="setActiveProduct('ev')" class="lab-preset-btn px-3 py-1.5 rounded-xl border border-ink-200 font-mono text-xs font-semibold hover:border-ink-950">IAM=EV</button>
+                  <button type="button" onclick="setActiveProduct('fathom')" class="lab-preset-btn px-3 py-1.5 rounded-xl border border-ink-200 font-mono text-xs font-semibold hover:border-ink-950">IAM=Fathom</button>
+                </div>
+              </div>
+
+              <!-- Sliders + Grid Toggle -->
+              <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 font-mono text-xs items-center">
+                <label class="grid gap-1.5">
+                  <span class="flex justify-between text-ink-700"><span>Cloud Drift</span><strong id="val-cloud-speed">35</strong></span>
+                  <input id="ctrl-cloud-speed" type="range" min="0" max="100" value="35" oninput="syncLabControls()" class="accent-ink-950 cursor-pointer" />
+                </label>
+                <label class="grid gap-1.5">
+                  <span class="flex justify-between text-ink-700"><span>Cloud Diffusion</span><strong id="val-cloud-soft">65</strong></span>
+                  <input id="ctrl-cloud-soft" type="range" min="25" max="100" value="65" oninput="syncLabControls()" class="accent-ink-950 cursor-pointer" />
+                </label>
+                <label class="grid gap-1.5">
+                  <span class="flex justify-between text-ink-700"><span>Data Density</span><strong id="val-density">110</strong></span>
+                  <input id="ctrl-density" type="range" min="30" max="160" value="110" oninput="syncLabControls()" class="accent-ink-950 cursor-pointer" />
+                </label>
+                <label class="grid gap-1.5">
+                  <span class="flex justify-between text-ink-700"><span>Link Distance</span><strong id="val-link">120</strong></span>
+                  <input id="ctrl-link" type="range" min="50" max="200" value="120" oninput="syncLabControls()" class="accent-ink-950 cursor-pointer" />
+                </label>
+                <label class="flex items-center justify-between gap-2 rounded-xl border border-ink-200 bg-paper-field px-3 py-2.5 cursor-pointer">
+                  <span class="text-ink-950 font-semibold">Grid Overlay</span>
+                  <input id="ctrl-grid" type="checkbox" checked onchange="syncLabControls()" class="w-4 h-4 accent-ink-950 cursor-pointer" />
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Surface Depth Cards -->
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-2xl border-2 border-ink-950 bg-paper p-5 space-y-2">
+              <span class="font-mono text-[10px] font-bold uppercase text-ink-500">01 · Editorial Paper</span>
+              <h3 class="text-base font-bold text-ink-950">Pure Proof Sheet</h3>
+              <p class="text-xs text-ink-500">Crisp #FFFFFF with 2px #111111 rules for data-room tables, specs, and executive briefs.</p>
+            </div>
+            <div class="rounded-2xl border border-ink-200 bg-paper-field p-5 space-y-2">
+              <span class="font-mono text-[10px] font-bold uppercase text-ink-500">02 · Technical Field</span>
+              <h3 class="text-base font-bold text-ink-950">Coordinate Grid Card</h3>
+              <p class="text-xs text-ink-500">Off-white #FAFAFA with hairline borders for logo boxes, swatches, and asset tiles.</p>
+            </div>
+            <div class="rounded-2xl border border-black/20 p-5 text-white space-y-2 relative overflow-hidden" style="background: var(--active-base);">
+              <div class="pointer-events-none absolute -top-8 -right-8 w-28 h-28 rounded-full blur-2xl opacity-50" style="background: var(--cloud-1);"></div>
+              <span class="relative font-mono text-[10px] font-bold uppercase text-white/70">03 · Base Atmospheric</span>
+              <h3 class="relative text-base font-bold">Product Base + Wash</h3>
+              <p class="relative text-xs text-white/80">Deep domain base illuminated by drifting pastel gas clouds and sampled data points.</p>
+            </div>
+            <div class="rounded-2xl p-5 text-white space-y-2 relative overflow-hidden" style="background: var(--active-base);">
+              <div class="pointer-events-none absolute -bottom-8 -left-8 w-32 h-32 rounded-full blur-2xl opacity-55" style="background: var(--cloud-2);"></div>
+              <div class="relative rounded-xl bg-white/12 backdrop-blur-md border border-white/20 p-3.5 space-y-1">
+                <span class="font-mono text-[10px] font-bold uppercase text-white/80">04 · Frosted Telemetry</span>
+                <p class="text-xs text-white/90">Translucent glass panels float cleanly over active nebulae without muddying contrast.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 5: PROMPTS                                                      -->
+        <!-- =================================================================== -->
+        <div id="panel-prompts" class="tab-panel space-y-10 pt-6">
+          <section class="grid gap-2.5 border-b-2 border-ink-950 pb-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">AI Art-Direction Rules</p>
+            <h2 class="editorial-h1 text-3xl sm:text-4xl font-bold text-ink-950">Copy-ready generation prompts.</h2>
+            <p class="max-w-3xl text-sm sm:text-base text-ink-500">
+              Each prompt encodes the exact base color, amorphous pastel gas-cloud palette, and cloud-sampled data-point texture rules for consistent visual generation.
+            </p>
+          </section>
+          <div id="prompts-container" class="grid gap-5"></div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- TAB 6: EXAMPLES                                                     -->
+        <!-- =================================================================== -->
+        <div id="panel-examples" class="tab-panel space-y-10 pt-6">
+          <section class="grid gap-2.5 border-b-2 border-ink-950 pb-6">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Product UI Compositions</p>
+            <h2 class="editorial-h1 text-3xl sm:text-4xl font-bold text-ink-950">Three sub-brands in live operational panels.</h2>
+            <p class="max-w-3xl text-sm sm:text-base text-ink-500">
+              Realistic telemetry cards demonstrating how IAM=EV, IAM=Fathom, and IAM=HOME combine their distinct dark base, drifting pastel gas-cloud washes, and cloud-colored data points.
+            </p>
+          </section>
+
+          <div class="grid gap-6">
+            <!-- EXAMPLE 1: IAM=EV -->
+            <article class="relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-xl" style="background:#0E2622;">
+              <div class="nebula-a pointer-events-none absolute -top-16 -right-12 w-72 h-72 rounded-full blur-3xl opacity-35" style="background:#B4F4DC;"></div>
+              <div class="nebula-b pointer-events-none absolute -bottom-20 left-1/3 w-80 h-80 rounded-full blur-3xl opacity-30" style="background:#B5DFFF;"></div>
+              <div class="relative z-10 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                    <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 font-bold" style="color:#B4F4DC;">IAM=EV</span>
+                    <span class="text-white/70">DEEP VOLT PINE #0E2622</span>
+                    <span class="px-2 py-0.5 rounded bg-status-emerald/30 border border-status-emerald text-[#B4F4DC]">NEVI 97.9% COMPLIANT</span>
+                  </div>
+                  <h3 class="editorial-h2 text-2xl sm:text-3xl font-bold">I-95 Corridor DCFC Plaza · OCPP Dispatch</h3>
+                  <p class="text-sm text-white/80 leading-relaxed">
+                    CPMS flagged <code class="font-mono text-[#E3F7B2]">ConnectorLockFailure</code> on 350kW Bay 02. IAM=EV auto-dispatched a certified tech with OEM part #CL-88, closing the work order in 3.2 hrs.
+                  </p>
+                  <div class="grid grid-cols-3 gap-3 font-mono">
+                    <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
+                      <span class="text-[10px] text-white/65 block">MTTR</span>
+                      <strong class="text-lg" style="color:#B4F4DC;">3.2h</strong>
+                    </div>
+                    <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
+                      <span class="text-[10px] text-white/65 block">NEVI UPTIME</span>
+                      <strong class="text-lg" style="color:#B5DFFF;">97.9%</strong>
+                    </div>
+                    <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
+                      <span class="text-[10px] text-white/65 block">ACTIVE CPOs</span>
+                      <strong class="text-lg" style="color:#E3F7B2;">142</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-2xl bg-black/25 backdrop-blur-md border border-white/15 p-5 space-y-3 font-mono text-xs">
+                  <div class="flex justify-between text-white/70"><span>ORCHESTRATION LOOP</span><span style="color:#D4CEFF;">OCPP 2.0.1</span></div>
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 border-l-2 border-[#B4F4DC]"><span>01 DETECT · Fault Ingested</span><span class="text-white/60">08:14</span></div>
+                    <div class="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 border-l-2 border-[#B5DFFF]"><span>02 DISPATCH · Van Routed</span><span class="text-white/60">08:19</span></div>
+                    <div class="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 border-l-2 border-[#E3F7B2]"><span>03 CLOSE · SLA Attested</span><span class="text-white/60">11:26</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- EXAMPLE 2: IAM=Fathom -->
+            <article class="relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-xl" style="background:#0C1D30;">
+              <div class="nebula-a pointer-events-none absolute -top-16 left-1/4 w-72 h-72 rounded-full blur-3xl opacity-35" style="background:#B3ECEA;"></div>
+              <div class="nebula-b pointer-events-none absolute -bottom-16 -right-10 w-80 h-80 rounded-full blur-3xl opacity-30" style="background:#C7C9F9;"></div>
+              <div class="relative z-10 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                    <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 font-bold" style="color:#B3ECEA;">IAM=Fathom</span>
+                    <span class="text-white/70">ABYSSAL HARBOR NAVY #0C1D30</span>
+                    <span class="px-2 py-0.5 rounded bg-white/10 border border-white/20 text-[#C7C9F9]">BERTH 04 READY</span>
+                  </div>
+                  <h3 class="editorial-h2 text-2xl sm:text-3xl font-bold">Port Terminal Berth 04 · RTG &amp; AGV Fleet</h3>
+                  <p class="text-sm text-white/80 leading-relaxed">
+                    Cross-OEM telemetry across 18 Rubber-Tyred Gantry (RTG) cranes and 44 Automated Guided Vehicles (AGV). Predictive hoist-brake servicing scheduled before vessel arrival.
+                  </p>
+                  <div class="grid grid-cols-3 gap-3 font-mono">
+                    <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
+                      <span class="text-[10px] text-white/65 block">CRANE AVAIL</span>
+                      <strong class="text-lg" style="color:#B3ECEA;">99.1%</strong>
+                    </div>
+                    <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
+                      <span class="text-[10px] text-white/65 block">AGV FLEET</span>
+                      <strong class="text-lg" style="color:#B6D8FA;">44/44</strong>
+                    </div>
+                    <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
+                      <span class="text-[10px] text-white/65 block">SMRP INDEX</span>
+                      <strong class="text-lg" style="color:#F7C5CE;">95.8</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-2xl bg-black/25 backdrop-blur-md border border-white/15 p-5 space-y-3 font-mono text-xs">
+                  <div class="flex justify-between text-white/70"><span>YARD TELEMETRY</span><span style="color:#B3ECEA;">LIVE</span></div>
+                  <div class="space-y-2">
+                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>QUAY-01 · Spreader Lock</span><span style="color:#B3ECEA;">NOMINAL</span></div>
+                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>RTG-09 · Hydraulic Temp</span><span style="color:#F7C5CE;">PM QUEUED</span></div>
+                    <div class="flex justify-between py-1.5"><span>AGV-22 · Battery Swap</span><span style="color:#B6D8FA;">88% SOC</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- EXAMPLE 3: IAM=HOME -->
+            <article class="relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-xl" style="background:#2E211B;">
+              <div class="nebula-a pointer-events-none absolute -top-16 -right-12 w-72 h-72 rounded-full blur-3xl opacity-35" style="background:#FCD4BC;"></div>
+              <div class="nebula-b pointer-events-none absolute -bottom-16 left-1/4 w-72 h-72 rounded-full blur-3xl opacity-30" style="background:#C7E8D4;"></div>
+              <div class="relative z-10 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+                <div class="space-y-4">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                    <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 font-bold" style="color:#FCD4BC;">IAM=HOME</span>
+                    <span class="text-white/70">WARM TERRACOTTA UMBER #2E211B</span>
+                    <span class="px-2 py-0.5 rounded bg-white/10 border border-white/20 text-[#C7E8D4]">DER GRID SYNCED</span>
+                  </div>
+                  <h3 class="editorial-h2 text-2xl sm:text-3xl font-bold">Residential DER &amp; Microgrid Portfolio</h3>
+                  <p class="text-sm text-white/80 leading-relaxed">
+                    Unified lifecycle orchestration for distributed solar inverters, home battery storage, and heat pumps—automating warranty claims and proving portfolio health for lower-cost financing.
+                  </p>
+                  <div class="grid grid-cols-3 gap-3 font-mono">
+                    <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
+                      <span class="text-[10px] text-white/65 block">STORAGE SOC</span>
+                      <strong class="text-lg" style="color:#C7E8D4;">92%</strong>
+                    </div>
+                    <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
+                      <span class="text-[10px] text-white/65 block">SOLAR YIELD</span>
+                      <strong class="text-lg" style="color:#FDE8B8;">8.4 kW</strong>
+                    </div>
+                    <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
+                      <span class="text-[10px] text-white/65 block">HEALTH SCORE</span>
+                      <strong class="text-lg" style="color:#F7CCE0;">98.4</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-2xl bg-black/25 backdrop-blur-md border border-white/15 p-5 space-y-3 font-mono text-xs">
+                  <div class="flex justify-between text-white/70"><span>HOME ASSET MANIFEST</span><span style="color:#FCD4BC;">3 OEMs</span></div>
+                  <div class="space-y-2">
+                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>Inverter · Enphase IQ8</span><span style="color:#C7E8D4;">ONLINE</span></div>
+                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>Battery · 13.5 kWh Pack</span><span style="color:#FDE8B8;">DISCHARGING</span></div>
+                    <div class="flex justify-between py-1.5"><span>HVAC · Cold-Climate HP</span><span style="color:#F7CCE0;">PM OCT 14</span></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t-2 border-ink-950 bg-paper px-6 py-6">
+    <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4">
+      <p class="font-mono text-xs text-ink-500">© 2026 IAM — Intelligent Asset Management (IAM=HOME · IAM=EV · IAM=Fathom)</p>
+      <div class="flex items-center gap-5 text-xs font-medium text-ink-500">
+        <a href="#top" class="hover:text-ink-950 transition-colors">Back to top ↑</a>
+        <button type="button" onclick="openAccessModal()" class="font-semibold text-ink-950 hover:underline">Request Access</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl bg-ink-950 px-4 py-2.5 font-mono text-xs text-white shadow-xl border border-white/15"></div>
+
+  <!-- ==================== ASSET BANK MODAL ==================== -->
+  <div id="asset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-950/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="asset-modal-title">
+    <div class="relative w-full max-w-4xl max-h-[88vh] flex flex-col rounded-3xl border border-ink-200 bg-paper shadow-2xl overflow-hidden">
+      <div class="flex items-start justify-between gap-4 border-b border-ink-200 bg-paper-field px-6 py-4">
+        <div>
+          <p id="asset-modal-path" class="font-mono text-xs text-ink-500"></p>
+          <h3 id="asset-modal-title" class="editorial-h2 text-2xl font-bold text-ink-950"></h3>
+          <p id="asset-modal-desc" class="text-xs text-ink-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeAssetModal()" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-ink-200 bg-paper text-ink-950 hover:bg-paper-mist">
+          <span class="material-symbols-rounded text-[20px]">close</span>
+        </button>
+      </div>
+      <div id="asset-modal-grid" class="overflow-y-auto p-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== REQUEST ACCESS / WAITLIST MODAL ==================== -->
+  <div id="access-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-950/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="access-modal-title">
+    <div class="relative w-full max-w-md rounded-3xl border border-white/15 p-6 sm:p-8 text-white shadow-2xl space-y-5 overflow-hidden" style="background: var(--active-base);">
+      <div class="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl opacity-35" style="background: var(--cloud-1);"></div>
+      <div class="relative flex items-start justify-between gap-4">
+        <div>
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em]" style="color: var(--cloud-2);">IAM Umbrella · Access</span>
+          <h3 id="access-modal-title" class="editorial-h2 text-2xl font-bold text-white mt-1">Request Data Room / Pilot</h3>
+        </div>
+        <button type="button" onclick="closeAccessModal()" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white/10 text-white hover:bg-white/20">
+          <span class="material-symbols-rounded text-[18px]">close</span>
+        </button>
+      </div>
+      <p class="relative text-xs text-white/80 leading-relaxed">Join the early-access cohort for IAM=EV, IAM=Fathom, or IAM=HOME, or request investor data-room credentials.</p>
+      <form onsubmit="handleAccessSubmit(event)" class="relative space-y-3">
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">Work Email</label>
+          <input type="email" required placeholder="ops@network.io" class="w-full rounded-xl border border-white/20 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-white/50" />
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-white/70 mb-1">Product System</label>
+          <select class="w-full rounded-xl border border-white/20 bg-black/40 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/50">
+            <option>IAM=EV (CPOs &amp; DCFC Networks)</option>
+            <option>IAM=Fathom (Ports, RTGs &amp; AGVs)</option>
+            <option>IAM=HOME (Residential DER &amp; Storage)</option>
+            <option>IAM Umbrella (Investor Data Room)</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-white py-2.5 text-sm font-bold text-ink-950 hover:opacity-90 transition-opacity">
+          Request Access
+        </button>
+      </form>
+      <p id="access-status" class="relative font-mono text-xs min-h-4" style="color: var(--cloud-4);"></p>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. PRODUCT BRAND SYSTEMS (STRICT COLOR COUPLING)
+    // =========================================================================
+    const PRODUCTS = {
+      umbrella: {
+        id: 'umbrella',
+        name: 'IAM',
+        subLabel: 'UMBRELLA',
+        operatorSuffix: '',
+        domain: 'Asset Lifecycle Orchestration',
+        base: '#111111',
+        baseName: 'Obsidian Ink',
+        accent: '#4B5563',
+        accentName: 'Graphite Core',
+        clouds: [
+          { name: 'Mist Lavender', hex: '#D8CCF5' },
+          { name: 'Telemetry Sky', hex: '#B6D4F8' },
+          { name: 'Vapor Rose', hex: '#F6CEE2' },
+          { name: 'Halo Mint', hex: '#C2F0E2' }
+        ],
+        eyebrow: 'IAM UMBRELLA · ASSET LIFECYCLE ORCHESTRATION',
+        title: 'IAM visual language.',
+        thesis: 'Umbrella brand system for AI-native Asset Lifecycle Orchestration. Crisp editorial proof and data-driven telemetry points float over amorphous pastel gas-cloud washes—where every product’s data nodes sample their color directly from its atmospheric cloud palette.',
+        badges: ['DETECT → DISPATCH → ORCHESTRATE', '3 VERTICAL SUB-BRANDS', 'CLOUD-SAMPLED TELEMETRY']
+      },
+      home: {
+        id: 'home',
+        name: 'IAM=HOME',
+        subLabel: '=HOME',
+        operatorSuffix: 'HOME',
+        domain: 'Residential & DER Energy Assets',
+        base: '#2E211B',
+        baseName: 'Warm Terracotta Umber',
+        accent: '#B85D3B',
+        accentName: 'Terracotta Copper',
+        clouds: [
+          { name: 'Peach Mist', hex: '#FCD4BC' },
+          { name: 'Soft Apricot', hex: '#FDE8B8' },
+          { name: 'Sage Vapor', hex: '#C7E8D4' },
+          { name: 'Blush Rose', hex: '#F7CCE0' }
+        ],
+        eyebrow: 'IAM=HOME · RESIDENTIAL & DISTRIBUTED ENERGY RESOURCES (DER)',
+        title: 'IAM=HOME visual world.',
+        thesis: 'Warm Terracotta Umber anchors residential solar, battery storage, and heat-pump orchestration. Peach Mist and Sage Vapor gas clouds feed warm pastel data-point textures across homeowner and lender proof surfaces.',
+        badges: ['DER PORTFOLIO HEALTH', 'WARRANTY & PM AUTOMATION', 'LOWER COST OF CAPITAL']
+      },
+      ev: {
+        id: 'ev',
+        name: 'IAM=EV',
+        subLabel: '=EV',
+        operatorSuffix: 'EV',
+        domain: 'EV Charging Networks, CPOs & NEVI',
+        base: '#0E2622',
+        baseName: 'Deep Volt Pine',
+        accent: '#1C7C64',
+        accentName: 'Volt Emerald',
+        clouds: [
+          { name: 'Electric Mint', hex: '#B4F4DC' },
+          { name: 'Charge Sky', hex: '#B5DFFF' },
+          { name: 'Soft Volt Lime', hex: '#E3F7B2' },
+          { name: 'Ozone Lilac', hex: '#D4CEFF' }
+        ],
+        eyebrow: 'IAM=EV · CHARGE POINT OPERATORS (CPOs) & NEVI >97% UPTIME',
+        title: 'IAM=EV visual world.',
+        thesis: 'Deep Volt Pine anchors high-power DCFC networks and OCPP fault orchestration. Electric Mint and Charge Sky nebulae supply the exact hues for real-time charger telemetry nodes and dispatch links.',
+        badges: ['OCPP 2.0.1 MULTI-OEM', 'NEVI >97% MANDATE', 'SHRINK MTTR']
+      },
+      fathom: {
+        id: 'fathom',
+        name: 'IAM=Fathom',
+        subLabel: '=Fathom',
+        operatorSuffix: 'Fathom',
+        domain: 'Ports, Maritime Terminals, RTGs & AGVs',
+        base: '#0C1D30',
+        baseName: 'Abyssal Harbor Navy',
+        accent: '#1B4F7A',
+        accentName: 'Harbor Steel',
+        clouds: [
+          { name: 'Seafoam Mist', hex: '#B3ECEA' },
+          { name: 'Glacial Horizon', hex: '#B6D8FA' },
+          { name: 'Periwinkle Fog', hex: '#C7C9F9' },
+          { name: 'Coral Dusk', hex: '#F7C5CE' }
+        ],
+        eyebrow: 'IAM=FATHOM · PORTS, QUAY CRANES, RTGs & AGV TERMINALS',
+        title: 'IAM=Fathom visual world.',
+        thesis: 'Abyssal Harbor Navy grounds maritime terminal orchestration. Seafoam Mist, Periwinkle Fog, and Coral Dusk gas clouds tint every berth telemetry point and yard crane status mesh.',
+        badges: ['QUAY CRANE & RTG UPTIME', 'AGV FLEET TELEMATICS', 'SMRP BENCHMARKED']
+      }
+    };
+
+    let activeProductId = 'umbrella';
+    let heroEngine = null;
+    let labEngine = null;
+
+    // =========================================================================
+    // 2. AMORPHOUS GAS CLOUDS + CLOUD-SAMPLED DATA-POINT ENGINE (HTML5 Canvas)
+    // =========================================================================
+    function hexToRgb(hex) {
+      const h = hex.replace('#', '');
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+
+    function mountAtmosphericEngine(canvas, opts) {
+      if (!canvas) return null;
+      const ctx = canvas.getContext('2d');
+      const cfg = Object.assign({
+        product: PRODUCTS.umbrella,
+        cloudSpeed: 35,
+        cloudSoftness: 65,
+        density: 110,
+        linkDistance: 120,
+        showGrid: true
+      }, opts || {});
+
+      let w = 0, h = 0;
+      let clouds = [];
+      let nodes = [];
+      let ptr = { x: -9999, y: -9999 };
+      let t = Math.random() * 100;
+
+      function initClouds() {
+        const pal = cfg.product.clouds.map(c => hexToRgb(c.hex));
+        clouds = [];
+        for (let i = 0; i < 7; i++) {
+          clouds.push({
+            col: pal[i % pal.length],
+            bx: (0.12 + (i / 7) * 0.78) * (w || 900),
+            by: (0.2 + ((i * 37) % 60) / 100) * (h || 380),
+            ax: 45 + (i % 3) * 35,
+            ay: 30 + ((i + 1) % 3) * 26,
+            fx: 0.14 + (i % 4) * 0.045,
+            fy: 0.11 + ((i + 2) % 4) * 0.04,
+            ph: i * 1.15,
+            rBase: 145 + (i % 3) * 55
+          });
+        }
+      }
+
+      function initNodes() {
+        nodes = [];
+        for (let i = 0; i < cfg.density; i++) {
+          nodes.push({
+            x: Math.random() * (w || 900),
+            y: Math.random() * (h || 380),
+            vx: (Math.random() - 0.5) * 18,
+            vy: (Math.random() - 0.5) * 18,
+            size: 1.5 + Math.random() * 1.4
+          });
+        }
+      }
+
+      function resize() {
+        const r = canvas.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = r.width; h = r.height;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (clouds.length === 0) initClouds();
+        if (nodes.length === 0) initNodes();
+      }
+
+      function setConfig(next) {
+        const prodChanged = next.product && next.product.id !== cfg.product.id;
+        const densChanged = typeof next.density === 'number' && next.density !== cfg.density;
+        Object.assign(cfg, next);
+        if (prodChanged) {
+          const pal = cfg.product.clouds.map(c => hexToRgb(c.hex));
+          clouds.forEach((c, i) => { c.col = pal[i % pal.length]; });
+        }
+        if (densChanged) initNodes();
+      }
+
+      let last = performance.now();
+      function render(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && (Math.abs(rect.width - w) > 2 || Math.abs(rect.height - h) > 2)) {
+          resize();
+        }
+        if (w <= 0 || h <= 0) { requestAnimationFrame(render); return; }
+
+        t += dt * (cfg.cloudSpeed / 35);
+
+        // 1. Base Fill
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = cfg.product.base;
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Layer 1 — Amorphous Pastel Gas Cloud Washes
+        ctx.globalCompositeOperation = 'screen';
+        const softScale = 0.65 + (cfg.cloudSoftness / 100) * 0.85;
+        const cloudPositions = [];
+
+        for (let i = 0; i < clouds.length; i++) {
+          const c = clouds[i];
+          const cx = ((c.bx + Math.sin(t * c.fx + c.ph) * c.ax) % (w + 120) + (w + 120)) % (w + 120) - 60;
+          const cy = ((c.by + Math.cos(t * c.fy + c.ph * 0.8) * c.ay) % (h + 120) + (h + 120)) % (h + 120) - 60;
+          const rad = c.rBase * softScale * (0.9 + 0.14 * Math.sin(t * 0.35 + c.ph));
+          const [r, g, b] = c.col;
+          cloudPositions.push({ x: cx, y: cy, col: c.col });
+
+          const grad = ctx.createRadialGradient(cx, cy, rad * 0.05, cx, cy, rad);
+          grad.addColorStop(0, `rgba(${r},${g},${b},0.34)`);
+          grad.addColorStop(0.5, `rgba(${r},${g},${b},0.14)`);
+          grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalCompositeOperation = 'source-over';
+
+        // 3. Optional Subtle Technical Coordinate Grid
+        if (cfg.showGrid) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let gx = 0; gx < w; gx += 32) { ctx.moveTo(gx, 0); ctx.lineTo(gx, h); }
+          for (let gy = 0; gy < h; gy += 32) { ctx.moveTo(0, gy); ctx.lineTo(w, gy); }
+          ctx.stroke();
+        }
+
+        // 4. Layer 2 — Cloud-Sampled Data Points & Proximity Telemetry Links
+        const linkD = cfg.linkDistance;
+        const linkD2 = linkD * linkD;
+        const reach = 160;
+
+        // Update node positions and sample nearest cloud color
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx * dt;
+          n.y += n.vy * dt;
+          if (n.x < -10) n.x = w + 10; else if (n.x > w + 10) n.x = -10;
+          if (n.y < -10) n.y = h + 10; else if (n.y > h + 10) n.y = -10;
+
+          // Sample color from nearest drifting gas cloud
+          let bestDist = Infinity, bestCol = cloudPositions[0].col;
+          for (let c = 0; c < cloudPositions.length; c++) {
+            const dx = n.x - cloudPositions[c].x, dy = n.y - cloudPositions[c].y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < bestDist) { bestDist = d2; bestCol = cloudPositions[c].col; }
+          }
+          n.col = bestCol;
+        }
+
+        // Proximity telemetry lines colored by sampled cloud hue
+        ctx.lineWidth = 1;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < linkD2) {
+              const alpha = 0.28 * (1 - Math.sqrt(d2) / linkD);
+              const [r, g, bl] = a.col;
+              ctx.strokeStyle = `rgba(${r},${g},${bl},${alpha.toFixed(3)})`;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+        }
+
+        // Pointer telemetry links + data points
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const [r, g, b] = n.col;
+          const dx = ptr.x - n.x, dy = ptr.y - n.y;
+          const d = Math.hypot(dx, dy);
+          const lit = d < reach;
+          if (lit) {
+            const alpha = 0.62 * (1 - d / reach);
+            ctx.strokeStyle = `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(ptr.x, ptr.y); ctx.stroke();
+          }
+          ctx.fillStyle = `rgba(${r},${g},${b},${lit ? 1 : 0.78})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, lit ? n.size + 1 : n.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      canvas.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        ptr.x = e.clientX - r.left;
+        ptr.y = e.clientY - r.top;
+      });
+      canvas.addEventListener('pointerleave', () => { ptr.x = -9999; ptr.y = -9999; });
+      resize();
+      requestAnimationFrame(render);
+      return { setConfig };
+    }
+
+    // =========================================================================
+    // 3. PRODUCT SWITCHER & THEME SYNCHRONIZATION
+    // =========================================================================
+    function setActiveProduct(prodId) {
+      const p = PRODUCTS[prodId] || PRODUCTS.umbrella;
+      activeProductId = p.id;
+
+      // Update CSS variables
+      const root = document.documentElement.style;
+      root.setProperty('--active-base', p.base);
+      root.setProperty('--active-accent', p.accent);
+      root.setProperty('--cloud-1', p.clouds[0].hex);
+      root.setProperty('--cloud-2', p.clouds[1].hex);
+      root.setProperty('--cloud-3', p.clouds[2].hex);
+      root.setProperty('--cloud-4', p.clouds[3].hex);
+
+      // Update Header Icon & Badge
+      document.getElementById('header-icon-bg').setAttribute('fill', p.base);
+      document.getElementById('header-cloud-glow').setAttribute('fill', p.clouds[0].hex);
+      document.getElementById('header-node-l').setAttribute('fill', p.clouds[1].hex);
+      document.getElementById('header-node-r').setAttribute('fill', p.clouds[3].hex);
+      document.getElementById('header-subbrand-badge').textContent = p.subLabel;
+
+      // Highlight active product buttons
+      document.querySelectorAll('.prod-btn').forEach(btn => {
+        const isAct = btn.dataset.product === p.id;
+        btn.style.backgroundColor = isAct ? p.base : 'transparent';
+        btn.style.color = isAct ? '#FFFFFF' : '#333333';
+      });
+
+      // Update subnav cloud dots
+      document.getElementById('subnav-cloud-dots').innerHTML = p.clouds.map(c =>
+        `<span title="${c.name} (${c.hex})" class="w-3.5 h-3.5 rounded-full border border-black/15" style="background:${c.hex}"></span>`
+      ).join('');
+
+      // Update Hero Copy
+      document.getElementById('hero-eyebrow').textContent = p.eyebrow;
+      document.getElementById('hero-base-chip').textContent = `BASE ${p.base}`;
+      document.getElementById('hero-title').textContent = p.title;
+      document.getElementById('hero-thesis').textContent = p.thesis;
+      document.getElementById('hero-badges').innerHTML = p.badges.map((b, i) =>
+        `<span class="rounded-lg border border-white/15 bg-white/10 backdrop-blur-sm px-2.5 py-1" style="color:${p.clouds[i % 4].hex}">${b}</span>`
+      ).join('');
+
+      // Update Lab label & engines
+      document.getElementById('lab-preset-label').textContent = `${p.name.toUpperCase()} · ${p.baseName.toUpperCase()} (${p.base})`;
+      if (heroEngine) heroEngine.setConfig({ product: p });
+      if (labEngine) labEngine.setConfig({ product: p });
+
+      // Re-render dynamic sections
+      renderArchitectureGrid();
+      renderLogos();
+      updateTabButtonStyles();
+    }
+
+    // =========================================================================
+    // 4. TABS, MODALS, TOAST & LAB CONTROLS
+    // =========================================================================
+    let activeTabId = 'overview';
+    function switchTab(tabId) {
+      activeTabId = tabId;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('panel-' + tabId);
+      if (target) target.classList.add('active');
+      updateTabButtonStyles();
+    }
+
+    function updateTabButtonStyles() {
+      const p = PRODUCTS[activeProductId];
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isAct = btn.dataset.tab === activeTabId;
+        btn.style.backgroundColor = isAct ? p.base : 'transparent';
+        btn.style.color = isAct ? '#FFFFFF' : '#555555';
+      });
+    }
+
+    function syncLabControls() {
+      const cloudSpeed = Number(document.getElementById('ctrl-cloud-speed').value);
+      const cloudSoftness = Number(document.getElementById('ctrl-cloud-soft').value);
+      const density = Number(document.getElementById('ctrl-density').value);
+      const linkDistance = Number(document.getElementById('ctrl-link').value);
+      const showGrid = document.getElementById('ctrl-grid').checked;
+
+      document.getElementById('val-cloud-speed').textContent = cloudSpeed;
+      document.getElementById('val-cloud-soft').textContent = cloudSoftness;
+      document.getElementById('val-density').textContent = density;
+      document.getElementById('val-link').textContent = linkDistance;
+
+      if (labEngine) labEngine.setConfig({ cloudSpeed, cloudSoftness, density, linkDistance, showGrid });
+    }
+
+    function toggleMobileMenu(force) {
+      const panel = document.getElementById('mobile-nav-panel');
+      const open = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !open);
+      document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', String(open));
+    }
+
+    function openAccessModal() {
+      const m = document.getElementById('access-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeAccessModal() {
+      const m = document.getElementById('access-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function handleAccessSubmit(e) {
+      e.preventDefault();
+      document.getElementById('access-status').textContent = '✓ Request logged — credentials or pilot invite will follow.';
+      e.target.reset();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden'); el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 1800);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    function copyHex(hex) {
+      copyText(hex);
+      showToast(`Copied ${hex}`);
+    }
+
+    // =========================================================================
+    // 5. BRAND ARCHITECTURE GRID (4 CARDS)
+    // =========================================================================
+    function renderArchitectureGrid() {
+      document.getElementById('architecture-grid').innerHTML = Object.values(PRODUCTS).map(p => {
+        const isAct = p.id === activeProductId;
+        return `
+          <div class="rounded-2xl border ${isAct ? 'border-ink-950 ring-2 ring-ink-950/15' : 'border-ink-200'} bg-paper overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <!-- Miniature Atmospheric Cloud Preview -->
+            <div class="relative h-28 p-4 flex flex-col justify-between overflow-hidden" style="background:${p.base};">
+              <div class="nebula-a pointer-events-none absolute -top-8 -left-6 w-32 h-32 rounded-full blur-2xl opacity-55" style="background:${p.clouds[0].hex};"></div>
+              <div class="nebula-b pointer-events-none absolute -bottom-10 -right-4 w-36 h-36 rounded-full blur-2xl opacity-50" style="background:${p.clouds[1].hex};"></div>
+              <div class="relative z-10 flex items-center justify-between font-mono text-[10px] text-white/80">
+                <span>${p.base}</span>
+                ${isAct ? '<span class="px-1.5 py-0.5 rounded bg-white text-ink-950 font-bold">ACTIVE</span>' : ''}
+              </div>
+              <div class="relative z-10 font-display text-xl font-bold text-white tracking-tight">${p.name}</div>
+            </div>
+            <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-1.5">
+                <p class="text-xs font-semibold text-ink-950">${p.domain}</p>
+                <div class="flex items-center gap-1.5 pt-1">
+                  ${p.clouds.map(c => `<span title="${c.name} ${c.hex}" class="w-4 h-4 rounded-full border border-black/15" style="background:${c.hex}"></span>`).join('')}
+                  <span class="font-mono text-[10px] text-ink-500 ml-1">4 cloud stops</span>
+                </div>
+              </div>
+              <button type="button" onclick="setActiveProduct('${p.id}')" class="w-full rounded-xl py-2 font-mono text-xs font-semibold transition-colors ${isAct ? 'bg-ink-950 text-white' : 'border border-ink-200 bg-paper-field text-ink-950 hover:border-ink-950'}">
+                ${isAct ? 'Active System' : 'Activate System'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. PROTECTED LOGOS & CLIENT-SIDE SVG/PNG/JPG EXPORTERS
+    // =========================================================================
+    function buildLogoList(p) {
+      const subDisplay = p.operatorSuffix ? `IAM=${p.operatorSuffix}` : 'IAM=EV';
+      const subAccent = p.operatorSuffix ? p.accent : PRODUCTS.ev.accent;
+      const subCloud1 = p.clouds[0].hex, subCloud2 = p.clouds[1].hex, subCloud4 = p.clouds[3].hex;
+
+      return [
+        {
+          id: 'umbrella-wordmark',
+          label: 'IAM Umbrella Wordmark',
+          slug: 'iam-umbrella-wordmark',
+          path: 'public/brand/iam-umbrella-wordmark.svg',
+          w: 1400, h: 420,
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 84" width="380" height="84" fill="none">
+            <rect x="6" y="12" width="60" height="60" rx="13" fill="#111111"/>
+            <path d="M22 54L36 26L50 54" stroke="${subCloud2}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="36" cy="26" r="4" fill="#FFFFFF"/>
+            <circle cx="22" cy="54" r="4" fill="${subCloud1}"/>
+            <circle cx="50" cy="54" r="4" fill="${subCloud4}"/>
+            <text x="84" y="48" fill="#111111" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">IAM</text>
+            <text x="86" y="66" fill="#555555" font-family="monospace" font-size="9.5" letter-spacing="1.6">INTELLIGENT ASSET MANAGEMENT</text>
+          </svg>`
+        },
+        {
+          id: 'subbrand-lockup',
+          label: `Active Sub-Brand Lockup (${subDisplay})`,
+          slug: subDisplay.toLowerCase().replace('=', '-'),
+          path: `public/brand/${subDisplay.toLowerCase().replace('=', '-')}.svg`,
+          w: 1400, h: 420,
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 84" width="380" height="84" fill="none">
+            <rect x="6" y="12" width="60" height="60" rx="13" fill="${p.base}"/>
+            <circle cx="36" cy="42" r="20" fill="${subCloud1}" fill-opacity="0.28"/>
+            <path d="M22 54L36 26L50 54" stroke="${subCloud2}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="36" cy="26" r="4" fill="#FFFFFF"/>
+            <circle cx="22" cy="54" r="4" fill="${subCloud1}"/>
+            <circle cx="50" cy="54" r="4" fill="${subCloud4}"/>
+            <text x="84" y="50" fill="#111111" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">IAM<tspan fill="${subAccent}" font-family="monospace">=</tspan>${p.operatorSuffix || 'EV'}</text>
+            <text x="86" y="68" fill="#555555" font-family="monospace" font-size="9.5" letter-spacing="1.3">${p.domain.toUpperCase()}</text>
+          </svg>`
+        },
+        {
+          id: 'icon-mark',
+          label: 'Geometric Icon Mark',
+          slug: `iam-icon-${p.id}`,
+          path: `public/brand/iam-icon-${p.id}.svg`,
+          w: 800, h: 800,
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none">
+            <rect x="10" y="10" width="80" height="80" rx="18" fill="${p.base}"/>
+            <circle cx="50" cy="50" r="28" fill="${subCloud1}" fill-opacity="0.26"/>
+            <path d="M30 68L50 28L70 68" stroke="${subCloud2}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="30" y1="68" x2="70" y2="68" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+            <circle cx="50" cy="28" r="5.5" fill="#FFFFFF"/>
+            <circle cx="30" cy="68" r="5.5" fill="${subCloud1}"/>
+            <circle cx="70" cy="68" r="5.5" fill="${subCloud4}"/>
+          </svg>`
+        },
+        {
+          id: 'stacked-hero',
+          label: 'Stacked Hero Lockup',
+          slug: `iam-stacked-${p.id}`,
+          path: `public/brand/iam-stacked-${p.id}.svg`,
+          w: 1200, h: 720,
+          svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" width="360" height="156" fill="none">
+            <rect x="150" y="8" width="60" height="60" rx="13" fill="${p.base}"/>
+            <circle cx="180" cy="38" r="20" fill="${subCloud1}" fill-opacity="0.28"/>
+            <path d="M166 50L180 22L194 50" stroke="${subCloud2}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="180" cy="22" r="4" fill="#FFFFFF"/>
+            <circle cx="166" cy="50" r="4" fill="${subCloud1}"/>
+            <circle cx="194" cy="50" r="4" fill="${subCloud4}"/>
+            <text x="180" y="108" text-anchor="middle" fill="#111111" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">${p.name}</text>
+            <text x="180" y="132" text-anchor="middle" fill="#555555" font-family="monospace" font-size="9.5" letter-spacing="1.6">${p.domain.toUpperCase()}</text>
+          </svg>`
+        }
+      ];
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportSvgAsset({ svgString, filename, format, bg, baseColor, width = 1200, height = 600 }) {
+      if (format === 'svg') {
+        downloadBlob(new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' }), filename + '.svg');
+        showToast(`Downloaded ${filename}.svg`);
+        return;
+      }
+      // Invert dark text to white when exporting onto Product Base
+      const prepared = bg === 'base'
+        ? svgString.replace(/fill="#111111"/gi, 'fill="#FFFFFF"').replace(/fill="#555555"/gi, 'fill="#DDDDDD"')
+        : svgString;
+      const url = URL.createObjectURL(new Blob([prepared], { type: 'image/svg+xml;charset=utf-8' }));
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = width; c.height = height;
+        const ctx = c.getContext('2d');
+        if (bg === 'light') { ctx.fillStyle = '#FAFAFA'; ctx.fillRect(0, 0, width, height); }
+        else if (bg === 'base') { ctx.fillStyle = baseColor || '#111111'; ctx.fillRect(0, 0, width, height); }
+        const pad = Math.min(width, height) * 0.14;
+        const sc = Math.min((width - pad * 2) / img.width, (height - pad * 2) / img.height);
+        const dw = img.width * sc, dh = img.height * sc;
+        ctx.drawImage(img, (width - dw) / 2, (height - dh) / 2, dw, dh);
+        URL.revokeObjectURL(url);
+        c.toBlob(blob => {
+          if (blob) {
+            downloadBlob(blob, `${filename}-${bg}.${format}`);
+            showToast(`Exported ${filename}-${bg}.${format}`);
+          }
+        }, format === 'jpg' ? 'image/jpeg' : 'image/png', 0.95);
+      };
+      img.src = url;
+    }
+
+    let currentLogos = [];
+    function renderLogos() {
+      const p = PRODUCTS[activeProductId];
+      document.getElementById('logos-active-name').textContent = p.name;
+      currentLogos = buildLogoList(p);
+      const btnCls = 'inline-flex items-center gap-1 rounded-xl border border-ink-200 bg-paper px-3 py-1.5 text-xs font-semibold text-ink-950 hover:border-ink-950 hover:-translate-y-px transition-all';
+
+      document.getElementById('logos-container').innerHTML = currentLogos.map((l, idx) => `
+        <div class="grid gap-5 lg:grid-cols-[18rem_1fr] lg:items-center lg:gap-8">
+          <div class="grid min-h-32 place-items-center rounded-2xl border border-dashed border-ink-300 bg-paper-field p-5 [&>svg]:max-w-full [&>svg]:h-auto">
+            ${l.svg}
+          </div>
+          <div class="grid gap-2.5">
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span class="text-sm font-bold text-ink-950">${l.label}</span>
+              <code class="font-mono text-xs text-ink-500">${l.path}</code>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="dlLogo(${idx},'svg','transparent')" class="${btnCls}">SVG</button>
+              <button type="button" onclick="dlLogo(${idx},'png','transparent')" class="${btnCls}">PNG <span class="font-normal text-ink-500">Transparent</span></button>
+              <button type="button" onclick="dlLogo(${idx},'png','light')" class="${btnCls}">PNG <span class="font-normal text-ink-500">Light</span></button>
+              <button type="button" onclick="dlLogo(${idx},'png','base')" class="${btnCls}">PNG <span class="font-normal text-ink-500">Product Base</span></button>
+              <button type="button" onclick="dlLogo(${idx},'jpg','base')" class="${btnCls}">JPG <span class="font-normal text-ink-500">Product Base</span></button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function dlLogo(idx, format, bg) {
+      const l = currentLogos[idx];
+      const p = PRODUCTS[activeProductId];
+      if (!l) return;
+      exportSvgAsset({ svgString: l.svg, filename: l.slug, format, bg, baseColor: p.base, width: l.w, height: l.h });
+    }
+
+    // =========================================================================
+    // 7. 5-CATEGORY PRODUCTION ASSET BANK
+    // =========================================================================
+    function makeCloudWashSvg(p) {
+      const [c1, c2, c3] = p.clouds;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" width="220" height="110">
+        <defs>
+          <radialGradient id="g1-${p.id}" cx="28%" cy="40%" r="55%"><stop offset="0%" stop-color="${c1.hex}" stop-opacity="0.7"/><stop offset="100%" stop-color="${c1.hex}" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g2-${p.id}" cx="72%" cy="62%" r="55%"><stop offset="0%" stop-color="${c2.hex}" stop-opacity="0.65"/><stop offset="100%" stop-color="${c2.hex}" stop-opacity="0"/></radialGradient>
+          <radialGradient id="g3-${p.id}" cx="52%" cy="28%" r="45%"><stop offset="0%" stop-color="${c3.hex}" stop-opacity="0.5"/><stop offset="100%" stop-color="${c3.hex}" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="220" height="110" rx="8" fill="${p.base}"/>
+        <rect width="220" height="110" fill="url(#g1-${p.id})"/>
+        <rect width="220" height="110" fill="url(#g2-${p.id})"/>
+        <rect width="220" height="110" fill="url(#g3-${p.id})"/>
+      </svg>`;
+    }
+
+    function makeDataTextureSvg(p) {
+      const [c1, c2, c3, c4] = p.clouds;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" width="180" height="100">
+        <rect width="180" height="100" rx="6" fill="${p.base}"/>
+        <path d="M24 24L68 48L116 26L154 62L92 78L68 48" stroke="${c2.hex}" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="24" cy="24" r="3" fill="${c1.hex}"/><circle cx="68" cy="48" r="3.5" fill="${c2.hex}"/>
+        <circle cx="116" cy="26" r="3" fill="${c3.hex}"/><circle cx="154" cy="62" r="3" fill="${c4.hex}"/>
+        <circle cx="92" cy="78" r="2.8" fill="${c1.hex}"/>
+      </svg>`;
+    }
+
+    function makeFieldSceneSvg(p, kind) {
+      const [c1, c2] = p.clouds;
+      const art = {
+        ev: `<rect x="30" y="34" width="24" height="52" rx="3" stroke="#FFF" stroke-width="1.8"/><path d="M42 48L38 58H44L40 68" stroke="${c1.hex}" stroke-width="2"/><rect x="74" y="54" width="54" height="24" rx="5" stroke="${c2.hex}" stroke-width="1.8"/><circle cx="88" cy="82" r="4.5" fill="#FFF"/><circle cx="114" cy="82" r="4.5" fill="#FFF"/>`,
+        fathom: `<path d="M36 86V26H118M36 26L130 14M68 26V86" stroke="#FFF" stroke-width="2"/><rect x="94" y="42" width="24" height="14" rx="2" fill="${c1.hex}" fill-opacity="0.5" stroke="#FFF" stroke-width="1.4"/><path d="M88 86L96 72H144L138 86Z" stroke="${c2.hex}" stroke-width="1.8"/>`,
+        home: `<path d="M32 54L78 24L124 54V86H32V54Z" stroke="#FFF" stroke-width="1.8"/><rect x="48" y="58" width="22" height="28" rx="2" fill="${c1.hex}" fill-opacity="0.35" stroke="${c1.hex}" stroke-width="1.5"/><path d="M90 64L86 72H92L88 80" stroke="${c2.hex}" stroke-width="2"/>`,
+        umbrella: `<circle cx="80" cy="52" r="20" stroke="${c1.hex}" stroke-width="1.8"/><circle cx="32" cy="28" r="8" stroke="#FFF" stroke-width="1.5"/><circle cx="128" cy="28" r="8" stroke="#FFF" stroke-width="1.5"/><circle cx="32" cy="78" r="8" stroke="#FFF" stroke-width="1.5"/><circle cx="128" cy="78" r="8" stroke="#FFF" stroke-width="1.5"/><path d="M40 32L64 44M120 32L96 44M40 74L64 60M120 74L96 60" stroke="${c2.hex}" stroke-width="1.5"/>`
+      }[kind];
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="160" height="100" fill="none">
+        <rect width="160" height="100" rx="8" fill="${p.base}"/>
+        <circle cx="118" cy="34" r="46" fill="${c1.hex}" fill-opacity="0.22"/>
+        <line x1="12" y1="86" x2="148" y2="86" stroke="#FFF" stroke-opacity="0.35" stroke-width="1.5"/>
+        ${art}
+      </svg>`;
+    }
+
+    function makeStampSvg(l1, l2, col) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+        <circle cx="60" cy="60" r="48" stroke="${col}" stroke-width="2.5" stroke-dasharray="6 3"/>
+        <circle cx="60" cy="60" r="41" stroke="${col}" stroke-width="1.2"/>
+        <text x="60" y="55" text-anchor="middle" fill="${col}" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="1">${l1}</text>
+        <text x="60" y="70" text-anchor="middle" fill="${col}" font-family="monospace" font-size="10.5" font-weight="700" letter-spacing="1">${l2}</text>
+      </svg>`;
+    }
+
+    const ASSET_GROUPS = [
+      {
+        id: 'cloud-washes', label: 'Pastel Gas Cloud Washes', count: 4,
+        path: 'public/design-assets/cloud-washes',
+        desc: 'Wide atmospheric nebulae for IAM, HOME, EV, and Fathom.',
+        assets: Object.values(PRODUCTS).map(p => ({ name: `${p.name} Gas Cloud Wash`, filename: `wash-${p.id}`, svg: makeCloudWashSvg(p) }))
+      },
+      {
+        id: 'data-textures', label: 'Data-Point & Cloud Textures', count: 4,
+        path: 'public/design-assets/data-textures',
+        desc: 'Telemetry meshes & dot matrices tinted by each cloud palette.',
+        assets: Object.values(PRODUCTS).map(p => ({ name: `${p.name} Telemetry Mesh`, filename: `mesh-${p.id}`, svg: makeDataTextureSvg(p) }))
+      },
+      {
+        id: 'field-scenes', label: 'Infrastructure & Field Scenes', count: 4,
+        path: 'public/design-assets/field-scenes',
+        desc: 'Architectural line-art + pastel cloud wash scenes by vertical.',
+        assets: [
+          { name: 'IAM=EV DCFC Plaza', filename: 'scene-iam-ev', svg: makeFieldSceneSvg(PRODUCTS.ev, 'ev') },
+          { name: 'IAM=Fathom Quay Crane', filename: 'scene-iam-fathom', svg: makeFieldSceneSvg(PRODUCTS.fathom, 'fathom') },
+          { name: 'IAM=HOME DER Microgrid', filename: 'scene-iam-home', svg: makeFieldSceneSvg(PRODUCTS.home, 'home') },
+          { name: 'IAM Umbrella Core Hub', filename: 'scene-iam-umbrella', svg: makeFieldSceneSvg(PRODUCTS.umbrella, 'umbrella') }
+        ]
+      },
+      {
+        id: 'square-washes', label: 'Square Contextual Washes', count: 4,
+        path: 'public/design-assets/square-washes',
+        desc: 'Compact card backgrounds combining nebulae + micro-nodes.',
+        assets: Object.values(PRODUCTS).map(p => ({ name: `${p.name} Square Wash`, filename: `square-${p.id}`, svg: makeDataTextureSvg(p) }))
+      },
+      {
+        id: 'proof-stamps', label: 'Proof & SLA Stamps', count: 5,
+        path: 'public/design-assets/stamps',
+        desc: 'Compliance & attestation stamps for proof-led surfaces.',
+        assets: [
+          ['NEVI >97%', 'COMPLIANT', '#2E8B57'],
+          ['MTTR', 'VERIFIED', '#111111'],
+          ['FATHOM', 'BERTH READY', '#1B4F7A'],
+          ['DER GRID', 'SYNCED', '#B85D3B'],
+          ['SMRP', 'AUDITED', '#2E8B57']
+        ].map(([a, b, c]) => ({ name: `${a} ${b}`, filename: `stamp-${a}-${b}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'), svg: makeStampSvg(a, b, c) }))
+      }
+    ];
+
+    function renderAssetBank() {
+      document.getElementById('asset-bank-grid').innerHTML = ASSET_GROUPS.map(g => `
+        <div class="flex flex-col justify-between gap-3 rounded-2xl border border-ink-200 bg-paper-field p-3 hover:border-ink-950 transition-all">
+          <button type="button" onclick="openAssetModal('${g.id}')" class="text-left grid gap-3 focus-visible:outline-none">
+            <div class="grid grid-cols-3 gap-1.5">
+              ${g.assets.slice(0, 3).map(a => `
+                <div class="aspect-[4/3] rounded-lg bg-paper border border-ink-200 p-1 flex items-center justify-center overflow-hidden [&>svg]:w-full [&>svg]:h-full">
+                  ${a.svg}
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-ink-950">${g.label}</span>
+                <span class="font-mono text-[10px] font-semibold text-ink-500">${g.count} files</span>
+              </div>
+              <p class="text-[11px] text-ink-500 leading-snug">${g.desc}</p>
+              <code class="truncate font-mono text-[10px] text-ink-500">${g.path}</code>
+            </div>
+          </button>
+          <button type="button" onclick="openAssetModal('${g.id}')" class="inline-flex items-center gap-1 self-start rounded-xl border border-ink-200 bg-paper px-3 py-1.5 text-xs font-semibold text-ink-950 hover:border-ink-950">
+            Browse files <span class="material-symbols-rounded text-[14px]">arrow_forward</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openAssetModal(groupId) {
+      const g = ASSET_GROUPS.find(x => x.id === groupId);
+      if (!g) return;
+      document.getElementById('asset-modal-path').textContent = g.path;
+      document.getElementById('asset-modal-title').textContent = `${g.label} (${g.count} files)`;
+      document.getElementById('asset-modal-desc').textContent = g.desc;
+      document.getElementById('asset-modal-grid').innerHTML = g.assets.map((a, i) => `
+        <div class="rounded-2xl border border-ink-200 bg-paper-field p-3.5 flex flex-col justify-between gap-3">
+          <div class="aspect-[16/10] rounded-xl bg-paper border border-ink-200 p-2.5 flex items-center justify-center overflow-hidden [&>svg]:max-w-full [&>svg]:max-h-full">
+            ${a.svg}
+          </div>
+          <div class="space-y-2">
+            <span class="block text-xs font-bold text-ink-950 truncate">${a.name}</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="dlBankAsset('${g.id}',${i},'svg')" class="flex-1 rounded-xl border border-ink-200 bg-paper py-1.5 text-[11px] font-semibold text-ink-950 hover:border-ink-950">SVG</button>
+              <button type="button" onclick="dlBankAsset('${g.id}',${i},'png')" class="flex-1 rounded-xl border border-ink-200 bg-paper py-1.5 text-[11px] font-semibold text-ink-950 hover:border-ink-950">PNG</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      const m = document.getElementById('asset-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeAssetModal() {
+      const m = document.getElementById('asset-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function dlBankAsset(groupId, idx, format) {
+      const g = ASSET_GROUPS.find(x => x.id === groupId);
+      if (!g || !g.assets[idx]) return;
+      exportSvgAsset({ svgString: g.assets[idx].svg, filename: g.assets[idx].filename, format, bg: 'transparent', width: 1000, height: 600 });
+    }
+
+    // =========================================================================
+    // 8. COLOR TAB — 3-STAGE COLOR COUPLING FLOW
+    // =========================================================================
+    function renderColorSystems() {
+      document.getElementById('color-systems-container').innerHTML = Object.values(PRODUCTS).map(p => `
+        <section class="rounded-3xl border border-ink-200 bg-paper-field p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink-200 pb-3">
+            <div>
+              <h3 class="editorial-h2 text-xl font-bold text-ink-950">${p.name} — ${p.domain}</h3>
+              <p class="text-xs text-ink-500">Base Color → Amorphous Pastel Gas Cloud Stops → Sampled Data-Point Textures</p>
+            </div>
+            <button type="button" onclick="setActiveProduct('${p.id}')" class="rounded-xl border border-ink-200 bg-paper px-3 py-1.5 font-mono text-xs font-semibold hover:border-ink-950">Activate ${p.name}</button>
+          </div>
+
+          <div class="grid gap-4 lg:grid-cols-[14rem_1fr_14rem] lg:items-stretch">
+            <!-- Stage 1: Base Color -->
+            <button type="button" onclick="copyHex('${p.base}')" class="text-left rounded-2xl p-4 text-white flex flex-col justify-between min-h-28 hover:opacity-95 transition-opacity" style="background:${p.base};">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-white/70">01 · Base Color</span>
+              <div>
+                <span class="block text-sm font-bold">${p.baseName}</span>
+                <span class="block font-mono text-xs text-white/85">${p.base}</span>
+              </div>
+            </button>
+
+            <!-- Stage 2: 4 Pastel Gas Cloud Stops -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${p.clouds.map(c => `
+                <button type="button" onclick="copyHex('${c.hex}')" class="text-left rounded-2xl border border-ink-200 bg-paper p-2.5 hover:border-ink-950 transition-all flex flex-col justify-between min-h-28">
+                  <div class="h-12 rounded-xl border border-black/10" style="background:${c.hex};"></div>
+                  <div class="pt-2">
+                    <span class="block text-xs font-bold text-ink-950">${c.name}</span>
+                    <span class="block font-mono text-[11px] text-ink-500">${c.hex}</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Stage 3: Derived Data-Point Preview -->
+            <div class="rounded-2xl p-3 flex flex-col justify-between overflow-hidden relative" style="background:${p.base};">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-white/70">03 · Sampled Nodes</span>
+              <div class="my-2 [&>svg]:w-full [&>svg]:h-auto">${makeDataTextureSvg(p)}</div>
+            </div>
+          </div>
+        </section>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. TYPE TESTER & PROMPTS
+    // =========================================================================
+    function updateTypeTester(val) {
+      const text = val.trim() || 'Orchestrate every DCFC charger, RTG crane, and DER battery from one telemetry layer.';
+      document.getElementById('type-preview-h1').textContent = text;
+      document.getElementById('type-preview-mono').textContent = text;
+    }
+    function resetTypeTester() {
+      const def = 'Orchestrate every DCFC charger, RTG crane, and DER battery from one telemetry layer.';
+      document.getElementById('type-tester-input').value = def;
+      updateTypeTester(def);
+    }
+
+    const PROMPTS = [
+      {
+        brand: 'IAM Umbrella',
+        base: '#111111',
+        text: 'Editorial tech hero on Obsidian Ink (#111111) featuring slow-drifting amorphous pastel gas clouds in Mist Lavender (#D8CCF5), Telemetry Sky (#B6D4F8), Vapor Rose (#F6CEE2), and Halo Mint (#C2F0E2). Overlay crisp data-point particle nodes and hairline telemetry links that sample their exact colors from the nearest gas cloud, paired with tight Space Grotesk white typography.'
+      },
+      {
+        brand: 'IAM=HOME',
+        base: '#2E211B',
+        text: 'Atmospheric residential DER & microgrid visual on Warm Terracotta Umber (#2E211B) illuminated by soft drifting gas clouds in Peach Mist (#FCD4BC), Soft Apricot (#FDE8B8), Sage Vapor (#C7E8D4), and Blush Rose (#F7CCE0). Fine architectural line-art of home battery storage and solar inverters overlaid with cloud-sampled pastel data nodes.'
+      },
+      {
+        brand: 'IAM=EV',
+        base: '#0E2622',
+        text: 'High-precision EV charging network telemetry hero on Deep Volt Pine (#0E2622) with dreamy pastel nebulae in Electric Mint (#B4F4DC), Charge Sky (#B5DFFF), Soft Volt Lime (#E3F7B2), and Ozone Lilac (#D4CEFF). Crisp DCFC plaza schematic with floating OCPP telemetry points colored directly from the gas clouds.'
+      },
+      {
+        brand: 'IAM=Fathom',
+        base: '#0C1D30',
+        text: 'Maritime port terminal & crane orchestration visual on Abyssal Harbor Navy (#0C1D30) layered with amorphous pastel gas clouds in Seafoam Mist (#B3ECEA), Glacial Horizon (#B6D8FA), Periwinkle Fog (#C7C9F9), and Coral Dusk (#F7C5CE). Fine line-art of quay cranes, RTGs, and AGVs with cloud-tinted coordinate grids and data-point meshes.'
+      }
+    ];
+
+    function renderPrompts() {
+      document.getElementById('prompts-container').innerHTML = PROMPTS.map((pr, i) => `
+        <div class="rounded-2xl border border-ink-200 bg-paper-field p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background:${pr.base}"></span>
+              <h3 class="text-base font-bold text-ink-950">${pr.brand}</h3>
+              <code class="font-mono text-xs text-ink-500">${pr.base}</code>
+            </div>
+            <button type="button" onclick="copyPrompt(${i}, this)" class="inline-flex items-center gap-1.5 rounded-xl border border-ink-200 bg-paper px-3 py-1.5 text-xs font-semibold text-ink-950 hover:border-ink-950">
+              <span class="material-symbols-rounded text-[14px]">content_copy</span>
+              <span>Copy prompt</span>
+            </button>
+          </div>
+          <p class="font-mono text-xs leading-relaxed text-ink-700 bg-paper border border-ink-200 rounded-xl p-4">${pr.text}</p>
+        </div>
+      `).join('');
+    }
+    function copyPrompt(idx, btn) {
+      copyText(PROMPTS[idx].text);
+      showToast(`Copied ${PROMPTS[idx].brand} prompt`);
+    }
+
+    // =========================================================================
+    // 10. PLAIN-LANGUAGE JARGON TOOLTIPS
+    // =========================================================================
+    const GLOSSARY = {
+      'flipped data play': 'Instead of selling customer data, IAM helps operators prove equipment reliability so they can borrow capital more cheaply.',
+      'CPOs': 'Charge Point Operators: companies that run networks of public EV chargers.',
+      'CPMS': 'Charge Point Management System: software that reports a charger is down, but does not orchestrate the repair.',
+      'NEVI': 'US federal EV charging program requiring >97% charger uptime.',
+      'OCPP': 'Open Charge Point Protocol: open language chargers use to report status across OEMs.',
+      'DCFC': 'DC Fast Charger: high-power public EV charger costliest to have broken.',
+      'MTTR': 'Mean Time To Repair: average time to fix broken equipment.',
+      'RTG': 'Rubber-Tyred Gantry crane: wheeled crane stacking containers in port yards.',
+      'AGV': 'Automated Guided Vehicle: self-driving cart moving cargo in ports.',
+      'DER': 'Distributed Energy Resources: grid-edge solar, batteries, and home energy assets.',
+      'SMRP': 'Society for Maintenance & Reliability Professionals reliability benchmark.'
+    };
+
+    function applyGlossaryTooltips() {
+      const terms = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
+      const SKIP = { A: 1, SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, NAV: 1, BUTTON: 1, INPUT: 1, TEXTAREA: 1, H1: 1, SVG: 1 };
+      terms.forEach(term => {
+        const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp('(?<![A-Za-z0-9])' + esc + '(?![A-Za-z0-9])');
+        const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          let skip = false;
+          for (let p = node.parentNode; p && p.nodeType === 1; p = p.parentNode) {
+            if (SKIP[p.tagName] || (p.classList && p.classList.contains('term'))) { skip = true; break; }
+          }
+          if (skip) continue;
+          const m = node.nodeValue.match(re);
+          if (!m) continue;
+          const after = node.splitText(m.index);
+          after.nodeValue = after.nodeValue.slice(term.length);
+          const span = document.createElement('span');
+          span.className = 'term';
+          span.setAttribute('data-tip', GLOSSARY[term]);
+          span.setAttribute('tabindex', '0');
+          span.textContent = term;
+          after.parentNode.insertBefore(span, after);
+          break;
+        }
+      });
+    }
+
+    function toggleGlossary() {
+      const active = document.body.classList.toggle('glossary-on');
+      document.getElementById('glossary-dot').className = active ? 'w-2 h-2 rounded-full bg-status-emerald' : 'w-2 h-2 rounded-full bg-ink-300';
+      document.getElementById('glossary-label').textContent = active ? 'Jargon Tips: ON' : 'Jargon Tips: OFF';
+    }
+
+    // =========================================================================
+    // 11. INIT
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeAssetModal(); closeAccessModal(); }
+    });
+    document.getElementById('asset-modal').addEventListener('click', (e) => { if (e.target.id === 'asset-modal') closeAssetModal(); });
+    document.getElementById('access-modal').addEventListener('click', (e) => { if (e.target.id === 'access-modal') closeAccessModal(); });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAssetBank();
+      renderColorSystems();
+      renderPrompts();
+      heroEngine = mountAtmosphericEngine(document.getElementById('hero-canvas'), { density: 95, linkDistance: 120, cloudSpeed: 32, cloudSoftness: 68 });
+      labEngine = mountAtmosphericEngine(document.getElementById('lab-canvas'), { density: 110, linkDistance: 120, cloudSpeed: 35, cloudSoftness: 65 });
+      setActiveProduct('umbrella');
+      switchTab('overview');
+      applyGlossaryTooltips();
+    });
+  </script>
+</body>
+</html>

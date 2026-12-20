@@ -23,6 +23,7 @@
     ["|"],
     ["outreach.html", "Outreach"],
     ["team.html", "Team"],
+    ["brand.html", "Brand"],
     ["|"],
     ["executive-brief.html", "Brief"],
     ["one-pager.html", "1-Pager"]

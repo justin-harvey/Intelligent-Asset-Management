@@ -12,6 +12,7 @@ every page is plain HTML + one stylesheet. Deploy by pointing Netlify at the rep
 | `market.html` | Market Thesis — 11-vertical ranking, break-point test, TAM anchors |
 | `exit.html` | Exit Thesis — acquirer maps, comps, multiples, 5-year backcast |
 | `outreach.html` | Outreach & Validation — M6 playbook + outreach scripts + tracker |
+| `brand.html` | IAM brand reference portal (IAM=HOME / EV / Fathom: washes, textures, logos, color, type, prompts) |
 | `executive-brief.html` | The capstone one-read (entry strategy & acquisition thesis) |
 | `research/` | Evidence appendix — the five source working docs (M1–M6) |
 | `style.css` | Shared editorial stylesheet |
