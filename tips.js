@@ -71,6 +71,8 @@
     for (var p = node.parentNode; p && p.nodeType === 1; p = p.parentNode) {
       if (p.id === "dr-nav" || p.id === "dr-gate") return true;
       if (SKIP[p.tagName]) return true;
+      // never wrap inside SVG: an HTML <span> in <text> does not render, so the word vanishes
+      if (p.namespaceURI === "http://www.w3.org/2000/svg") return true;
       if (p.classList && p.classList.contains("term")) return true;
     }
     return false;

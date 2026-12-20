@@ -38,8 +38,13 @@ Live assets:
 - **Gate:** `gate.js` on every page; `particle-drift.js` must load before it (already wired).
   To change the access code, replace the `HASH` in `gate.js` with the SHA-256 of the new code
   (`printf 'NEWCODE' | sha256sum`).
-- **Styling:** one shared `style.css` (editorial black-on-white). The executive brief keeps
-  its own inline styles and does not load `style.css` (by design).
+- **Styling:** one shared `style.css` (editorial black-on-white), in the IAM brand since
+  2026-12-20: Plus Jakarta Sans text, JetBrains Mono for labels, table headers, and numeric
+  cells, and the guide v4 ink/status tokens as CSS variables. `nav.js` loads the fonts and the
+  tab icon on every page, draws the branded menu bar (favicon tile + IAM wordmark, Telemetry
+  Steel marker on the current page), and tags purely numeric table cells `.num`. The executive
+  brief keeps its own inline styles and does not load `style.css` (by design); only its font
+  was switched. `tips.js` skips SVG (wrapping a term inside SVG `<text>` made it vanish).
 - **Brand portal (`brand.html`):** Tailwind CDN page, not `style.css`. Follows the IAM brand
   developer guide (handoff package v4, 2026-12-20): guide token matrix (3 cloud stops + primary
   accent per product), Plus Jakarta Sans (wordmark 800 at -0.03em, `=` at 500) and JetBrains

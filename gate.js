@@ -28,15 +28,19 @@
     g.setAttribute("style",
       "position:fixed;inset:0;z-index:9999;background:#111;color:#fff;" +
       "display:flex;align-items:center;justify-content:center;" +
-      "font-family:Arial,Helvetica,sans-serif");
+      "font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif");
     g.innerHTML =
       '<canvas id="dr-particles" style="position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0"></canvas>' +
       '<form id="dr-form" style="position:relative;z-index:1;width:320px;max-width:86vw;text-align:left">' +
-      '<div style="font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:#bbb;margin-bottom:10px">Confidential · Data Room</div>' +
-      '<div style="font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:18px">Intelligent Asset Lifecycle Orchestration</div>' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:22px">' +
+        '<img src="assets/logos/svg/iam-favicon-umbrella.svg" alt="" width="40" height="40" style="display:block"/>' +
+        '<span style="font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1">IAM</span>' +
+      '</div>' +
+      '<div style="font-family:\'JetBrains Mono\',ui-monospace,SFMono-Regular,monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;font-weight:500;color:#9DB4D6;margin-bottom:10px">Confidential · Data Room</div>' +
+      '<div style="font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.25;margin-bottom:18px">Intelligent Asset Lifecycle Orchestration</div>' +
       '<input id="dr-pw" type="password" autocomplete="off" placeholder="Access code" ' +
-      'style="width:100%;padding:11px 12px;font-size:15px;border:1px solid #555;background:#1b1b1b;color:#fff;outline:none;margin-bottom:10px"/>' +
-      '<button type="submit" style="width:100%;padding:11px 12px;font-size:14px;font-weight:700;background:#fff;color:#111;border:none;cursor:pointer">Enter</button>' +
+      'style="width:100%;padding:11px 12px;font:inherit;font-size:15px;border:1px solid #4A515C;border-radius:8px;background:#1b1b1b;color:#fff;outline:none;margin-bottom:10px"/>' +
+      '<button type="submit" style="width:100%;padding:11px 12px;font:inherit;font-size:14px;font-weight:700;background:#fff;color:#111;border:none;border-radius:8px;cursor:pointer">Enter</button>' +
       '<div id="dr-err" style="color:#e07a7a;font-size:12.5px;margin-top:10px;min-height:16px"></div>' +
       '</form>';
     document.body.appendChild(g);
