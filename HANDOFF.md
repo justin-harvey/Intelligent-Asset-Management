@@ -22,7 +22,7 @@ Pages, grouped as on the home index:
 - **Evidence appendix:** research/ (the six M1–M7 working docs)
 
 Live assets:
-- **Gate:** `gate.js` client-side password overlay (code `6942069`, stored as a SHA-256
+- **Gate:** `gate.js` client-side password overlay (code `dataroom`, stored as a SHA-256
   hash), with the `particle-drift.js` WebGL background behind the form.
 - **M6 scorecard CMS:** a live Google Sheet, `M6_Validation_Scorecard`
   (docs.google.com/spreadsheets/d/1neTvgz7xmFZLgVCDM2Bnqc22QNHFD2ipA4KFv1vbNO4/edit),

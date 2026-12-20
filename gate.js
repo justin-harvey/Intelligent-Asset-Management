@@ -3,7 +3,7 @@
    Replace with Netlify password protection / Identity for real access control.
    Password is checked by SHA-256 so the literal never appears in source. */
 (function () {
-  var HASH = "c6af84a865c42cafbbada1dccd51db5738b140f947afc7d32bf9e5874b5b7721";
+  var HASH = "a833bf726937b154114a299f100ee4eaa7f12ade82b1901f9d98c721df8bf5e4";
   var KEY = "dr_ok_v1";
   if (sessionStorage.getItem(KEY) === "1") return;
 
