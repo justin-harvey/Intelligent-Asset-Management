@@ -468,10 +468,10 @@
               <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Downloadable asset bank</p>
               <h2 class="editorial-h2 text-2xl sm:text-3xl font-bold text-ink-950">Production-ready visuals</h2>
               <p class="max-w-3xl text-sm text-ink-500">
-                Five runtime categories combining amorphous pastel gas-cloud washes, cloud-tinted data-point textures, infrastructure scenes, square contextual washes, and SLA proof stamps.
+                The supplied monochrome schematic plates (hero, infrastructure, and field), exported as supplied or pre-composited on a dark product base or warm paper, plus pastel gas-cloud washes and SLA proof stamps.
               </p>
             </div>
-            <div id="asset-bank-grid" class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5"></div>
+            <div id="asset-bank-grid" class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4"></div>
           </section>
 
         </div>
@@ -1644,22 +1644,6 @@
       </svg>`;
     }
 
-    function makeFieldSceneSvg(p, kind) {
-      const [c1, c2] = p.clouds;
-      const art = {
-        ev: `<rect x="30" y="34" width="24" height="52" rx="3" stroke="#FFF" stroke-width="1.8"/><path d="M42 48L38 58H44L40 68" stroke="${c1.hex}" stroke-width="2"/><rect x="74" y="54" width="54" height="24" rx="5" stroke="${c2.hex}" stroke-width="1.8"/><circle cx="88" cy="82" r="4.5" fill="#FFF"/><circle cx="114" cy="82" r="4.5" fill="#FFF"/>`,
-        fathom: `<path d="M36 86V26H118M36 26L130 14M68 26V86" stroke="#FFF" stroke-width="2"/><rect x="94" y="42" width="24" height="14" rx="2" fill="${c1.hex}" fill-opacity="0.5" stroke="#FFF" stroke-width="1.4"/><path d="M88 86L96 72H144L138 86Z" stroke="${c2.hex}" stroke-width="1.8"/>`,
-        home: `<path d="M32 54L78 24L124 54V86H32V54Z" stroke="#FFF" stroke-width="1.8"/><rect x="48" y="58" width="22" height="28" rx="2" fill="${c1.hex}" fill-opacity="0.35" stroke="${c1.hex}" stroke-width="1.5"/><path d="M90 64L86 72H92L88 80" stroke="${c2.hex}" stroke-width="2"/>`,
-        umbrella: `<circle cx="80" cy="52" r="20" stroke="${c1.hex}" stroke-width="1.8"/><circle cx="32" cy="28" r="8" stroke="#FFF" stroke-width="1.5"/><circle cx="128" cy="28" r="8" stroke="#FFF" stroke-width="1.5"/><circle cx="32" cy="78" r="8" stroke="#FFF" stroke-width="1.5"/><circle cx="128" cy="78" r="8" stroke="#FFF" stroke-width="1.5"/><path d="M40 32L64 44M120 32L96 44M40 74L64 60M120 74L96 60" stroke="${c2.hex}" stroke-width="1.5"/>`
-      }[kind];
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" width="160" height="100" fill="none">
-        <rect width="160" height="100" rx="8" fill="${p.base}"/>
-        <circle cx="118" cy="34" r="46" fill="${c1.hex}" fill-opacity="0.22"/>
-        <line x1="12" y1="86" x2="148" y2="86" stroke="#FFF" stroke-opacity="0.35" stroke-width="1.5"/>
-        ${art}
-      </svg>`;
-    }
-
     function makeStampSvg(l1, l2, col) {
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
         <circle cx="60" cy="60" r="48" stroke="${col}" stroke-width="2.5" stroke-dasharray="6 3"/>
@@ -1669,35 +1653,35 @@
       </svg>`;
     }
 
+    // Supplied schematic plates (brand handoff v2). Files are JPEG data under .png names.
+    const PLATES = [
+      { product: 'fathom', slot: 'Hero', name: 'IAM=Fathom Port Terminal', file: 'iam-fathom-port-terminal' },
+      { product: 'ev', slot: 'Hero', name: 'IAM=EV Multi-Vendor DCFC Depot', file: 'iam-ev-charging-depot' },
+      { product: 'home', slot: 'Hero', name: 'IAM=HOME Electrified Home', file: 'iam-home-microgrid' },
+      { product: 'fathom', slot: 'Infrastructure', name: 'IAM=Fathom Split-Authority Boundary', file: 'iam-fathom-infrastructure-split-authority' },
+      { product: 'fathom', slot: 'Field', name: 'IAM=Fathom Spreader Bay & Gate Rig', file: 'iam-fathom-field-spreader-gate' },
+      { product: 'home', slot: 'Infrastructure', name: 'IAM=HOME Property Cutaway', file: 'iam-home-infrastructure-cutaway' },
+      { product: 'home', slot: 'Field', name: 'IAM=HOME Household & Technician', file: 'iam-home-field-household-ops' }
+    ].map(a => ({ ...a, src: `assets/schematics/${a.file}.png`, filename: a.file }));
+
     const ASSET_GROUPS = [
+      {
+        id: 'hero-plates', label: 'Hero Schematic Plates', count: 3, kind: 'plate',
+        path: 'assets/schematics (hero)',
+        desc: 'One 1344x756 monochrome plate per product, as used on the hero stage.',
+        assets: PLATES.filter(a => a.slot === 'Hero')
+      },
+      {
+        id: 'scene-plates', label: 'Infrastructure & Field Scenes', count: 4, kind: 'plate',
+        path: 'assets/schematics (scenes)',
+        desc: 'System-boundary and ground-level proof plates for IAM=Fathom and IAM=HOME.',
+        assets: PLATES.filter(a => a.slot !== 'Hero')
+      },
       {
         id: 'cloud-washes', label: 'Pastel Gas Cloud Washes', count: 4,
         path: 'public/design-assets/cloud-washes',
         desc: 'Wide atmospheric nebulae for IAM, HOME, EV, and Fathom.',
         assets: Object.values(PRODUCTS).map(p => ({ name: `${p.name} Gas Cloud Wash`, filename: `wash-${p.id}`, svg: makeCloudWashSvg(p) }))
-      },
-      {
-        id: 'data-textures', label: 'Data-Point & Cloud Textures', count: 4,
-        path: 'public/design-assets/data-textures',
-        desc: 'Telemetry meshes & dot matrices tinted by each cloud palette.',
-        assets: Object.values(PRODUCTS).map(p => ({ name: `${p.name} Telemetry Mesh`, filename: `mesh-${p.id}`, svg: makeDataTextureSvg(p) }))
-      },
-      {
-        id: 'field-scenes', label: 'Infrastructure & Field Scenes', count: 4,
-        path: 'public/design-assets/field-scenes',
-        desc: 'Architectural line-art + pastel cloud wash scenes by vertical.',
-        assets: [
-          { name: 'IAM=EV DCFC Plaza', filename: 'scene-iam-ev', svg: makeFieldSceneSvg(PRODUCTS.ev, 'ev') },
-          { name: 'IAM=Fathom Quay Crane', filename: 'scene-iam-fathom', svg: makeFieldSceneSvg(PRODUCTS.fathom, 'fathom') },
-          { name: 'IAM=HOME DER Microgrid', filename: 'scene-iam-home', svg: makeFieldSceneSvg(PRODUCTS.home, 'home') },
-          { name: 'IAM Umbrella Core Hub', filename: 'scene-iam-umbrella', svg: makeFieldSceneSvg(PRODUCTS.umbrella, 'umbrella') }
-        ]
-      },
-      {
-        id: 'square-washes', label: 'Square Contextual Washes', count: 4,
-        path: 'public/design-assets/square-washes',
-        desc: 'Compact card backgrounds combining nebulae + micro-nodes.',
-        assets: Object.values(PRODUCTS).map(p => ({ name: `${p.name} Square Wash`, filename: `square-${p.id}`, svg: makeDataTextureSvg(p) }))
       },
       {
         id: 'proof-stamps', label: 'Proof & SLA Stamps', count: 5,
@@ -1718,7 +1702,10 @@
         <div class="flex flex-col justify-between gap-3 rounded-2xl border border-ink-200 bg-paper-field p-3 hover:border-ink-950 transition-all">
           <button type="button" onclick="openAssetModal('${g.id}')" class="text-left grid gap-3 focus-visible:outline-none">
             <div class="grid grid-cols-3 gap-1.5">
-              ${g.assets.slice(0, 3).map(a => `
+              ${g.assets.slice(0, 3).map(a => a.src ? `
+                <div class="aspect-[4/3] rounded-lg border border-black/15 flex items-center justify-center overflow-hidden" style="background:${PRODUCTS[a.product].base}">
+                  <img src="${a.src}" alt="" loading="lazy" class="w-full h-full object-cover" style="filter: invert(1) contrast(1.08); mix-blend-mode: screen; opacity: .88;" />
+                </div>` : `
                 <div class="aspect-[4/3] rounded-lg bg-paper border border-ink-200 p-1 flex items-center justify-center overflow-hidden [&>svg]:w-full [&>svg]:h-full">
                   ${a.svg}
                 </div>
@@ -1746,7 +1733,22 @@
       document.getElementById('asset-modal-path').textContent = g.path;
       document.getElementById('asset-modal-title').textContent = `${g.label} (${g.count} files)`;
       document.getElementById('asset-modal-desc').textContent = g.desc;
-      document.getElementById('asset-modal-grid').innerHTML = g.assets.map((a, i) => `
+      const btn = 'flex-1 rounded-xl border border-ink-200 bg-paper py-1.5 text-[11px] font-semibold text-ink-950 hover:border-ink-950';
+      document.getElementById('asset-modal-grid').innerHTML = g.assets.map((a, i) => a.src ? `
+        <div class="rounded-2xl border border-ink-200 bg-paper-field p-3.5 flex flex-col justify-between gap-3">
+          <div class="aspect-[16/9] rounded-xl border border-black/15 overflow-hidden" style="background:${PRODUCTS[a.product].base}">
+            <img src="${a.src}" alt="${a.name} schematic plate" loading="lazy" class="w-full h-full object-cover" style="filter: invert(1) contrast(1.08); mix-blend-mode: screen; opacity: .88;" />
+          </div>
+          <div class="space-y-2">
+            <span class="block text-xs font-bold text-ink-950 truncate">${a.name}</span>
+            <span class="block font-mono text-[10px] text-ink-500">${a.slot} · 1344x756</span>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="dlBankAsset('${g.id}',${i},'orig')" class="${btn}">Original</button>
+              <button type="button" onclick="dlBankAsset('${g.id}',${i},'dark')" class="${btn}">Dark base</button>
+              <button type="button" onclick="dlBankAsset('${g.id}',${i},'light')" class="${btn}">Paper</button>
+            </div>
+          </div>
+        </div>` : `
         <div class="rounded-2xl border border-ink-200 bg-paper-field p-3.5 flex flex-col justify-between gap-3">
           <div class="aspect-[16/10] rounded-xl bg-paper border border-ink-200 p-2.5 flex items-center justify-center overflow-hidden [&>svg]:max-w-full [&>svg]:max-h-full">
             ${a.svg}
@@ -1770,7 +1772,43 @@
     function dlBankAsset(groupId, idx, format) {
       const g = ASSET_GROUPS.find(x => x.id === groupId);
       if (!g || !g.assets[idx]) return;
+      if (g.assets[idx].src) return exportPlate(g.assets[idx], format);
       exportSvgAsset({ svgString: g.assets[idx].svg, filename: g.assets[idx].filename, format, bg: 'transparent', width: 1000, height: 600 });
+    }
+
+    /* Plate exports. 'orig' is the file as supplied (JPEG data, so it downloads as .jpg).
+       'dark' and 'light' bake in the guide's blend rules at full 1344x756 resolution:
+       invert + screen on the product base, or multiply on warm paper. */
+    function exportPlate(a, mode) {
+      if (mode === 'orig') {
+        const link = document.createElement('a');
+        link.href = a.src; link.download = `${a.filename}.jpg`;
+        document.body.appendChild(link); link.click(); link.remove();
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const x = c.getContext('2d');
+        const p = PRODUCTS[a.product];
+        x.fillStyle = mode === 'dark' ? p.base : '#FAF7EF';
+        x.fillRect(0, 0, c.width, c.height);
+        if (mode === 'dark') {
+          x.filter = 'invert(1) contrast(1.08)';
+          x.globalCompositeOperation = 'screen';
+          x.globalAlpha = 0.88;
+        } else {
+          x.globalCompositeOperation = 'multiply';
+          x.globalAlpha = 0.92;
+        }
+        x.drawImage(img, 0, 0);
+        c.toBlob(b => {
+          downloadBlob(b, `${a.filename}-${mode === 'dark' ? 'dark-' + p.base.slice(1).toLowerCase() : 'paper'}.png`);
+          showToast(`Exported ${a.name} (${mode === 'dark' ? 'dark base' : 'paper'})`);
+        }, 'image/png');
+      };
+      img.src = a.src;
     }
 
     // =========================================================================
