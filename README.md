@@ -13,6 +13,9 @@ every page is plain HTML + one stylesheet. Deploy by pointing Netlify at the rep
 | `exit.html` | Exit Thesis — acquirer maps, comps, multiples, 5-year backcast |
 | `outreach.html` | Outreach & Validation — M6 playbook + outreach scripts + tracker |
 | `brand.html` | IAM brand reference portal (IAM=HOME / EV / Fathom: washes, textures, logos, color, type, prompts) |
+| `iam-hero-stage.js` / `.css` | Brand hero stage: schematic plate + gas-cloud aura + Orchestration Orb + hotspots + inspector dock (reusable on product pages) |
+| `iam-orb.js` | Orchestration Orb, forked from the zgres memory orb (fixed sectors, theming, hotspot highlight, Detect to Verify ingest) |
+| `assets/schematics/` | Monochrome schematic plates for IAM=Fathom, IAM=EV, IAM=HOME (1344x756, lossless PNG) |
 | `executive-brief.html` | The capstone one-read (entry strategy & acquisition thesis) |
 | `research/` | Evidence appendix — the five source working docs (M1–M6) |
 | `style.css` | Shared editorial stylesheet |

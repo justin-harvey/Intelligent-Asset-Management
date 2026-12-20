@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brand — IAM | Intelligent Asset Management</title>
+  <title>Brand: IAM | Intelligent Asset Management</title>
   <meta name="description" content="IAM umbrella brand reference portal for IAM=HOME, IAM=EV, and IAM=Fathom: amorphous pastel gas-cloud washes, cloud-sampled data-point textures, logos, colors, typography, surfaces, prompts, and production assets." />
 
   <!-- Data room wiring: shared gate (particle-drift must load first) + shared nav.
@@ -13,11 +13,15 @@
   <script src="gate.js"></script>
   <script src="nav.js"></script>
   <style>#dr-nav{position:relative!important}</style>
+  <!-- Hero stage: schematic plate + gas-cloud aura + Orchestration Orb (forked zgres memory orb) -->
+  <link rel="stylesheet" href="iam-hero-stage.css" />
+  <script src="iam-orb.js" defer></script>
+  <script src="iam-hero-stage.js" defer></script>
 
-  <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono, Material Symbols Rounded -->
+  <!-- Google Fonts: Plus Jakarta Sans (sans + display), Lora (optional editorial serif), JetBrains Mono, Material Symbols Rounded -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,8 +30,9 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Inter"', 'Arial', 'Helvetica', 'system-ui', 'sans-serif'],
-            display: ['"Space Grotesk"', '"Inter"', 'Arial', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            serif: ['"Lora"', 'Georgia', 'serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
@@ -65,19 +70,31 @@
     :root {
       color-scheme: light;
       --active-base: #111111;
-      --active-accent: #4B5563;
-      --cloud-1: #D8CCF5;
-      --cloud-2: #B6D4F8;
-      --cloud-3: #F6CEE2;
-      --cloud-4: #C2F0E2;
+      --active-accent: #9DB4D6;
+      --cloud-1: #9DB4D6;
+      --cloud-2: #C9D8EC;
+      --cloud-3: #E4D7F5;
+      --cloud-4: #9DB4D6;
+      /* Guide 2.2: neutral ink, surfaces, operational status (live states only) */
+      --ink-primary: #111111;
+      --ink-secondary: #444444;
+      --ink-muted: #666666;
+      --paper-warm: #FAF7EF;
+      --paper-card: #FFFDF9;
+      --border-subtle: #E5DACA;
+      --status-ok: #2E8B57;
+      --status-warn: #E08E0B;
+      --status-crit: #C0392B;
     }
 
     body {
       background-color: #FFFFFF;
       color: #111111;
-      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+    /* Telemetry readouts never jitter on update */
+    .font-mono, code, .tabular { font-variant-numeric: tabular-nums; }
 
     /* Subtle 24px technical coordinate grid */
     .tech-grid-overlay {
@@ -88,14 +105,26 @@
     }
 
     .editorial-h1 {
-      font-family: 'Space Grotesk', 'Inter', Arial, sans-serif;
-      letter-spacing: -0.035em;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.03em;
       line-height: 1.06;
     }
     .editorial-h2 {
-      font-family: 'Space Grotesk', 'Inter', Arial, sans-serif;
-      letter-spacing: -0.025em;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      letter-spacing: -0.02em;
       line-height: 1.16;
+    }
+
+    /* Guide 2.3: sub-brand operator and plain-language gloss bar */
+    .op { font-weight: 400; margin: 0 0.04em; }
+    .gloss-bar {
+      border-left: 3px solid #8AA0B8;
+      background: #F3F6F9;
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #333333;
     }
 
     .material-symbols-rounded {
@@ -153,7 +182,7 @@
       color: #FFFFFF;
       border: 1px solid #444444;
       padding: 9px 12px;
-      font-family: 'Inter', Arial, sans-serif;
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
       font-size: 12px;
       font-weight: 400;
       line-height: 1.45;
@@ -304,9 +333,38 @@
               </div>
               <h1 id="hero-title" class="editorial-h1 text-3xl sm:text-5xl lg:text-[3.4rem] font-bold text-white">IAM visual language.</h1>
               <p id="hero-thesis" class="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
-                Umbrella brand system for AI-native Asset Lifecycle Orchestration. Crisp editorial proof and data-driven telemetry points float over amorphous pastel gas-cloud washes—where every product’s data nodes sample their color directly from its atmospheric cloud palette.
+                Umbrella brand system for AI-native Asset Lifecycle Orchestration. Crisp editorial proof and data-driven telemetry points float over amorphous pastel gas-cloud washes, where every product’s data nodes sample their color directly from its atmospheric cloud palette.
               </p>
               <div id="hero-badges" class="pt-1 flex flex-wrap items-center gap-2 font-mono text-[11px]"></div>
+            </div>
+          </section>
+
+          <!-- HERO STAGE: SCHEMATIC-TO-ORB FUNNEL (developer guide sections 3 to 6) -->
+          <section id="overview-stage" class="grid gap-5 scroll-mt-24">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div class="grid gap-2 max-w-3xl">
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Hero stage · schematic-to-orb funnel</p>
+                <h2 id="stage-title" class="editorial-h2 text-2xl sm:text-3xl font-bold text-ink-950">Every data point traces back to a physical asset.</h2>
+                <p class="gloss-bar">Plain language: each numbered pin is a real piece of equipment. Its reading rises into the Orchestration Orb, lands in that asset class's sector, and moves inward from <strong>Detect</strong> to <strong>Triage &amp; Dispatch</strong> to <strong>Verify</strong>, where it locks as proof.</p>
+              </div>
+              <div id="stage-controls" class="flex flex-wrap items-center gap-2">
+                <div role="group" aria-label="Stage theme" class="flex items-center gap-1 rounded-xl border border-ink-200 bg-paper-field p-1">
+                  <button type="button" data-stage-theme="dark" onclick="setStageTheme('dark')" class="stage-theme-btn rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold">Dark blueprint</button>
+                  <button type="button" data-stage-theme="light" onclick="setStageTheme('light')" class="stage-theme-btn rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold">Light paper</button>
+                </div>
+                <button id="stage-tour-btn" type="button" onclick="toggleStageTour()" class="inline-flex items-center gap-1.5 rounded-xl border border-ink-200 bg-paper px-3 py-1.5 font-mono text-[11px] font-semibold text-ink-950 hover:border-ink-950">
+                  <span id="stage-tour-icon" class="material-symbols-rounded text-[16px]">pause</span>
+                  <span id="stage-tour-label">Pause tour</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Umbrella view: pick a product to open its stage -->
+            <div id="stage-chooser" class="hidden grid gap-4 sm:grid-cols-3"></div>
+
+            <div id="stage-wrap" class="grid gap-3">
+              <div id="hero-stage-root"></div>
+              <p class="font-mono text-[11px] text-ink-500 max-w-[1140px] mx-auto w-full">Illustrative telemetry: sample records for brand and demo use, not live customer data. Click a pin, a dock tab, an orb dot, or a sector arc (zooms; Esc to return).</p>
             </div>
           </section>
 
@@ -332,7 +390,7 @@
             <div class="grid gap-1.5 py-5 border-t border-ink-200 sm:border-t-0 sm:border-l sm:px-5">
               <span class="font-mono text-xs font-bold text-ink-500">02</span>
               <span class="text-sm font-bold text-ink-950">Cloud-Derived Data Textures</span>
-              <p class="text-xs text-ink-500 leading-relaxed">Data points, proximity telemetry links, and coordinate dot-matrices never use arbitrary neons—they sample directly from the active gas cloud stops.</p>
+              <p class="text-xs text-ink-500 leading-relaxed">Data points, proximity telemetry links, and coordinate dot-matrices never use arbitrary neons; they sample directly from the active gas cloud stops.</p>
             </div>
             <div class="grid gap-1.5 py-5 border-t border-ink-200 sm:border-t-0 sm:border-l sm:pl-5">
               <span class="font-mono text-xs font-bold text-ink-500">03</span>
@@ -422,9 +480,9 @@
         <div id="panel-type" class="tab-panel space-y-10 pt-6">
           <section class="grid gap-2.5 border-b-2 border-ink-950 pb-6">
             <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Typography &amp; operator syntax</p>
-            <h2 class="editorial-h1 text-3xl sm:text-4xl font-bold text-ink-950">Grotesque authority meets monospace telemetry.</h2>
+            <h2 class="editorial-h1 text-3xl sm:text-4xl font-bold text-ink-950">Geometric authority meets monospace telemetry.</h2>
             <p class="max-w-3xl text-sm sm:text-base text-ink-500">
-              Space Grotesk and Inter anchor editorial headlines with tight negative tracking (<code class="font-mono text-xs">-0.035em</code>). JetBrains Mono powers tabular telemetry and the <code class="font-mono text-xs font-bold">=</code> sub-brand operator (<code class="font-mono text-xs">IAM=HOME</code>, <code class="font-mono text-xs">IAM=EV</code>, <code class="font-mono text-xs">IAM=Fathom</code>).
+              Plus Jakarta Sans carries wordmarks, headlines, and body copy with tight tracking (<code class="font-mono text-xs">-0.02em</code>); Lora is an optional editorial serif for display headlines. JetBrains Mono with <code class="font-mono text-xs">tabular-nums</code> powers every live metric, percentage, and timestamp so readouts never jitter. The <code class="font-mono text-xs font-bold">=</code> sub-brand operator (<code class="font-mono text-xs">IAM=HOME</code>, <code class="font-mono text-xs">IAM=EV</code>, <code class="font-mono text-xs">IAM=Fathom</code>) is set at weight 400 in the product's primary accent.
             </p>
           </section>
 
@@ -432,17 +490,17 @@
           <section class="grid gap-3 sm:grid-cols-3">
             <div class="rounded-2xl border border-ink-200 bg-paper-field p-5 space-y-1.5">
               <span class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Residential / DER</span>
-              <p class="font-display text-2xl font-bold tracking-tight text-ink-950">IAM<span class="font-mono font-normal px-0.5" style="color:#B85D3B">=</span>HOME</p>
-              <p class="text-xs text-ink-500">No spaces around <code class="font-mono">=</code>. Operator tinted with accent base.</p>
+              <p class="font-display text-2xl font-bold tracking-tight text-ink-950">IAM<span class="op" style="color:#C86D51">=</span>HOME</p>
+              <p class="text-xs text-ink-500">No spaces around <code class="font-mono">=</code>. Operator in Warm Clay accent, weight 400.</p>
             </div>
             <div class="rounded-2xl border border-ink-200 bg-paper-field p-5 space-y-1.5">
               <span class="font-mono text-[10px] uppercase tracking-widest text-ink-500">EV Charging Networks</span>
-              <p class="font-display text-2xl font-bold tracking-tight text-ink-950">IAM<span class="font-mono font-normal px-0.5" style="color:#1C7C64">=</span>EV</p>
+              <p class="font-display text-2xl font-bold tracking-tight text-ink-950">IAM<span class="op" style="color:#2E8B57">=</span>EV</p>
               <p class="text-xs text-ink-500">All-caps product suffix for acronym domains (EV, HOME).</p>
             </div>
             <div class="rounded-2xl border border-ink-200 bg-paper-field p-5 space-y-1.5">
               <span class="font-mono text-[10px] uppercase tracking-widest text-ink-500">Maritime &amp; Ports</span>
-              <p class="font-display text-2xl font-bold tracking-tight text-ink-950">IAM<span class="font-mono font-normal px-0.5" style="color:#1B4F7A">=</span>Fathom</p>
+              <p class="font-display text-2xl font-bold tracking-tight text-ink-950">IAM<span class="op" style="color:#D96B43">=</span>Fathom</p>
               <p class="text-xs text-ink-500">Title-case suffix for named vertical platforms.</p>
             </div>
           </section>
@@ -450,7 +508,7 @@
           <!-- Interactive Live Type Tester -->
           <section class="rounded-2xl border border-ink-200 bg-paper-field p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label for="type-tester-input" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-500">Live Type Specimen — Edit operational copy</label>
+              <label for="type-tester-input" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-500">Live Type Specimen: edit operational copy</label>
               <button type="button" onclick="resetTypeTester()" class="font-mono text-[11px] text-ink-500 hover:text-ink-950 underline">Reset</button>
             </div>
             <input id="type-tester-input" type="text" value="Orchestrate every DCFC charger, RTG crane, and DER battery from one telemetry layer." oninput="updateTypeTester(this.value)" class="w-full rounded-xl border border-ink-200 bg-paper px-4 py-2.5 text-sm text-ink-950 focus:outline-none focus:ring-2 focus:ring-ink-950" />
@@ -467,19 +525,23 @@
               <p class="font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-ink-950">IAM=EV // NEVI COMPLIANCE TELEMETRY</p>
             </div>
             <div class="p-5 grid gap-2 sm:grid-cols-[13rem_1fr] sm:items-baseline">
-              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Display H1</strong>Space Grotesk · 48px</div>
+              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Display H1</strong>Plus Jakarta Sans · 48px</div>
               <p class="editorial-h1 text-3xl sm:text-4xl font-bold text-ink-950">Uptime is now the law.</p>
             </div>
             <div class="p-5 grid gap-2 sm:grid-cols-[13rem_1fr] sm:items-baseline">
-              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Section H2</strong>Space Grotesk · 28px</div>
+              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Section H2</strong>Plus Jakarta Sans · 28px</div>
               <p class="editorial-h2 text-2xl font-bold text-ink-950">From raw OCPP fault to closed work order.</p>
             </div>
             <div class="p-5 grid gap-2 sm:grid-cols-[13rem_1fr] sm:items-baseline">
-              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Body Editorial</strong>Inter · 15px / 1.6</div>
+              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Editorial Serif</strong>Lora · 32px · optional</div>
+              <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink-950 tracking-tight">Every repair, proven before it is paid.</p>
+            </div>
+            <div class="p-5 grid gap-2 sm:grid-cols-[13rem_1fr] sm:items-baseline">
+              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Body Editorial</strong>Plus Jakarta Sans · 15px / 1.6</div>
               <p class="text-sm text-ink-700 leading-relaxed">IAM sits above the CPMS to turn raw equipment alerts into dispatched technicians. Our flipped data play proves asset reliability so operators lower their cost of capital.</p>
             </div>
             <div class="p-5 grid gap-2 sm:grid-cols-[13rem_1fr] sm:items-baseline">
-              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Telemetry Mono</strong>JetBrains Mono · 12.5px</div>
+              <div class="font-mono text-xs text-ink-500"><strong class="text-ink-950 block">Telemetry Mono</strong>JetBrains Mono · 12.5px · tabular-nums</div>
               <p class="font-mono text-xs text-ink-950 bg-paper-field border border-ink-200 px-3 py-1.5 rounded-lg inline-block">BERTH_04 // RTG-12 // MTTR: 2.9h // SMRP_SCORE: 96.4 // STATUS: NOMINAL</p>
             </div>
           </section>
@@ -702,7 +764,7 @@
                   </div>
                   <h3 class="editorial-h2 text-2xl sm:text-3xl font-bold">Residential DER &amp; Microgrid Portfolio</h3>
                   <p class="text-sm text-white/80 leading-relaxed">
-                    Unified lifecycle orchestration for distributed solar inverters, home battery storage, and heat pumps—automating warranty claims and proving portfolio health for lower-cost financing.
+                    Unified lifecycle orchestration for distributed solar inverters, home battery storage, and heat pumps, automating warranty claims and proving portfolio health for lower-cost financing.
                   </p>
                   <div class="grid grid-cols-3 gap-3 font-mono">
                     <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
@@ -739,7 +801,7 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="border-t-2 border-ink-950 bg-paper px-6 py-6">
     <div class="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4">
-      <p class="font-mono text-xs text-ink-500">© 2026 IAM — Intelligent Asset Management (IAM=HOME · IAM=EV · IAM=Fathom)</p>
+      <p class="font-mono text-xs text-ink-500">© 2026 IAM: Intelligent Asset Management (IAM=HOME · IAM=EV · IAM=Fathom)</p>
       <div class="flex items-center gap-5 text-xs font-medium text-ink-500">
         <a href="#top" class="hover:text-ink-950 transition-colors">Back to top ↑</a>
         <button type="button" onclick="openAccessModal()" class="font-semibold text-ink-950 hover:underline">Request Access</button>
@@ -817,17 +879,17 @@
         domain: 'Asset Lifecycle Orchestration',
         base: '#111111',
         baseName: 'Obsidian Ink',
-        accent: '#4B5563',
-        accentName: 'Graphite Core',
+        paper: '#FFFFFF',
+        accent: '#9DB4D6',
+        accentName: 'Telemetry Steel',
         clouds: [
-          { name: 'Mist Lavender', hex: '#D8CCF5' },
-          { name: 'Telemetry Sky', hex: '#B6D4F8' },
-          { name: 'Vapor Rose', hex: '#F6CEE2' },
-          { name: 'Halo Mint', hex: '#C2F0E2' }
+          { name: 'Telemetry Steel', hex: '#9DB4D6' },
+          { name: 'Signal Haze', hex: '#C9D8EC' },
+          { name: 'Mist Lavender', hex: '#E4D7F5' }
         ],
         eyebrow: 'IAM UMBRELLA · ASSET LIFECYCLE ORCHESTRATION',
         title: 'IAM visual language.',
-        thesis: 'Umbrella brand system for AI-native Asset Lifecycle Orchestration. Crisp editorial proof and data-driven telemetry points float over amorphous pastel gas-cloud washes—where every product’s data nodes sample their color directly from its atmospheric cloud palette.',
+        thesis: 'Umbrella brand system for AI-native Asset Lifecycle Orchestration. Crisp editorial proof and data-driven telemetry points float over amorphous pastel gas-cloud washes, where every product’s data nodes sample their color directly from its atmospheric cloud palette.',
         badges: ['DETECT → DISPATCH → ORCHESTRATE', '3 VERTICAL SUB-BRANDS', 'CLOUD-SAMPLED TELEMETRY']
       },
       home: {
@@ -838,17 +900,17 @@
         domain: 'Residential & DER Energy Assets',
         base: '#2E211B',
         baseName: 'Warm Terracotta Umber',
-        accent: '#B85D3B',
-        accentName: 'Terracotta Copper',
+        paper: '#FAF7EF',
+        accent: '#C86D51',
+        accentName: 'Warm Clay',
         clouds: [
-          { name: 'Peach Mist', hex: '#FCD4BC' },
-          { name: 'Soft Apricot', hex: '#FDE8B8' },
-          { name: 'Sage Vapor', hex: '#C7E8D4' },
-          { name: 'Blush Rose', hex: '#F7CCE0' }
+          { name: 'Peach Mist', hex: '#F4B8A8' },
+          { name: 'Sage Vapor', hex: '#B7D9B4' },
+          { name: 'Soft Apricot', hex: '#F2DFB6' }
         ],
         eyebrow: 'IAM=HOME · RESIDENTIAL & DISTRIBUTED ENERGY RESOURCES (DER)',
         title: 'IAM=HOME visual world.',
-        thesis: 'Warm Terracotta Umber anchors residential solar, battery storage, and heat-pump orchestration. Peach Mist and Sage Vapor gas clouds feed warm pastel data-point textures across homeowner and lender proof surfaces.',
+        thesis: 'Warm Terracotta Umber anchors residential solar, battery storage, and heat-pump orchestration. Peach Mist, Sage Vapor, and Soft Apricot gas clouds feed warm pastel data-point textures across homeowner and lender proof surfaces.',
         badges: ['DER PORTFOLIO HEALTH', 'WARRANTY & PM AUTOMATION', 'LOWER COST OF CAPITAL']
       },
       ev: {
@@ -859,17 +921,17 @@
         domain: 'EV Charging Networks, CPOs & NEVI',
         base: '#0E2622',
         baseName: 'Deep Volt Pine',
-        accent: '#1C7C64',
-        accentName: 'Volt Emerald',
+        paper: '#FAF7EF',
+        accent: '#2E8B57',
+        accentName: 'Charge Mint',
         clouds: [
-          { name: 'Electric Mint', hex: '#B4F4DC' },
-          { name: 'Charge Sky', hex: '#B5DFFF' },
-          { name: 'Soft Volt Lime', hex: '#E3F7B2' },
-          { name: 'Ozone Lilac', hex: '#D4CEFF' }
+          { name: 'Electric Mint', hex: '#8FE3C8' },
+          { name: 'Charge Sky', hex: '#9AC7F0' },
+          { name: 'Volt Amber', hex: '#F5D08A' }
         ],
         eyebrow: 'IAM=EV · CHARGE POINT OPERATORS (CPOs) & NEVI >97% UPTIME',
         title: 'IAM=EV visual world.',
-        thesis: 'Deep Volt Pine anchors high-power DCFC networks and OCPP fault orchestration. Electric Mint and Charge Sky nebulae supply the exact hues for real-time charger telemetry nodes and dispatch links.',
+        thesis: 'Deep Volt Pine anchors high-power DCFC networks and OCPP fault orchestration. Electric Mint, Charge Sky, and Volt Amber nebulae supply the exact hues for real-time charger telemetry nodes and dispatch links.',
         badges: ['OCPP 2.0.1 MULTI-OEM', 'NEVI >97% MANDATE', 'SHRINK MTTR']
       },
       fathom: {
@@ -880,17 +942,17 @@
         domain: 'Ports, Maritime Terminals, RTGs & AGVs',
         base: '#0C1D30',
         baseName: 'Abyssal Harbor Navy',
-        accent: '#1B4F7A',
-        accentName: 'Harbor Steel',
+        paper: '#FAF7EF',
+        accent: '#D96B43',
+        accentName: 'Terracotta',
         clouds: [
-          { name: 'Seafoam Mist', hex: '#B3ECEA' },
-          { name: 'Glacial Horizon', hex: '#B6D8FA' },
-          { name: 'Periwinkle Fog', hex: '#C7C9F9' },
-          { name: 'Coral Dusk', hex: '#F7C5CE' }
+          { name: 'Harbor Sky', hex: '#8EC5E8' },
+          { name: 'Coral Dusk', hex: '#F2B8A2' },
+          { name: 'Seafoam Mist', hex: '#8CD4C9' }
         ],
         eyebrow: 'IAM=FATHOM · PORTS, QUAY CRANES, RTGs & AGV TERMINALS',
         title: 'IAM=Fathom visual world.',
-        thesis: 'Abyssal Harbor Navy grounds maritime terminal orchestration. Seafoam Mist, Periwinkle Fog, and Coral Dusk gas clouds tint every berth telemetry point and yard crane status mesh.',
+        thesis: 'Abyssal Harbor Navy grounds maritime terminal orchestration. Harbor Sky, Coral Dusk, and Seafoam Mist gas clouds tint every berth telemetry point and yard crane status mesh.',
         badges: ['QUAY CRANE & RTG UPTIME', 'AGV FLEET TELEMATICS', 'SMRP BENCHMARKED']
       }
     };
@@ -996,7 +1058,7 @@
         ctx.fillStyle = cfg.product.base;
         ctx.fillRect(0, 0, w, h);
 
-        // 2. Layer 1 — Amorphous Pastel Gas Cloud Washes
+        // 2. Layer 1: Amorphous Pastel Gas Cloud Washes
         ctx.globalCompositeOperation = 'screen';
         const softScale = 0.65 + (cfg.cloudSoftness / 100) * 0.85;
         const cloudPositions = [];
@@ -1031,7 +1093,7 @@
           ctx.stroke();
         }
 
-        // 4. Layer 2 — Cloud-Sampled Data Points & Proximity Telemetry Links
+        // 4. Layer 2: Cloud-Sampled Data Points & Proximity Telemetry Links
         const linkD = cfg.linkDistance;
         const linkD2 = linkD * linkD;
         const reach = 160;
@@ -1117,13 +1179,13 @@
       root.setProperty('--cloud-1', p.clouds[0].hex);
       root.setProperty('--cloud-2', p.clouds[1].hex);
       root.setProperty('--cloud-3', p.clouds[2].hex);
-      root.setProperty('--cloud-4', p.clouds[3].hex);
+      root.setProperty('--cloud-4', p.accent);
 
       // Update Header Icon & Badge
       document.getElementById('header-icon-bg').setAttribute('fill', p.base);
       document.getElementById('header-cloud-glow').setAttribute('fill', p.clouds[0].hex);
       document.getElementById('header-node-l').setAttribute('fill', p.clouds[1].hex);
-      document.getElementById('header-node-r').setAttribute('fill', p.clouds[3].hex);
+      document.getElementById('header-node-r').setAttribute('fill', p.clouds[2].hex);
       document.getElementById('header-subbrand-badge').textContent = p.subLabel;
 
       // Highlight active product buttons
@@ -1144,7 +1206,7 @@
       document.getElementById('hero-title').textContent = p.title;
       document.getElementById('hero-thesis').textContent = p.thesis;
       document.getElementById('hero-badges').innerHTML = p.badges.map((b, i) =>
-        `<span class="rounded-lg border border-white/15 bg-white/10 backdrop-blur-sm px-2.5 py-1" style="color:${p.clouds[i % 4].hex}">${b}</span>`
+        `<span class="rounded-lg border border-white/15 bg-white/10 backdrop-blur-sm px-2.5 py-1" style="color:${p.clouds[i % p.clouds.length].hex}">${b}</span>`
       ).join('');
 
       // Update Lab label & engines
@@ -1152,10 +1214,80 @@
       if (heroEngine) heroEngine.setConfig({ product: p });
       if (labEngine) labEngine.setConfig({ product: p });
 
+      // Hero stage: product schematic + orb, or the chooser on the umbrella view
+      renderHeroStage(p);
+
       // Re-render dynamic sections
       renderArchitectureGrid();
       renderLogos();
       updateTabButtonStyles();
+    }
+
+    // =========================================================================
+    // 3b. HERO STAGE (iam-hero-stage.js + iam-orb.js)
+    // =========================================================================
+    let stageMounted = false;
+    let stageTheme = 'dark';
+    function renderHeroStage(p) {
+      if (!window.IamHeroStage) return;
+      const chooser = document.getElementById('stage-chooser');
+      const wrap = document.getElementById('stage-wrap');
+      const controls = document.getElementById('stage-controls');
+      const title = document.getElementById('stage-title');
+      if (!IamHeroStage.hasStage(p.id)) {
+        // Umbrella: no plate of its own; offer the three product stages.
+        IamHeroStage.stopTour();
+        wrap.classList.add('hidden');
+        controls.classList.add('hidden');
+        chooser.classList.remove('hidden');
+        title.textContent = 'Every data point traces back to a physical asset.';
+        chooser.innerHTML = ['fathom', 'ev', 'home'].map(id => {
+          const q = PRODUCTS[id];
+          const st = IamHeroStage.STAGES[id];
+          return `<button type="button" onclick="setActiveProduct('${id}'); document.getElementById('overview-stage').scrollIntoView({behavior:'smooth', block:'start'});" class="stage-choice" style="background:${q.base}">
+            <img src="${st.plate}" alt="" loading="lazy" width="1344" height="756" />
+            <span class="absolute left-3 bottom-3 rounded-lg bg-black/45 backdrop-blur-sm border border-white/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-white">${q.name} · open hero stage</span>
+          </button>`;
+        }).join('');
+        return;
+      }
+      chooser.classList.add('hidden');
+      wrap.classList.remove('hidden');
+      controls.classList.remove('hidden');
+      if (!stageMounted) {
+        const rootEl = document.getElementById('hero-stage-root');
+        IamHeroStage.mount(rootEl);
+        rootEl.addEventListener('stagetour', (e) => syncTourButton(e.detail.touring));
+        stageMounted = true;
+      }
+      title.textContent = IamHeroStage.STAGES[p.id].title;
+      IamHeroStage.setTheme(stageTheme);
+      IamHeroStage.render(p);
+      syncTourButton(IamHeroStage.isTouring());
+      syncStageThemeButtons();
+    }
+    function setStageTheme(t) {
+      stageTheme = t;
+      if (window.IamHeroStage) IamHeroStage.setTheme(t);
+      syncStageThemeButtons();
+    }
+    function syncStageThemeButtons() {
+      const p = PRODUCTS[activeProductId];
+      document.querySelectorAll('.stage-theme-btn').forEach(b => {
+        const on = b.dataset.stageTheme === stageTheme;
+        b.setAttribute('aria-pressed', String(on));
+        b.style.backgroundColor = on ? p.base : 'transparent';
+        b.style.color = on ? '#FFFFFF' : '#555555';
+      });
+    }
+    function toggleStageTour() {
+      if (!window.IamHeroStage) return;
+      if (IamHeroStage.isTouring()) IamHeroStage.stopTour();
+      else IamHeroStage.startTour();
+    }
+    function syncTourButton(touring) {
+      document.getElementById('stage-tour-icon').textContent = touring ? 'pause' : 'play_arrow';
+      document.getElementById('stage-tour-label').textContent = touring ? 'Pause tour' : 'Play tour';
     }
 
     // =========================================================================
@@ -1211,7 +1343,7 @@
     }
     function handleAccessSubmit(e) {
       e.preventDefault();
-      document.getElementById('access-status').textContent = '✓ Request logged — credentials or pilot invite will follow.';
+      document.getElementById('access-status').textContent = '✓ Request logged; credentials or pilot invite will follow.';
       e.target.reset();
     }
 
@@ -1277,7 +1409,7 @@
     function buildLogoList(p) {
       const subDisplay = p.operatorSuffix ? `IAM=${p.operatorSuffix}` : 'IAM=EV';
       const subAccent = p.operatorSuffix ? p.accent : PRODUCTS.ev.accent;
-      const subCloud1 = p.clouds[0].hex, subCloud2 = p.clouds[1].hex, subCloud4 = p.clouds[3].hex;
+      const subCloud1 = p.clouds[0].hex, subCloud2 = p.clouds[1].hex, subCloud4 = p.clouds[2].hex;
 
       return [
         {
@@ -1292,7 +1424,7 @@
             <circle cx="36" cy="26" r="4" fill="#FFFFFF"/>
             <circle cx="22" cy="54" r="4" fill="${subCloud1}"/>
             <circle cx="50" cy="54" r="4" fill="${subCloud4}"/>
-            <text x="84" y="48" fill="#111111" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">IAM</text>
+            <text x="84" y="48" fill="#111111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">IAM</text>
             <text x="86" y="66" fill="#555555" font-family="monospace" font-size="9.5" letter-spacing="1.6">INTELLIGENT ASSET MANAGEMENT</text>
           </svg>`
         },
@@ -1309,7 +1441,7 @@
             <circle cx="36" cy="26" r="4" fill="#FFFFFF"/>
             <circle cx="22" cy="54" r="4" fill="${subCloud1}"/>
             <circle cx="50" cy="54" r="4" fill="${subCloud4}"/>
-            <text x="84" y="50" fill="#111111" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">IAM<tspan fill="${subAccent}" font-family="monospace">=</tspan>${p.operatorSuffix || 'EV'}</text>
+            <text x="84" y="50" fill="#111111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">IAM<tspan fill="${subAccent}" font-weight="400" dx="1.3">=</tspan><tspan dx="1.3">${p.operatorSuffix || 'EV'}</tspan></text>
             <text x="86" y="68" fill="#555555" font-family="monospace" font-size="9.5" letter-spacing="1.3">${p.domain.toUpperCase()}</text>
           </svg>`
         },
@@ -1342,7 +1474,7 @@
             <circle cx="180" cy="22" r="4" fill="#FFFFFF"/>
             <circle cx="166" cy="50" r="4" fill="${subCloud1}"/>
             <circle cx="194" cy="50" r="4" fill="${subCloud4}"/>
-            <text x="180" y="108" text-anchor="middle" fill="#111111" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">${p.name}</text>
+            <text x="180" y="108" text-anchor="middle" fill="#111111" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">${p.name}</text>
             <text x="180" y="132" text-anchor="middle" fill="#555555" font-family="monospace" font-size="9.5" letter-spacing="1.6">${p.domain.toUpperCase()}</text>
           </svg>`
         }
@@ -1445,7 +1577,8 @@
     }
 
     function makeDataTextureSvg(p) {
-      const [c1, c2, c3, c4] = p.clouds;
+      const [c1, c2, c3] = p.clouds;
+      const c4 = { hex: p.accent };
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" width="180" height="100">
         <rect width="180" height="100" rx="6" fill="${p.base}"/>
         <path d="M24 24L68 48L116 26L154 62L92 78L68 48" stroke="${c2.hex}" stroke-opacity="0.45" stroke-width="1"/>
@@ -1585,15 +1718,15 @@
     }
 
     // =========================================================================
-    // 8. COLOR TAB — 3-STAGE COLOR COUPLING FLOW
+    // 8. COLOR TAB: 3-STAGE COLOR COUPLING FLOW
     // =========================================================================
     function renderColorSystems() {
       document.getElementById('color-systems-container').innerHTML = Object.values(PRODUCTS).map(p => `
         <section class="rounded-3xl border border-ink-200 bg-paper-field p-5 sm:p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-ink-200 pb-3">
             <div>
-              <h3 class="editorial-h2 text-xl font-bold text-ink-950">${p.name} — ${p.domain}</h3>
-              <p class="text-xs text-ink-500">Base Color → Amorphous Pastel Gas Cloud Stops → Sampled Data-Point Textures</p>
+              <h3 class="editorial-h2 text-xl font-bold text-ink-950">${p.name}: ${p.domain}</h3>
+              <p class="text-xs text-ink-500">Base Color → 3 Pastel Gas Cloud Stops + Primary Accent → Sampled Data-Point Textures</p>
             </div>
             <button type="button" onclick="setActiveProduct('${p.id}')" class="rounded-xl border border-ink-200 bg-paper px-3 py-1.5 font-mono text-xs font-semibold hover:border-ink-950">Activate ${p.name}</button>
           </div>
@@ -1608,7 +1741,7 @@
               </div>
             </button>
 
-            <!-- Stage 2: 4 Pastel Gas Cloud Stops -->
+            <!-- Stage 2: 3 Pastel Gas Cloud Stops + Primary Accent -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               ${p.clouds.map(c => `
                 <button type="button" onclick="copyHex('${c.hex}')" class="text-left rounded-2xl border border-ink-200 bg-paper p-2.5 hover:border-ink-950 transition-all flex flex-col justify-between min-h-28">
@@ -1619,6 +1752,13 @@
                   </div>
                 </button>
               `).join('')}
+              <button type="button" onclick="copyHex('${p.accent}')" class="text-left rounded-2xl border border-ink-200 bg-paper p-2.5 hover:border-ink-950 transition-all flex flex-col justify-between">
+                <div class="h-12 rounded-xl border border-black/10" style="background:${p.accent};"></div>
+                <div class="pt-2">
+                  <span class="block text-xs font-bold text-ink-950">${p.accentName}</span>
+                  <span class="block font-mono text-[11px] text-ink-500">${p.accent} · accent</span>
+                </div>
+              </button>
             </div>
 
             <!-- Stage 3: Derived Data-Point Preview -->
@@ -1649,24 +1789,31 @@
       {
         brand: 'IAM Umbrella',
         base: '#111111',
-        text: 'Editorial tech hero on Obsidian Ink (#111111) featuring slow-drifting amorphous pastel gas clouds in Mist Lavender (#D8CCF5), Telemetry Sky (#B6D4F8), Vapor Rose (#F6CEE2), and Halo Mint (#C2F0E2). Overlay crisp data-point particle nodes and hairline telemetry links that sample their exact colors from the nearest gas cloud, paired with tight Space Grotesk white typography.'
+        text: 'Editorial tech hero on Obsidian Ink (#111111) featuring slow-drifting amorphous pastel gas clouds in Telemetry Steel (#9DB4D6), Signal Haze (#C9D8EC), and Mist Lavender (#E4D7F5). Overlay crisp data-point particle nodes and hairline telemetry links that sample their exact colors from the nearest gas cloud, paired with tight Plus Jakarta Sans white typography.'
       },
       {
         brand: 'IAM=HOME',
         base: '#2E211B',
-        text: 'Atmospheric residential DER & microgrid visual on Warm Terracotta Umber (#2E211B) illuminated by soft drifting gas clouds in Peach Mist (#FCD4BC), Soft Apricot (#FDE8B8), Sage Vapor (#C7E8D4), and Blush Rose (#F7CCE0). Fine architectural line-art of home battery storage and solar inverters overlaid with cloud-sampled pastel data nodes.'
+        text: 'Atmospheric residential DER & microgrid visual on Warm Terracotta Umber (#2E211B) illuminated by soft drifting gas clouds in Peach Mist (#F4B8A8), Sage Vapor (#B7D9B4), and Soft Apricot (#F2DFB6). Fine architectural line-art of home battery storage and solar inverters overlaid with cloud-sampled pastel data nodes.'
       },
       {
         brand: 'IAM=EV',
         base: '#0E2622',
-        text: 'High-precision EV charging network telemetry hero on Deep Volt Pine (#0E2622) with dreamy pastel nebulae in Electric Mint (#B4F4DC), Charge Sky (#B5DFFF), Soft Volt Lime (#E3F7B2), and Ozone Lilac (#D4CEFF). Crisp DCFC plaza schematic with floating OCPP telemetry points colored directly from the gas clouds.'
+        text: 'High-precision EV charging network telemetry hero on Deep Volt Pine (#0E2622) with dreamy pastel nebulae in Electric Mint (#8FE3C8), Charge Sky (#9AC7F0), and Volt Amber (#F5D08A). Crisp DCFC plaza schematic with floating OCPP telemetry points colored directly from the gas clouds.'
       },
       {
         brand: 'IAM=Fathom',
         base: '#0C1D30',
-        text: 'Maritime port terminal & crane orchestration visual on Abyssal Harbor Navy (#0C1D30) layered with amorphous pastel gas clouds in Seafoam Mist (#B3ECEA), Glacial Horizon (#B6D8FA), Periwinkle Fog (#C7C9F9), and Coral Dusk (#F7C5CE). Fine line-art of quay cranes, RTGs, and AGVs with cloud-tinted coordinate grids and data-point meshes.'
+        text: 'Maritime port terminal & crane orchestration visual on Abyssal Harbor Navy (#0C1D30) layered with amorphous pastel gas clouds in Harbor Sky (#8EC5E8), Coral Dusk (#F2B8A2), and Seafoam Mist (#8CD4C9). Fine line-art of quay cranes, RTGs, and AGVs with cloud-tinted coordinate grids and data-point meshes.'
       }
     ];
+
+    // Guide section 7: schematic plates stay pure monochrome; CSS blend modes and the orb add all color.
+    PROMPTS.push({
+      brand: 'Schematic plate (master template, any vertical)',
+      base: '#FFFFFF',
+      text: 'Clean black and white architectural schematic drawing of a [SUBJECT] in elevated three-quarter perspective, featuring [4 to 5 SPECIFIC PHYSICAL ASSETS]. Crisp technical fine-liner ink linework, subtle architectural cross-hatching, fine drafting construction lines and subtle geometric registration marks at the four corners, pure monochrome black ink on a clean white background, no color, no watercolor washes, no text.'
+    });
 
     function renderPrompts() {
       document.getElementById('prompts-container').innerHTML = PROMPTS.map((pr, i) => `
@@ -1697,6 +1844,11 @@
     const GLOSSARY = {
       'flipped data play': 'Instead of selling customer data, IAM helps operators prove equipment reliability so they can borrow capital more cheaply.',
       'CPOs': 'Charge Point Operators: companies that run networks of public EV chargers.',
+      'CPO': 'Charge Point Operator: a company that runs a network of public EV chargers.',
+      'EAM': 'Enterprise Asset Management: the system of record for equipment, work orders, and maintenance history.',
+      'BESS': 'Battery Energy Storage System: an on-site battery bank that buffers grid demand.',
+      'EVSE': 'Electric Vehicle Supply Equipment: the charger hardware itself.',
+      'MARSEC': 'Maritime Security level set by the US Coast Guard; Level 1 is the normal baseline.',
       'CPMS': 'Charge Point Management System: software that reports a charger is down, but does not orchestrate the repair.',
       'NEVI': 'US federal EV charging program requiring >97% charger uptime.',
       'OCPP': 'Open Charge Point Protocol: open language chargers use to report status across OEMs.',
