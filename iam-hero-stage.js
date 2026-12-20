@@ -1,4 +1,5 @@
-/* IAM hero stage: schematic-to-orb funnel (IAM-BRAND-DEVELOPER-GUIDE sections 3 to 6).
+/* IAM hero stage: schematic-to-orb funnel (IAM-BRAND-DEVELOPER-GUIDE v2, sections 3 to 7),
+   plus the Infrastructure and Field scene band (guide v2 section 4).
    A monochrome schematic plate shows the physical multi-vendor site. Telemetry arcs rise
    from asset hotspots into the Orchestration Orb (iam-orb.js, forked from the zgres memory
    orb), where every record sits in its asset-class sector and moves inward from Detect to
@@ -19,7 +20,7 @@
     ["ok", "Verified"],
   ];
 
-  /* Guide 4.2 sector mappings and 5.x hotspot coordinate maps (percent of the 1344x756 plate).
+  /* Guide v2 5.2 sector mappings and 6.x hotspot coordinate maps (percent of the 1344x756 plate).
      records: per sector, two Detect, two Triage & Dispatch, two Verify (locked) sample records. */
   const STAGES = {
     fathom: {
@@ -31,24 +32,24 @@
         { id: "rtg", label: "RTG Yard" },
         { id: "rail", label: "Intermodal Rail" },
         { id: "security", label: "Security (33 CFR 105)" },
-        { id: "spend", label: "Spend Ledger" },
+        { id: "spend", label: "Spend & Rules Ledger" },
       ],
       pins: [
         { id: "fathom-quay", x: 31, y: 36, sector: "quay", stage: 1, asset: "STS-04", reading: "Spreader twistlock fault (PLC/OCR)",
           gloss: "A ship-to-shore crane's container lock reported a fault. IAM logs it the moment the crane's controller or camera system flags it." },
-        { id: "fathom-rtg", x: 53, y: 52, sector: "rtg", stage: 2, asset: "RTG-12", reading: "Quote $6,707 flagged vs $320 historical fix",
-          gloss: "A repair quote came in at about twenty times what this fix has cost before. IAM flags it before anyone approves the spend." },
+        { id: "fathom-rtg", x: 53, y: 52, sector: "rtg", stage: 2, asset: "RTG-12", reading: "Quote variance >25% flagged vs historical actuals",
+          gloss: "A repair quote came in more than 25% above what this fix has actually cost before. IAM flags it against the configured spend rules before anyone approves it." },
         { id: "fathom-rail", x: 78, y: 76, sector: "rail", stage: 3, asset: "Spur B", reading: "SMS dispatch sent around vessel window",
           gloss: "The repair crew gets a text with a work window that avoids the next vessel call, so the fix does not stall the berth." },
-        { id: "fathom-gate", x: 89, y: 83, sector: "security", stage: 4, asset: "Gate 2 Reader", reading: "After-photo + MARSEC L1 attested",
-          gloss: "The gate reader repair closes with an after-photo and a security-level sign-off, ready for a Coast Guard audit." },
+        { id: "fathom-gate", x: 89, y: 83, sector: "security", stage: 4, asset: "Gate 2 Reader", reading: "Test result + after-photo attested",
+          gloss: "The gate reader repair closes with the evidence this job type requires: a passing test result and an after-photo, sealed for a Coast Guard audit." },
       ],
       records: {
         quay: ["STS-02 hoist brake temperature high", "STS-06 boom limit switch tripped", "STS-01 trolley rope inspection opened", "STS-03 spare spreader swapped in", "STS-05 hoist brake pads replaced, photo logged", "STS-01 rope inspection signed off"],
         rtg: ["RTG-07 tyre pressure low", "RTG-15 gantry travel motor alarm", "RTG-03 genset quote benchmarked", "RTG-09 PO held for second quote", "RTG-07 tyre replaced, after-photo logged", "RTG-11 hydraulic hose repair verified"],
         rail: ["Spur A switch heater offline", "RMG-2 trolley wheel wear flagged", "Railcar 44 brake test scheduled", "Spur B track crew dispatched", "Spur A heater restored, signed off", "RMG-2 wheel set replaced, verified"],
         security: ["Camera 14 feed dropped", "Fence line sensor tamper alert", "Perimeter walk route assigned", "Gate 1 reader vendor dispatched", "Fence line walk attested, MARSEC 1", "Camera 14 restored, audit record sealed"],
-        spend: ["Invoice 5531 above benchmark", "Uncategorized spend flagged", "PO 2219 approved under benchmark", "WO 881 cost routed for approval", "WO 874 cost posted to ledger", "Q4 budget vs actual reconciled"],
+        spend: ["Invoice 5531 above benchmark", "Yard spend nearing $130,000/mo limit", "Escalation gate: PO 2219 to port engineer", "WO 881 routed under operator authority", "Spend limit change signed, history kept", "Q4 budget vs actual reconciled"],
       },
     },
     ev: {
@@ -82,34 +83,112 @@
     },
     home: {
       plate: "assets/schematics/iam-home-microgrid.png",
-      alt: "Monochrome schematic of a two-storey home microgrid: rooftop solar arrays, a garage EV charger, wall-mounted home batteries, a smart meter, and a heat pump condenser.",
-      title: "From a dimming array to a lender-ready health record.",
+      alt: "Monochrome schematic of an electrified two-storey home: rooftop solar arrays, a garage EV charger, wall-mounted home batteries, the electrical panel, and a heat pump condenser.",
+      title: "The home remembers: every system, member, and vendor in one record.",
       sectors: [
+        { id: "core", label: "Property Core" },
         { id: "solar", label: "Rooftop Solar" },
         { id: "evse", label: "Garage EVSE" },
         { id: "batt", label: "Home Battery" },
-        { id: "hvac", label: "Heat Pump HVAC" },
-        { id: "meter", label: "Smart Meter" },
+        { id: "household", label: "Household & Vendors" },
       ],
       pins: [
-        { id: "home-solar", x: 57, y: 24, sector: "solar", stage: 1, asset: "Array 1", reading: "String inverter efficiency drop (-14%)",
-          gloss: "One rooftop array is producing 14% less than expected, a sign the string inverter needs attention." },
-        { id: "home-evse", x: 25, y: 63, sector: "evse", stage: 2, asset: "Wallbox", reading: "Off-peak tariff window shifted to 01:00",
-          gloss: "The garage charger's schedule moves to the 01:00 off-peak window to keep the bill down while the system is serviced." },
-        { id: "home-batt", x: 59, y: 72, sector: "batt", stage: 3, asset: "Dual Pack", reading: "92% SoC · Firmware sync scheduled",
-          gloss: "The home battery sits at 92% charge; a firmware update is booked for a time it will not interrupt backup power." },
-        { id: "home-hvac", x: 75, y: 70, sector: "hvac", stage: 4, asset: "Condenser", reading: "Filter & coil check logged w/ photo",
-          gloss: "The heat pump's filter and coil check is logged with a photo, so the warranty and the lender both see proof of upkeep." },
+        { id: "home-solar", x: 57, y: 24, sector: "solar", stage: 1, asset: "Array 1", reading: "String inverter drop logged to Home memory",
+          gloss: "One rooftop array's inverter output dropped. The reading is stored against the home itself, not one person's account, so it outlives any login or owner." },
+        { id: "home-evse", x: 25, y: 63, sector: "evse", stage: 2, asset: "Wallbox", reading: "Off-peak schedule assigned to member",
+          gloss: "The off-peak charging schedule is assigned to the household member who drives the EV, so the right person is notified when it changes." },
+        { id: "home-batt", x: 59, y: 72, sector: "batt", stage: 3, asset: "Dual Pack", reading: "Technician window confirmed via chat",
+          gloss: "The installer's visit window is agreed in the household conversation, so whoever is home knows when the technician arrives and what they will touch." },
+        { id: "home-hvac", x: 75, y: 70, sector: "core", stage: 4, asset: "Heat Pump", reading: "Filter & coil service logged w/ photo",
+          gloss: "The heat pump service is logged with a photo in the home's permanent record, so the warranty, the next owner, and a lender all see proof of upkeep." },
       ],
       records: {
-        solar: ["Array 2 shading loss detected", "Optimizer 14 offline", "Panel cleaning suggested", "Installer warranty claim drafted", "Optimizer 14 replaced, verified", "Annual production report sealed"],
+        solar: ["Array 2 shading loss detected", "Optimizer 14 offline", "Panel cleaning suggested", "Installer warranty claim drafted", "Optimizer 14 replaced, verified", "Annual production record sealed"],
         evse: ["Charger handshake retry loop", "Circuit load near limit", "Charging moved to off-peak", "Load-sharing rule applied", "Charger firmware updated, verified", "Monthly charging cost logged"],
         batt: ["Backup reserve below target", "Cell balancing drift", "Reserve raised before storm", "Installer remote check booked", "Balancing complete, verified", "Warranty health record sealed"],
-        hvac: ["Condenser coil delta-T high", "Refrigerant pressure low", "Filter reminder sent", "HVAC technician visit booked", "Refrigerant recharge verified", "Seasonal tune-up logged with photo"],
-        meter: ["Import spike at 18:00", "Meter data gap 02:00 to 03:00", "Tariff plan comparison run", "Utility data request sent", "Net-metering credit verified", "Monthly energy statement sealed"],
+        core: ["Water heater anode due", "Panel breaker 14 tripped twice", "Electrician quote compared to history", "Smart hub firmware window set", "Water heater service logged with photo", "Panel schedule updated, history kept"],
+        household: ["Message: heat pump making noise", "Vendor ETA changed by text", "Task assigned to member: let tech in", "Installer confirmed in household chat", "Visit closed with photos and invoice", "Member roles reviewed, change signed"],
       },
     },
   };
+
+  /* Guide v2 section 4: Infrastructure (macro / system boundary) and Field (ground-level proof)
+     plates, composited in a split band with a softer 20 to 30% cloud wash. */
+  const SCENES = {
+    fathom: [
+      {
+        slot: "Infrastructure",
+        plate: "assets/schematics/iam-fathom-infrastructure-split-authority.png",
+        alt: "Elevated plan view of a port divided by a drafting datum line: operator yard with shop, hustlers, and container stacks on one side; port authority quay wall, ship-to-shore cranes, substation, and perimeter on the other.",
+        title: "Split authority, one rulebook",
+        story: "A datum line splits the operator yard from port authority infrastructure. Each side runs on its own configurable spend limits and escalation gates, and every settings change keeps a traceable history.",
+        chips: ["$130,000/mo spend limit", "Escalation gates", "Settings history"],
+      },
+      {
+        slot: "Field",
+        plate: "assets/schematics/iam-fathom-field-spreader-gate.png",
+        alt: "Ground-level vignette: mechanics inspecting a spreader in a maintenance bay beside an automated security gate and card-reader test rig, where a technician verifies results on a tablet.",
+        title: "Proof at the bay and the gate",
+        story: "Mechanics inspect a spreader against OEM intervals, with a 50% early-failure basis for planning. At the security gate, a technician verifies the card-reader test rig on a tablet, capturing the evidence that job type requires.",
+        chips: ["OEM intervals", "50% early-failure basis", "Evidence by job type"],
+      },
+    ],
+    home: [
+      {
+        slot: "Infrastructure",
+        plate: "assets/schematics/iam-home-infrastructure-cutaway.png",
+        alt: "Architectural cutaway of a home revealing its shared mechanical and utility core (water heater, electrical panel, smart hub) alongside solar, EV charger, battery storage, and heat pump.",
+        title: "The home is the canonical identity",
+        story: "The cutaway exposes the property's shared mechanical core alongside its solar, charger, battery, and heat pump. The home holds durable, structured knowledge about all of it, not a single user's account.",
+        chips: ["Home as canonical identity", "Durable structured knowledge", "Shared mechanical core"],
+      },
+      {
+        slot: "Field",
+        plate: "assets/schematics/iam-home-field-household-ops.png",
+        alt: "Ground-level scene: one household member checks the exterior panel and heat pump on a phone while another meets a technician in the garage beside the EV charger and tool shed.",
+        title: "Coordination starts as a conversation",
+        story: "One member checks the panel and heat pump from a phone while another meets the technician in the garage. Notifications go directly to whoever holds the role, membership is explicit, and the thread is the work order.",
+        chips: ["Role-based notifications", "Explicit membership", "Conversation-first"],
+      },
+    ],
+  };
+
+  /** Render the scene band for a product into `host`; returns false when it has none. */
+  function renderScenes(host, p, themeName) {
+    const list = SCENES[p.id];
+    if (!host) return false;
+    host.replaceChildren();
+    if (!list) return false;
+    const light = (themeName || theme) === "light";
+    const c = p.clouds.map((x) => x.hex);
+    for (const sc of list) {
+      const card = el("article", "scene-card", { "data-theme": light ? "light" : "dark" });
+      card.style.setProperty("--scene-base", p.base);
+      card.style.setProperty("--wash-1", rgba(c[0], light ? 0.22 : 0.28));
+      card.style.setProperty("--wash-2", rgba(c[1], light ? 0.2 : 0.24));
+      card.style.setProperty("--wash-3", rgba(c[2], light ? 0.18 : 0.2));
+      const plateBox = el("div", "scene-plate-box");
+      const img = el("img", "schematic-plate scene-plate", { src: sc.plate, alt: sc.alt, loading: "lazy", decoding: "async", width: "1344", height: "756" });
+      const slot = el("span", "scene-slot");
+      slot.textContent = `${p.name} · ${sc.slot}`;
+      plateBox.append(img, slot);
+      const body = el("div", "scene-body");
+      const h = el("h3", "scene-title");
+      h.textContent = sc.title;
+      const story = el("p", "scene-story");
+      story.textContent = sc.story;
+      const chips = el("div", "scene-chips");
+      for (const t of sc.chips) {
+        const ch = el("span");
+        ch.textContent = t;
+        chips.append(ch);
+      }
+      body.append(h, story, chips);
+      card.append(plateBox, body);
+      host.append(card);
+    }
+    return true;
+  }
 
   /* ---------- color helpers ---------- */
   const hexToRgb = (hex) => {
@@ -621,10 +700,10 @@
     const gloss = el("p", "gloss-bar");
     gloss.textContent =
       stageNum === 4
-        ? "A verified record in the core ring: the work is closed and its proof is locked, so it can be cited in an audit or a lender review."
+        ? "A verified record in the core ring: before/after photos, test results, or a signed settings change, locked so it can be cited in an audit or a lender review."
         : stageNum === 1
-          ? "A raw reading on the exterior ring: detected but not yet checked against history, cost, or a work order."
-          : "A record in the connective ring: IAM is benchmarking it, gating the spend, or routing a technician.";
+          ? "A raw reading on the exterior ring: a fault code, sensor alert, NFC/QR tap, or household message, detected but not yet checked."
+          : "A record in the connective ring: IAM is checking it against spend gates and quote benchmarks, routing the work order, or notifying whoever is responsible.";
     left.append(asset, gloss);
     els.card.replaceChildren(left, stepsFor(stageNum, STATUS[stageNum - 1]));
   }
@@ -653,6 +732,8 @@
 
   window.IamHeroStage = {
     STAGES,
+    SCENES,
+    renderScenes,
     mount,
     render,
     setTheme,

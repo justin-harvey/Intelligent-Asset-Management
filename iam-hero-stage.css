@@ -363,3 +363,87 @@
   .arc-glow, .arc-flow, .arc-end { transition: none; }
   .stage-pin, .stage-choice { transition: none; }
 }
+
+/* Infrastructure & Field scene band (guide v2 section 4): same blend rules as the hero
+   plate, over a softer 20 to 30% pastel cloud wash. */
+.scene-band {
+  max-width: 1140px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .scene-band { grid-template-columns: 1fr; }
+}
+.scene-card {
+  overflow: hidden;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 60% 70% at 22% 30%, var(--wash-1), transparent 70%),
+    radial-gradient(ellipse 55% 65% at 80% 60%, var(--wash-2), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 50% 95%, var(--wash-3), transparent 70%),
+    var(--scene-base, #111111);
+  color: #FFFFFF;
+}
+.scene-card[data-theme="light"] {
+  background:
+    radial-gradient(ellipse 60% 70% at 22% 30%, var(--wash-1), transparent 70%),
+    radial-gradient(ellipse 55% 65% at 80% 60%, var(--wash-2), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 50% 95%, var(--wash-3), transparent 70%),
+    var(--paper-warm, #FAF7EF);
+  color: #111111;
+  box-shadow: inset 0 0 0 1px var(--border-subtle, #E5DACA);
+}
+.scene-plate-box { position: relative; }
+.scene-card[data-theme="dark"] .scene-plate {
+  filter: invert(1) contrast(1.08);
+  mix-blend-mode: screen;
+  opacity: 0.86;
+}
+.scene-card[data-theme="light"] .scene-plate {
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+}
+.scene-slot {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font: 600 10.5px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.88);
+}
+.scene-card[data-theme="light"] .scene-slot {
+  background: rgba(255, 253, 249, 0.88);
+  border-color: var(--border-subtle, #E5DACA);
+  color: #333333;
+}
+.scene-body { padding: 4px 20px 20px; display: grid; gap: 8px; }
+.scene-title {
+  font: 700 18px/1.25 'Plus Jakarta Sans', Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+.scene-story { font-size: 13.5px; line-height: 1.6; opacity: 0.82; }
+.scene-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+.scene-chips span {
+  padding: 5px 9px;
+  border-radius: 8px;
+  font: 600 11px/1.1 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.scene-card[data-theme="light"] .scene-chips span {
+  background: #FFFFFF;
+  border-color: var(--border-subtle, #E5DACA);
+  color: #333333;
+}

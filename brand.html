@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brand: IAM | Intelligent Asset Management</title>
-  <meta name="description" content="IAM umbrella brand reference portal for IAM=HOME, IAM=EV, and IAM=Fathom: amorphous pastel gas-cloud washes, cloud-sampled data-point textures, logos, colors, typography, surfaces, prompts, and production assets." />
+  <meta name="description" content="IAM umbrella brand reference portal for IAM=HOME, IAM=EV, and IAM=Fathom: connected-node brain mark, schematic hero stages with the Orchestration Orb, amorphous pastel gas-cloud washes, cloud-sampled data-point textures, logos, colors, typography, surfaces, prompts, and production assets." />
 
+  <link rel="icon" type="image/png" href="assets/logos/favicon-64.png" />
   <!-- Data room wiring: shared gate (particle-drift must load first) + shared nav.
        The shared nav is made non-sticky here so it scrolls away and this page's own
        sticky #site-header stays pinned without the two overlapping. -->
@@ -216,16 +217,9 @@
     <div class="mx-auto flex max-w-page items-center justify-between gap-3">
       <!-- IAM Umbrella Wordmark -->
       <a href="#top" onclick="switchTab('overview'); window.scrollTo({top:0, behavior:'smooth'}); return false;" aria-label="IAM Umbrella Home" class="shrink-0 flex items-center gap-2.5 rounded-xl p-1 -ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-950">
-        <svg id="header-brand-icon" width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-colors">
-          <rect id="header-icon-bg" x="2" y="2" width="60" height="60" rx="13" fill="#111111"/>
-          <circle id="header-cloud-glow" cx="32" cy="32" r="22" fill="#D8CCF5" fill-opacity="0.22"/>
-          <path d="M18 46L32 18L46 46" stroke="#B6D4F8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M18 46H46" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.6"/>
-          <circle cx="32" cy="18" r="4.2" fill="#FFFFFF"/>
-          <circle id="header-node-l" cx="18" cy="46" r="4.2" fill="#D8CCF5"/>
-          <circle id="header-node-r" cx="46" cy="46" r="4.2" fill="#C2F0E2"/>
-          <circle cx="32" cy="36" r="3" fill="#F6CEE2"/>
-        </svg>
+        <span id="header-brand-icon" class="shrink-0 grid place-items-center w-[34px] h-[34px] rounded-[9px] bg-ink-950 overflow-hidden" title="IAM primary mark (colorway 01, Primary Dark)">
+          <img src="assets/logos/iam-mark-brain-128.png" alt="" width="28" height="28" class="block w-[28px] h-[28px]" style="filter: invert(1) hue-rotate(180deg) brightness(1.5) contrast(1.35) drop-shadow(0 0 0.35px rgba(255,255,255,0.95));" />
+        </span>
         <div class="flex flex-col leading-none">
           <span class="font-display text-base font-bold tracking-tight text-ink-950 flex items-center gap-1">
             <span>IAM</span>
@@ -365,6 +359,15 @@
             <div id="stage-wrap" class="grid gap-3">
               <div id="hero-stage-root"></div>
               <p class="font-mono text-[11px] text-ink-500 max-w-[1140px] mx-auto w-full">Illustrative telemetry: sample records for brand and demo use, not live customer data. Click a pin, a dock tab, an orb dot, or a sector arc (zooms; Esc to return).</p>
+
+              <!-- Infrastructure & Field scenes (guide v2 section 4; IAM=Fathom and IAM=HOME) -->
+              <div id="scene-band-wrap" class="hidden grid gap-3 pt-6">
+                <div class="grid gap-1 max-w-[1140px] mx-auto w-full">
+                  <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Infrastructure &amp; field scenes</p>
+                  <p class="text-sm text-ink-500 max-w-3xl">Supporting plates for feature cards and split bands: the macro system boundary, then ground-level operational proof. Same blend rules as the hero plate, over a softer cloud wash.</p>
+                </div>
+                <div id="scene-band" class="scene-band"></div>
+              </div>
             </div>
           </section>
 
@@ -403,9 +406,57 @@
           <section id="overview-logos" class="grid gap-6 scroll-mt-24 border-t border-ink-200 pt-8">
             <div class="grid gap-1.5">
               <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">Protected source marks</p>
-              <h2 class="editorial-h2 text-2xl sm:text-3xl font-bold text-ink-950">Logos &amp; live client-side exporters</h2>
+              <h2 class="editorial-h2 text-2xl sm:text-3xl font-bold text-ink-950">Logo &amp; favicon system</h2>
               <p class="max-w-3xl text-sm text-ink-500">
-                All four lockups adapt dynamically to the active product (<strong id="logos-active-name" class="text-ink-950">IAM Umbrella</strong>). Export working SVG, PNG, and JPG files directly in the browser with automatic dark-base inversion.
+                The connected-node brain is the IAM primary mark: deep charcoal linework with Telemetry Steel (<code class="font-mono text-xs">#9DB4D6</code>) and soft mint (<code class="font-mono text-xs">#8FE3C8</code>) nodes above the geometric <code class="font-mono text-xs">IAM</code> wordmark, on a transparent ground for light paper or inversion on dark bases.
+              </p>
+            </div>
+
+            <!-- Primary mark (guide v2 2.1) -->
+            <div class="grid gap-4 lg:grid-cols-[1fr_1fr_1.15fr]">
+              <figure class="grid place-items-center rounded-2xl border border-ink-200 bg-paper-field p-6">
+                <img src="assets/logos/iam-logo-brain-512.png" alt="IAM primary mark: connected-node brain above the IAM wordmark" width="512" height="512" class="w-44 h-44" loading="lazy" />
+                <figcaption class="pt-2 font-mono text-[11px] text-ink-500">On light paper</figcaption>
+              </figure>
+              <figure id="primary-mark-dark" class="grid place-items-center rounded-2xl border border-black/20 p-6 transition-colors" style="background: var(--active-base);">
+                <img src="assets/logos/iam-logo-brain-512.png" alt="IAM primary mark inverted for a dark product base" width="512" height="512" class="w-44 h-44" style="filter: invert(1) hue-rotate(180deg);" loading="lazy" />
+                <figcaption class="pt-2 font-mono text-[11px] text-white/70">Inverted on <span id="primary-mark-base">#111111</span> (invert + hue-rotate keeps node hues)</figcaption>
+              </figure>
+              <div class="grid content-start gap-3 rounded-2xl border border-ink-200 bg-paper p-5">
+                <span class="text-sm font-bold text-ink-950">Primary mark</span>
+                <code class="font-mono text-xs text-ink-500">assets/logos/iam-logo-brain-primary.png · 1024x1024 RGBA</code>
+                <div class="flex flex-wrap gap-2">
+                  <a href="assets/logos/iam-logo-brain-primary.png" download class="inline-flex items-center gap-1 rounded-xl border border-ink-200 bg-paper px-3 py-1.5 text-xs font-semibold text-ink-950 hover:border-ink-950">PNG <span class="font-normal text-ink-500">1024 master</span></a>
+                  <a href="assets/logos/iam-logo-brain-512.png" download class="inline-flex items-center gap-1 rounded-xl border border-ink-200 bg-paper px-3 py-1.5 text-xs font-semibold text-ink-950 hover:border-ink-950">PNG <span class="font-normal text-ink-500">512 web</span></a>
+                  <a href="assets/logos/favicon-64.png" download class="inline-flex items-center gap-1 rounded-xl border border-ink-200 bg-paper px-3 py-1.5 text-xs font-semibold text-ink-950 hover:border-ink-950">Favicon <span class="font-normal text-ink-500">64px</span></a>
+                </div>
+                <p class="text-xs text-ink-500 leading-relaxed">Raster masters only: the package ships no vector (SVG) source for the brain mark yet, so the browser exporters below still build the interim geometric node lockups.</p>
+              </div>
+            </div>
+
+            <!-- 8-colorway app icon & favicon system -->
+            <div class="grid gap-4 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+              <a href="assets/logos/iam-logo-colorways-sheet.png" target="_blank" rel="noopener" class="block overflow-hidden rounded-2xl border border-ink-200 bg-paper-field hover:border-ink-950">
+                <img src="assets/logos/iam-logo-colorways-sheet.png" alt="IAM brand kit sheet: the brain mark on eight rounded-square colorway tiles" width="1344" height="756" class="block w-full h-auto" loading="lazy" />
+              </a>
+              <div class="grid gap-2 rounded-2xl border border-ink-200 bg-paper p-5">
+                <span class="text-sm font-bold text-ink-950">8-colorway app icon &amp; favicon tiles</span>
+                <ul class="grid gap-1.5 font-mono text-[11.5px] text-ink-700">
+                  <li><strong class="text-ink-950">01 Primary Dark</strong> · #111111 · IAM umbrella default</li>
+                  <li><strong class="text-ink-950">02 Light Mode</strong> · #FFFFFF · light UI &amp; documents</li>
+                  <li><strong class="text-ink-950">03 Cyan &amp; Teal</strong>, <strong class="text-ink-950">04 Indigo Blue</strong> · IAM=Fathom</li>
+                  <li><strong class="text-ink-950">06 Emerald Green</strong> · IAM=EV</li>
+                  <li><strong class="text-ink-950">07 Coral Terracotta</strong> · IAM=HOME</li>
+                  <li><strong class="text-ink-950">05 Violet Purple</strong>, <strong class="text-ink-950">08 Monochrome Slate</strong> · extended / internal tools</li>
+                </ul>
+                <a href="assets/logos/iam-logo-colorways-sheet.png" download class="mt-1 inline-flex w-fit items-center gap-1 rounded-xl border border-ink-200 bg-paper px-3 py-1.5 text-xs font-semibold text-ink-950 hover:border-ink-950">Download sheet <span class="font-normal text-ink-500">1344x756</span></a>
+              </div>
+            </div>
+
+            <div class="grid gap-1.5 border-t border-ink-200 pt-5">
+              <span class="text-sm font-bold text-ink-950">Interim geometric node lockups &amp; live exporters</span>
+              <p class="max-w-3xl text-sm text-ink-500">
+                Generated in the browser for the active product (<strong id="logos-active-name" class="text-ink-950">IAM Umbrella</strong>) until vector masters of the brain mark exist. Export SVG, PNG, and JPG with automatic dark-base inversion.
               </p>
             </div>
             <div id="logos-container" class="grid gap-6"></div>
@@ -671,40 +722,40 @@
           <div class="grid gap-6">
             <!-- EXAMPLE 1: IAM=EV -->
             <article class="relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-xl" style="background:#0E2622;">
-              <div class="nebula-a pointer-events-none absolute -top-16 -right-12 w-72 h-72 rounded-full blur-3xl opacity-35" style="background:#B4F4DC;"></div>
-              <div class="nebula-b pointer-events-none absolute -bottom-20 left-1/3 w-80 h-80 rounded-full blur-3xl opacity-30" style="background:#B5DFFF;"></div>
+              <div class="nebula-a pointer-events-none absolute -top-16 -right-12 w-72 h-72 rounded-full blur-3xl opacity-35" style="background:#8FE3C8;"></div>
+              <div class="nebula-b pointer-events-none absolute -bottom-20 left-1/3 w-80 h-80 rounded-full blur-3xl opacity-30" style="background:#9AC7F0;"></div>
               <div class="relative z-10 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
                 <div class="space-y-4">
                   <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 font-bold" style="color:#B4F4DC;">IAM=EV</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 font-bold" style="color:#8FE3C8;">IAM=EV</span>
                     <span class="text-white/70">DEEP VOLT PINE #0E2622</span>
-                    <span class="px-2 py-0.5 rounded bg-status-emerald/30 border border-status-emerald text-[#B4F4DC]">NEVI 97.9% COMPLIANT</span>
+                    <span class="px-2 py-0.5 rounded bg-status-emerald/30 border border-status-emerald text-[#8FE3C8]">NEVI 97.9% COMPLIANT</span>
                   </div>
                   <h3 class="editorial-h2 text-2xl sm:text-3xl font-bold">I-95 Corridor DCFC Plaza · OCPP Dispatch</h3>
                   <p class="text-sm text-white/80 leading-relaxed">
-                    CPMS flagged <code class="font-mono text-[#E3F7B2]">ConnectorLockFailure</code> on 350kW Bay 02. IAM=EV auto-dispatched a certified tech with OEM part #CL-88, closing the work order in 3.2 hrs.
+                    CPMS flagged <code class="font-mono text-[#F5D08A]">ConnectorLockFailure</code> on 350kW Bay 02. IAM=EV auto-dispatched a certified tech with OEM part #CL-88, closing the work order in 3.2 hrs.
                   </p>
                   <div class="grid grid-cols-3 gap-3 font-mono">
                     <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
                       <span class="text-[10px] text-white/65 block">MTTR</span>
-                      <strong class="text-lg" style="color:#B4F4DC;">3.2h</strong>
+                      <strong class="text-lg" style="color:#8FE3C8;">3.2h</strong>
                     </div>
                     <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
                       <span class="text-[10px] text-white/65 block">NEVI UPTIME</span>
-                      <strong class="text-lg" style="color:#B5DFFF;">97.9%</strong>
+                      <strong class="text-lg" style="color:#9AC7F0;">97.9%</strong>
                     </div>
                     <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
                       <span class="text-[10px] text-white/65 block">ACTIVE CPOs</span>
-                      <strong class="text-lg" style="color:#E3F7B2;">142</strong>
+                      <strong class="text-lg" style="color:#F5D08A;">142</strong>
                     </div>
                   </div>
                 </div>
                 <div class="rounded-2xl bg-black/25 backdrop-blur-md border border-white/15 p-5 space-y-3 font-mono text-xs">
-                  <div class="flex justify-between text-white/70"><span>ORCHESTRATION LOOP</span><span style="color:#D4CEFF;">OCPP 2.0.1</span></div>
+                  <div class="flex justify-between text-white/70"><span>ORCHESTRATION LOOP</span><span style="color:#9AC7F0;">OCPP 2.0.1</span></div>
                   <div class="space-y-2">
-                    <div class="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 border-l-2 border-[#B4F4DC]"><span>01 DETECT · Fault Ingested</span><span class="text-white/60">08:14</span></div>
-                    <div class="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 border-l-2 border-[#B5DFFF]"><span>02 DISPATCH · Van Routed</span><span class="text-white/60">08:19</span></div>
-                    <div class="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 border-l-2 border-[#E3F7B2]"><span>03 CLOSE · SLA Attested</span><span class="text-white/60">11:26</span></div>
+                    <div class="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 border-l-2 border-[#8FE3C8]"><span>01 DETECT · Fault Ingested</span><span class="text-white/60">08:14</span></div>
+                    <div class="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 border-l-2 border-[#9AC7F0]"><span>02 DISPATCH · Van Routed</span><span class="text-white/60">08:19</span></div>
+                    <div class="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 border-l-2 border-[#F5D08A]"><span>03 CLOSE · SLA Attested</span><span class="text-white/60">11:26</span></div>
                   </div>
                 </div>
               </div>
@@ -712,14 +763,14 @@
 
             <!-- EXAMPLE 2: IAM=Fathom -->
             <article class="relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-xl" style="background:#0C1D30;">
-              <div class="nebula-a pointer-events-none absolute -top-16 left-1/4 w-72 h-72 rounded-full blur-3xl opacity-35" style="background:#B3ECEA;"></div>
-              <div class="nebula-b pointer-events-none absolute -bottom-16 -right-10 w-80 h-80 rounded-full blur-3xl opacity-30" style="background:#C7C9F9;"></div>
+              <div class="nebula-a pointer-events-none absolute -top-16 left-1/4 w-72 h-72 rounded-full blur-3xl opacity-35" style="background:#8CD4C9;"></div>
+              <div class="nebula-b pointer-events-none absolute -bottom-16 -right-10 w-80 h-80 rounded-full blur-3xl opacity-30" style="background:#8EC5E8;"></div>
               <div class="relative z-10 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
                 <div class="space-y-4">
                   <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 font-bold" style="color:#B3ECEA;">IAM=Fathom</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 font-bold" style="color:#8CD4C9;">IAM=Fathom</span>
                     <span class="text-white/70">ABYSSAL HARBOR NAVY #0C1D30</span>
-                    <span class="px-2 py-0.5 rounded bg-white/10 border border-white/20 text-[#C7C9F9]">BERTH 04 READY</span>
+                    <span class="px-2 py-0.5 rounded bg-white/10 border border-white/20 text-[#8EC5E8]">BERTH 04 READY</span>
                   </div>
                   <h3 class="editorial-h2 text-2xl sm:text-3xl font-bold">Port Terminal Berth 04 · RTG &amp; AGV Fleet</h3>
                   <p class="text-sm text-white/80 leading-relaxed">
@@ -728,24 +779,24 @@
                   <div class="grid grid-cols-3 gap-3 font-mono">
                     <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
                       <span class="text-[10px] text-white/65 block">CRANE AVAIL</span>
-                      <strong class="text-lg" style="color:#B3ECEA;">99.1%</strong>
+                      <strong class="text-lg" style="color:#8CD4C9;">99.1%</strong>
                     </div>
                     <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
                       <span class="text-[10px] text-white/65 block">AGV FLEET</span>
-                      <strong class="text-lg" style="color:#B6D8FA;">44/44</strong>
+                      <strong class="text-lg" style="color:#8EC5E8;">44/44</strong>
                     </div>
                     <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
                       <span class="text-[10px] text-white/65 block">SMRP INDEX</span>
-                      <strong class="text-lg" style="color:#F7C5CE;">95.8</strong>
+                      <strong class="text-lg" style="color:#F2B8A2;">95.8</strong>
                     </div>
                   </div>
                 </div>
                 <div class="rounded-2xl bg-black/25 backdrop-blur-md border border-white/15 p-5 space-y-3 font-mono text-xs">
-                  <div class="flex justify-between text-white/70"><span>YARD TELEMETRY</span><span style="color:#B3ECEA;">LIVE</span></div>
+                  <div class="flex justify-between text-white/70"><span>YARD TELEMETRY</span><span style="color:#8CD4C9;">LIVE</span></div>
                   <div class="space-y-2">
-                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>QUAY-01 · Spreader Lock</span><span style="color:#B3ECEA;">NOMINAL</span></div>
-                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>RTG-09 · Hydraulic Temp</span><span style="color:#F7C5CE;">PM QUEUED</span></div>
-                    <div class="flex justify-between py-1.5"><span>AGV-22 · Battery Swap</span><span style="color:#B6D8FA;">88% SOC</span></div>
+                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>QUAY-01 · Spreader Lock</span><span style="color:#8CD4C9;">NOMINAL</span></div>
+                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>RTG-09 · Hydraulic Temp</span><span style="color:#F2B8A2;">PM QUEUED</span></div>
+                    <div class="flex justify-between py-1.5"><span>AGV-22 · Battery Swap</span><span style="color:#8EC5E8;">88% SOC</span></div>
                   </div>
                 </div>
               </div>
@@ -753,40 +804,40 @@
 
             <!-- EXAMPLE 3: IAM=HOME -->
             <article class="relative overflow-hidden rounded-3xl p-6 sm:p-8 text-white shadow-xl" style="background:#2E211B;">
-              <div class="nebula-a pointer-events-none absolute -top-16 -right-12 w-72 h-72 rounded-full blur-3xl opacity-35" style="background:#FCD4BC;"></div>
-              <div class="nebula-b pointer-events-none absolute -bottom-16 left-1/4 w-72 h-72 rounded-full blur-3xl opacity-30" style="background:#C7E8D4;"></div>
+              <div class="nebula-a pointer-events-none absolute -top-16 -right-12 w-72 h-72 rounded-full blur-3xl opacity-35" style="background:#F4B8A8;"></div>
+              <div class="nebula-b pointer-events-none absolute -bottom-16 left-1/4 w-72 h-72 rounded-full blur-3xl opacity-30" style="background:#B7D9B4;"></div>
               <div class="relative z-10 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-center">
                 <div class="space-y-4">
                   <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 font-bold" style="color:#FCD4BC;">IAM=HOME</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 font-bold" style="color:#F4B8A8;">IAM=HOME</span>
                     <span class="text-white/70">WARM TERRACOTTA UMBER #2E211B</span>
-                    <span class="px-2 py-0.5 rounded bg-white/10 border border-white/20 text-[#C7E8D4]">DER GRID SYNCED</span>
+                    <span class="px-2 py-0.5 rounded bg-white/10 border border-white/20 text-[#B7D9B4]">DER GRID SYNCED</span>
                   </div>
-                  <h3 class="editorial-h2 text-2xl sm:text-3xl font-bold">Residential DER &amp; Microgrid Portfolio</h3>
+                  <h3 class="editorial-h2 text-2xl sm:text-3xl font-bold">Household OS &amp; Residential DER</h3>
                   <p class="text-sm text-white/80 leading-relaxed">
-                    Unified lifecycle orchestration for distributed solar inverters, home battery storage, and heat pumps, automating warranty claims and proving portfolio health for lower-cost financing.
+                    One durable record per home for solar, battery storage, EV charging, and the mechanical core, shared by household members and vendors, so warranty claims and lender reviews come with proof.
                   </p>
                   <div class="grid grid-cols-3 gap-3 font-mono">
                     <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
                       <span class="text-[10px] text-white/65 block">STORAGE SOC</span>
-                      <strong class="text-lg" style="color:#C7E8D4;">92%</strong>
+                      <strong class="text-lg" style="color:#B7D9B4;">92%</strong>
                     </div>
                     <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
                       <span class="text-[10px] text-white/65 block">SOLAR YIELD</span>
-                      <strong class="text-lg" style="color:#FDE8B8;">8.4 kW</strong>
+                      <strong class="text-lg" style="color:#F2DFB6;">8.4 kW</strong>
                     </div>
                     <div class="rounded-xl bg-white/10 backdrop-blur-md border border-white/15 p-3">
                       <span class="text-[10px] text-white/65 block">HEALTH SCORE</span>
-                      <strong class="text-lg" style="color:#F7CCE0;">98.4</strong>
+                      <strong class="text-lg" style="color:#F4B8A8;">98.4</strong>
                     </div>
                   </div>
                 </div>
                 <div class="rounded-2xl bg-black/25 backdrop-blur-md border border-white/15 p-5 space-y-3 font-mono text-xs">
-                  <div class="flex justify-between text-white/70"><span>HOME ASSET MANIFEST</span><span style="color:#FCD4BC;">3 OEMs</span></div>
+                  <div class="flex justify-between text-white/70"><span>HOME ASSET MANIFEST</span><span style="color:#F4B8A8;">3 OEMs</span></div>
                   <div class="space-y-2">
-                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>Inverter · Enphase IQ8</span><span style="color:#C7E8D4;">ONLINE</span></div>
-                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>Battery · 13.5 kWh Pack</span><span style="color:#FDE8B8;">DISCHARGING</span></div>
-                    <div class="flex justify-between py-1.5"><span>HVAC · Cold-Climate HP</span><span style="color:#F7CCE0;">PM OCT 14</span></div>
+                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>Inverter · Enphase IQ8</span><span style="color:#B7D9B4;">ONLINE</span></div>
+                    <div class="flex justify-between py-1.5 border-b border-white/10"><span>Battery · 13.5 kWh Pack</span><span style="color:#F2DFB6;">DISCHARGING</span></div>
+                    <div class="flex justify-between py-1.5"><span>HVAC · Cold-Climate HP</span><span style="color:#F4B8A8;">PM OCT 14</span></div>
                   </div>
                 </div>
               </div>
@@ -853,7 +904,7 @@
           <select class="w-full rounded-xl border border-white/20 bg-black/40 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-white/50">
             <option>IAM=EV (CPOs &amp; DCFC Networks)</option>
             <option>IAM=Fathom (Ports, RTGs &amp; AGVs)</option>
-            <option>IAM=HOME (Residential DER &amp; Storage)</option>
+            <option>IAM=HOME (Household OS &amp; Residential DER)</option>
             <option>IAM Umbrella (Investor Data Room)</option>
           </select>
         </div>
@@ -897,7 +948,7 @@
         name: 'IAM=HOME',
         subLabel: '=HOME',
         operatorSuffix: 'HOME',
-        domain: 'Residential & DER Energy Assets',
+        domain: 'Household Operating System & Residential DER',
         base: '#2E211B',
         baseName: 'Warm Terracotta Umber',
         paper: '#FAF7EF',
@@ -908,10 +959,10 @@
           { name: 'Sage Vapor', hex: '#B7D9B4' },
           { name: 'Soft Apricot', hex: '#F2DFB6' }
         ],
-        eyebrow: 'IAM=HOME · RESIDENTIAL & DISTRIBUTED ENERGY RESOURCES (DER)',
+        eyebrow: 'IAM=HOME · HOUSEHOLD OPERATING SYSTEM & RESIDENTIAL DER',
         title: 'IAM=HOME visual world.',
-        thesis: 'Warm Terracotta Umber anchors residential solar, battery storage, and heat-pump orchestration. Peach Mist, Sage Vapor, and Soft Apricot gas clouds feed warm pastel data-point textures across homeowner and lender proof surfaces.',
-        badges: ['DER PORTFOLIO HEALTH', 'WARRANTY & PM AUTOMATION', 'LOWER COST OF CAPITAL']
+        thesis: 'Warm Terracotta Umber anchors the household operating system: the home itself holds durable knowledge of its solar, storage, EV charging, and mechanical core, shared by members and vendors. Peach Mist, Sage Vapor, and Soft Apricot gas clouds feed warm pastel data points across household, warranty, and lender proof surfaces.',
+        badges: ['HOME AS CANONICAL IDENTITY', 'MEMBERS & VENDORS, ONE THREAD', 'WARRANTY & LENDER PROOF']
       },
       ev: {
         id: 'ev',
@@ -1181,11 +1232,7 @@
       root.setProperty('--cloud-3', p.clouds[2].hex);
       root.setProperty('--cloud-4', p.accent);
 
-      // Update Header Icon & Badge
-      document.getElementById('header-icon-bg').setAttribute('fill', p.base);
-      document.getElementById('header-cloud-glow').setAttribute('fill', p.clouds[0].hex);
-      document.getElementById('header-node-l').setAttribute('fill', p.clouds[1].hex);
-      document.getElementById('header-node-r').setAttribute('fill', p.clouds[2].hex);
+      // Update Header Badge (the header icon is the fixed primary brain mark, guide v2 2.1)
       document.getElementById('header-subbrand-badge').textContent = p.subLabel;
 
       // Highlight active product buttons
@@ -1261,14 +1308,22 @@
         stageMounted = true;
       }
       title.textContent = IamHeroStage.STAGES[p.id].title;
+      renderSceneBand(p);
       IamHeroStage.setTheme(stageTheme);
       IamHeroStage.render(p);
       syncTourButton(IamHeroStage.isTouring());
       syncStageThemeButtons();
     }
+    function renderSceneBand(p) {
+      const has = IamHeroStage.renderScenes(document.getElementById('scene-band'), p, stageTheme);
+      document.getElementById('scene-band-wrap').classList.toggle('hidden', !has);
+    }
     function setStageTheme(t) {
       stageTheme = t;
-      if (window.IamHeroStage) IamHeroStage.setTheme(t);
+      if (window.IamHeroStage) {
+        IamHeroStage.setTheme(t);
+        renderSceneBand(PRODUCTS[activeProductId]);
+      }
       syncStageThemeButtons();
     }
     function syncStageThemeButtons() {
@@ -1526,6 +1581,7 @@
     function renderLogos() {
       const p = PRODUCTS[activeProductId];
       document.getElementById('logos-active-name').textContent = p.name;
+      document.getElementById('primary-mark-base').textContent = p.base;
       currentLogos = buildLogoList(p);
       const btnCls = 'inline-flex items-center gap-1 rounded-xl border border-ink-200 bg-paper px-3 py-1.5 text-xs font-semibold text-ink-950 hover:border-ink-950 hover:-translate-y-px transition-all';
 
@@ -1650,8 +1706,8 @@
         assets: [
           ['NEVI >97%', 'COMPLIANT', '#2E8B57'],
           ['MTTR', 'VERIFIED', '#111111'],
-          ['FATHOM', 'BERTH READY', '#1B4F7A'],
-          ['DER GRID', 'SYNCED', '#B85D3B'],
+          ['FATHOM', 'BERTH READY', '#D96B43'],
+          ['DER GRID', 'SYNCED', '#C86D51'],
           ['SMRP', 'AUDITED', '#2E8B57']
         ].map(([a, b, c]) => ({ name: `${a} ${b}`, filename: `stamp-${a}-${b}`.toLowerCase().replace(/[^a-z0-9]+/g, '-'), svg: makeStampSvg(a, b, c) }))
       }

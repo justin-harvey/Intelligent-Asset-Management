@@ -41,13 +41,18 @@ Live assets:
 - **Styling:** one shared `style.css` (editorial black-on-white). The executive brief keeps
   its own inline styles and does not load `style.css` (by design).
 - **Brand portal (`brand.html`):** Tailwind CDN page, not `style.css`. Follows the IAM brand
-  developer guide (2026-12-19 handoff package): guide token matrix (3 cloud stops + primary
+  developer guide (2026-12-19 handoff package, now v2): guide token matrix (3 cloud stops + primary
   accent per product), Plus Jakarta Sans / Lora / JetBrains Mono with tabular-nums. The shared
   nav is made non-sticky on this page so the portal's own sticky header wins.
   The hero stage lives in `iam-hero-stage.js` + `.css` and draws with `iam-orb.js`, a fork of
   the zgres memory orb (`packages/control-center/public/orb.js`). Pins, sector mappings, and
   sample records are the `STAGES` object at the top of `iam-hero-stage.js`; pin x/y are
   percentages of the 1344x756 plate. All stage telemetry is labeled illustrative.
+  v2 adds `SCENES` (Infrastructure + Field plates for Fathom and HOME, rendered as a split
+  band under the stage; EV has none), the HOME "Household Operating System" reframe and
+  sectors, and the brain primary mark (header icon on the 01 Primary Dark tile, favicon,
+  logo-system block). The generated SVG lockups still use the interim triangle mark because
+  the package has no vector master of the brain.
   Gotcha: `.stage-plate-wrap` must not get a z-index, or the plate's blend mode stops reaching
   the aura canvas and the stage shows a hard edge.
 - **Voice rule:** no em dashes anywhere. Use commas/semicolons, colons for label:value, and
@@ -85,7 +90,10 @@ Honest-labeling discipline already in place: pricing, ROI, and financials are ma
 4. **Case-study slot** — an empty template to drop the first design-partner result into once M6
    produces a before/after.
 5. **Brand hero stage follow-ups** (from the 2026-12-19 brand handoff package):
-   - Convert `assets/schematics/*.png` to lossless WebP (guide tip; no converter was installed).
+   - Every supplied plate and the colorway sheet are JPEG data under `.png` names (checked with
+     `file`), which the guide says to avoid. Ask for true lossless PNG/WebP exports and swap
+     them in (rename the files when replacing: `/assets/*` is cached as immutable).
+   - Ask for an SVG master of the brain mark, then rebuild the generated lockups around it.
    - Reuse `IamHeroStage` on real per-product landing pages (mount + render with a product object).
    - Guide 6.3 optional: mount `particle-drift.js` behind the stage (restAlpha <= 0.38, speed <= 35).
    - The guide's `tips.js` was not added to `brand.html`: the portal has its own jargon glossary
