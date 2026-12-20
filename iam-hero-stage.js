@@ -1,5 +1,5 @@
 /* IAM hero stage: schematic-to-orb funnel (IAM-BRAND-DEVELOPER-GUIDE v2, sections 3 to 7),
-   plus the Infrastructure and Field scene band (guide v2 section 4).
+   plus the Infrastructure and Field scene band (guide v4 section 4: all three products).
    A monochrome schematic plate shows the physical multi-vendor site. Telemetry arcs rise
    from asset hotspots into the Orchestration Orb (iam-orb.js, forked from the zgres memory
    orb), where every record sits in its asset-class sector and moves inward from Detect to
@@ -20,7 +20,7 @@
     ["ok", "Verified"],
   ];
 
-  /* Guide v2 5.2 sector mappings and 6.x hotspot coordinate maps (percent of the 1344x756 plate).
+  /* Guide v4 5.2 sector mappings and 5.3 hotspot coordinate maps (percent of the 1344x756 plate).
      records: per sector, two Detect, two Triage & Dispatch, two Verify (locked) sample records. */
   const STAGES = {
     fathom: {
@@ -35,12 +35,12 @@
         { id: "spend", label: "Spend & Rules Ledger" },
       ],
       pins: [
-        { id: "fathom-quay", x: 31, y: 36, sector: "quay", stage: 1, asset: "STS-04", reading: "Spreader twistlock fault (PLC/OCR)",
-          gloss: "A ship-to-shore crane's container lock reported a fault. IAM logs it the moment the crane's controller or camera system flags it." },
-        { id: "fathom-rtg", x: 53, y: 52, sector: "rtg", stage: 2, asset: "RTG-12", reading: "Quote variance >25% flagged vs historical actuals",
+        { id: "fathom-quay", x: 31, y: 36, sector: "quay", stage: 1, asset: "STS-04", reading: "Spreader twistlock fault (50% OEM interval flag)",
+          gloss: "A ship-to-shore crane's container lock reported a fault. IAM checks it against the OEM service interval, flagging spreaders past the halfway point where early failures cluster." },
+        { id: "fathom-rtg", x: 53, y: 52, sector: "rtg", stage: 2, asset: "RTG-12", reading: "Quote variance >25% vs historical actuals",
           gloss: "A repair quote came in more than 25% above what this fix has actually cost before. IAM flags it against the configured spend rules before anyone approves it." },
-        { id: "fathom-rail", x: 78, y: 76, sector: "rail", stage: 3, asset: "Spur B", reading: "SMS dispatch sent around vessel window",
-          gloss: "The repair crew gets a text with a work window that avoids the next vessel call, so the fix does not stall the berth." },
+        { id: "fathom-rail", x: 78, y: 76, sector: "rail", stage: 3, asset: "Spur B", reading: "Escalation check against $130k/mo spend cap",
+          gloss: "Before the crew is dispatched, the job is checked against the $130k monthly spend cap. If it would cross the cap, it escalates for approval instead of stalling at the berth." },
         { id: "fathom-gate", x: 89, y: 83, sector: "security", stage: 4, asset: "Gate 2 Reader", reading: "Test result + after-photo attested",
           gloss: "The gate reader repair closes with the evidence this job type requires: a passing test result and an after-photo, sealed for a Coast Guard audit." },
       ],
@@ -68,8 +68,8 @@
           gloss: "A fast charger's connector lock failed. The charger reported it in the open OCPP language, so IAM reads it whatever the brand." },
         { id: "ev-bess", x: 55, y: 24, sector: "bess", stage: 2, asset: "Pack B", reading: "NEVI 97% uptime SLA buffer: 4.2 hrs",
           gloss: "The site has 4.2 hours of slack before it falls below the 97% uptime floor that NEVI funding requires." },
-        { id: "ev-service", x: 65, y: 42, sector: "grid", stage: 3, asset: "Service Van #7", reading: "Auto-routed w/ breaker kit",
-          gloss: "The nearest service van is routed automatically, carrying the breaker kit this fault calls for." },
+        { id: "ev-service", x: 65, y: 42, sector: "grid", stage: 3, asset: "Service Van #7", reading: "Auto-routed w/ power module kit",
+          gloss: "The nearest service van is routed automatically, carrying the power module kit this fault calls for." },
         { id: "ev-xfmr", x: 80, y: 51, sector: "nevi", stage: 4, asset: "Substation Pad", reading: "Session restored, 98.6% verified",
           gloss: "Charging sessions are restored and uptime is verified at 98.6%, logged as compliance evidence." },
       ],
@@ -82,38 +82,38 @@
       },
     },
     home: {
-      plate: "assets/schematics/iam-home-microgrid.png",
-      alt: "Monochrome schematic of an electrified two-storey home: rooftop solar arrays, a garage EV charger, wall-mounted home batteries, the electrical panel, and a heat pump condenser.",
+      plate: "assets/schematics/iam-home-property-overview.png",
+      alt: "Monochrome schematic of a two-storey home: roof and exterior, a garage with EV charger, the utility core with panel and storage, and a heat pump condenser outside.",
       title: "The home remembers: every system, member, and vendor in one record.",
       sectors: [
-        { id: "core", label: "Property Core" },
-        { id: "solar", label: "Rooftop Solar" },
-        { id: "evse", label: "Garage EVSE" },
-        { id: "batt", label: "Home Battery" },
-        { id: "household", label: "Household & Vendors" },
+        { id: "property", label: "Canonical Property" },
+        { id: "roles", label: "Household Roles" },
+        { id: "memory", label: "Durable Memory" },
+        { id: "vendors", label: "Maintenance & Vendors" },
+        { id: "channels", label: "Notifications & Channels" },
       ],
       pins: [
-        { id: "home-solar", x: 57, y: 24, sector: "solar", stage: 1, asset: "Array 1", reading: "String inverter drop logged to Home memory",
-          gloss: "One rooftop array's inverter output dropped. The reading is stored against the home itself, not one person's account, so it outlives any login or owner." },
-        { id: "home-evse", x: 25, y: 63, sector: "evse", stage: 2, asset: "Wallbox", reading: "Off-peak schedule assigned to member",
-          gloss: "The off-peak charging schedule is assigned to the household member who drives the EV, so the right person is notified when it changes." },
-        { id: "home-batt", x: 59, y: 72, sector: "batt", stage: 3, asset: "Dual Pack", reading: "Technician window confirmed via chat",
-          gloss: "The installer's visit window is agreed in the household conversation, so whoever is home knows when the technician arrives and what they will touch." },
-        { id: "home-hvac", x: 75, y: 70, sector: "core", stage: 4, asset: "Heat Pump", reading: "Filter & coil service logged w/ photo",
-          gloss: "The heat pump service is logged with a photo in the home's permanent record, so the warranty, the next owner, and a lender all see proof of upkeep." },
+        { id: "home-core", x: 57, y: 24, sector: "property", stage: 1, asset: "Roof & Exterior", reading: "Seasonal check logged to Home identity",
+          gloss: "The seasonal roof and exterior check is stored against the home itself, not one person's account, so it outlives any login, phone, or owner." },
+        { id: "home-garage", x: 25, y: 63, sector: "roles", stage: 2, asset: "Garage & Charger", reading: "Assigned directly to responsible member",
+          gloss: "The garage and charger task goes straight to the household member who holds that responsibility, not to everyone in the chat." },
+        { id: "home-memory", x: 59, y: 72, sector: "memory", stage: 3, asset: "Utility Core", reading: "Model numbers & warranty recalled from memory",
+          gloss: "When a technician is booked, the home already knows the equipment's model numbers and warranty terms, so nobody digs through a drawer." },
+        { id: "home-vendor", x: 75, y: 70, sector: "vendors", stage: 4, asset: "HVAC Service", reading: "Technician visit confirmed & logged in chat",
+          gloss: "The heat pump visit is confirmed in the household conversation and logged to the home's permanent record, with photos and the invoice." },
       ],
       records: {
-        solar: ["Array 2 shading loss detected", "Optimizer 14 offline", "Panel cleaning suggested", "Installer warranty claim drafted", "Optimizer 14 replaced, verified", "Annual production record sealed"],
-        evse: ["Charger handshake retry loop", "Circuit load near limit", "Charging moved to off-peak", "Load-sharing rule applied", "Charger firmware updated, verified", "Monthly charging cost logged"],
-        batt: ["Backup reserve below target", "Cell balancing drift", "Reserve raised before storm", "Installer remote check booked", "Balancing complete, verified", "Warranty health record sealed"],
-        core: ["Water heater anode due", "Panel breaker 14 tripped twice", "Electrician quote compared to history", "Smart hub firmware window set", "Water heater service logged with photo", "Panel schedule updated, history kept"],
-        household: ["Message: heat pump making noise", "Vendor ETA changed by text", "Task assigned to member: let tech in", "Installer confirmed in household chat", "Visit closed with photos and invoice", "Member roles reviewed, change signed"],
+        property: ["Roof flashing wear spotted", "Gutter overflow after storm", "Exterior check scheduled for fall", "Roofer quote compared to history", "Seasonal check logged with photos", "Property facts updated, history kept"],
+        roles: ["Charger schedule conflict", "Unassigned task: let tech in", "Task routed to responsible member", "Backup contact set for travel week", "Member confirmed the handoff", "Role change signed by owner"],
+        memory: ["Water heater age near end of life", "Panel breaker 14 tripped twice", "Model numbers recalled for the quote", "Warranty terms matched to the fault", "Service record linked to the unit", "Manual and receipts sealed to the home"],
+        vendors: ["Message: heat pump making noise", "Vendor ETA changed by text", "Quote checked against last visit", "Visit window confirmed in chat", "Visit closed with photos and invoice", "Vendor history sealed to the home"],
+        channels: ["Text from an unknown number", "Voice note: smoke alarm chirping", "Routed to the member who owns it", "Non-member blocked from approving work", "Membership verified before the change", "Notification trail kept on record"],
       },
     },
   };
 
-  /* Guide v2 section 4: Infrastructure (macro / system boundary) and Field (ground-level proof)
-     plates, composited in a split band with a softer 20 to 30% cloud wash. */
+  /* Guide v4 section 4: Infrastructure (macro / system boundary) and Field (ground-level proof)
+     plates for every product, composited in a split band with a softer 20 to 30% cloud wash. */
   const SCENES = {
     fathom: [
       {
@@ -133,22 +133,40 @@
         chips: ["OEM intervals", "50% early-failure basis", "Evidence by job type"],
       },
     ],
+    ev: [
+      {
+        slot: "Infrastructure",
+        plate: "assets/schematics/iam-ev-infrastructure-cutaway.png",
+        alt: "Cutaway of an EV charging site's power chain: a fenced utility transformer pad and switchgear, a modular battery storage container, and underground conduits feeding the DC fast chargers.",
+        title: "One record from transformer to dispenser",
+        story: "The cutaway follows power from the utility transformer pad through switchgear and a modular battery container to the dispensers, along underground conduit. Each piece has a different owner or vendor, and IAM holds them in one asset record.",
+        chips: ["Transformer & switchgear", "Modular BESS", "Underground DCFC conduit"],
+      },
+      {
+        slot: "Field",
+        plate: "assets/schematics/iam-ev-field-dcfc-service.png",
+        alt: "Ground-level scene under a solar canopy: a field technician with a diagnostic tablet works an open DC fast charger cabinet beside a mobile service van, while an EV charges at the next bay.",
+        title: "The fix, documented at the dispenser",
+        story: "A technician works an open dispenser cabinet with a diagnostic tablet while the next bay keeps charging. The van carries the parts the fault called for, and the repair closes with the evidence the uptime report needs.",
+        chips: ["Diagnostic tablet", "Mobile service van", "Bay stays live"],
+      },
+    ],
     home: [
       {
         slot: "Infrastructure",
         plate: "assets/schematics/iam-home-infrastructure-cutaway.png",
         alt: "Architectural cutaway of a home revealing its shared mechanical and utility core (water heater, electrical panel, smart hub) alongside solar, EV charger, battery storage, and heat pump.",
         title: "The home is the canonical identity",
-        story: "The cutaway exposes the property's shared mechanical core alongside its solar, charger, battery, and heat pump. The home holds durable, structured knowledge about all of it, not a single user's account.",
-        chips: ["Home as canonical identity", "Durable structured knowledge", "Shared mechanical core"],
+        story: "The cutaway exposes the property's shared core: water heater, panel, hub, and the systems around them. The home holds durable, structured memory about all of it, not a single user's account.",
+        chips: ["Home as canonical identity", "Durable structured memory", "Shared property core"],
       },
       {
         slot: "Field",
         plate: "assets/schematics/iam-home-field-household-ops.png",
         alt: "Ground-level scene: one household member checks the exterior panel and heat pump on a phone while another meets a technician in the garage beside the EV charger and tool shed.",
         title: "Coordination starts as a conversation",
-        story: "One member checks the panel and heat pump from a phone while another meets the technician in the garage. Notifications go directly to whoever holds the role, membership is explicit, and the thread is the work order.",
-        chips: ["Role-based notifications", "Explicit membership", "Conversation-first"],
+        story: "One member checks the panel and heat pump from a phone while another meets the technician in the garage. Notifications are routed to whoever holds the responsibility, membership is explicit, and the thread is the work order.",
+        chips: ["Responsibility-routed notifications", "Explicit membership", "Conversation-first"],
       },
     ],
   };

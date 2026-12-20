@@ -15,8 +15,8 @@ every page is plain HTML + one stylesheet. Deploy by pointing Netlify at the rep
 | `brand.html` | IAM brand reference portal (IAM=HOME / EV / Fathom: washes, textures, logos, color, type, prompts) |
 | `iam-hero-stage.js` / `.css` | Brand hero stage: schematic plate + gas-cloud aura + Orchestration Orb + hotspots + inspector dock (reusable on product pages) |
 | `iam-orb.js` | Orchestration Orb, forked from the zgres memory orb (fixed sectors, theming, hotspot highlight, Detect to Verify ingest) |
-| `assets/schematics/` | Monochrome plates, 1344x756: hero plates for IAM=Fathom, IAM=EV, IAM=HOME, plus Infrastructure and Field scenes for Fathom and HOME (supplied as JPEG data under `.png` names) |
-| `assets/logos/` | Brain primary mark (1024 RGBA master + 512 web + 128 icon + 64 favicon) and the 8-colorway sheet |
+| `assets/schematics/` | Monochrome plates, 1344x756: hero plates for IAM=Fathom, IAM=EV, IAM=HOME, plus Infrastructure and Field scenes for all three, 9 plates in total (supplied as JPEG data under `.png` names) |
+| `assets/logos/` | Brain primary mark (1024 RGBA master + 512 web + 64 PNG favicon), the colorway exploration sheet, and `svg/`: the production wordmark, stacked lockup, and per-product favicons (canonical hexes) |
 | `executive-brief.html` | The capstone one-read (entry strategy & acquisition thesis) |
 | `research/` | Evidence appendix — the five source working docs (M1–M6) |
 | `style.css` | Shared editorial stylesheet |

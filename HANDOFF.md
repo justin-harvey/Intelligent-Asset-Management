@@ -41,18 +41,21 @@ Live assets:
 - **Styling:** one shared `style.css` (editorial black-on-white). The executive brief keeps
   its own inline styles and does not load `style.css` (by design).
 - **Brand portal (`brand.html`):** Tailwind CDN page, not `style.css`. Follows the IAM brand
-  developer guide (2026-12-19 handoff package, now v2): guide token matrix (3 cloud stops + primary
-  accent per product), Plus Jakarta Sans / Lora / JetBrains Mono with tabular-nums. The shared
+  developer guide (handoff package v4, 2026-12-20): guide token matrix (3 cloud stops + primary
+  accent per product), Plus Jakarta Sans (wordmark 800 at -0.03em, `=` at 500) and JetBrains
+  Mono with tabular-nums; v4 removed the Lora serif. The shared
   nav is made non-sticky on this page so the portal's own sticky header wins.
   The hero stage lives in `iam-hero-stage.js` + `.css` and draws with `iam-orb.js`, a fork of
   the zgres memory orb (`packages/control-center/public/orb.js`). Pins, sector mappings, and
   sample records are the `STAGES` object at the top of `iam-hero-stage.js`; pin x/y are
   percentages of the 1344x756 plate. All stage telemetry is labeled illustrative.
-  v2 adds `SCENES` (Infrastructure + Field plates for Fathom and HOME, rendered as a split
-  band under the stage; EV has none), the HOME "Household Operating System" reframe and
-  sectors, and the brain primary mark (header icon on the 01 Primary Dark tile, favicon,
-  logo-system block). The generated SVG lockups still use the interim triangle mark because
-  the package has no vector master of the brain.
+  `SCENES` holds the Infrastructure + Field plates for all three products (v4 added EV's),
+  rendered as a split band under the stage. HOME is a "Household Operating System" (v4
+  sectors: Canonical Property, Household Roles, Durable Memory, Maintenance & Vendors,
+  Notifications & Channels). Logos come from `assets/logos/svg/` (v4 production vectors):
+  the header tile and tab favicon switch to the active product's favicon SVG, and the logo
+  section lists the lockups and favicons with SVG and PNG downloads. The interim generated
+  triangle lockups were removed. The asset bank lists all 9 plates.
   Gotcha: `.stage-plate-wrap` must not get a z-index, or the plate's blend mode stops reaching
   the aura canvas and the stage shows a hard edge.
 - **Voice rule:** no em dashes anywhere. Use commas/semicolons, colons for label:value, and
@@ -93,11 +96,18 @@ Honest-labeling discipline already in place: pricing, ROI, and financials are ma
    - Every supplied plate and the colorway sheet are JPEG data under `.png` names (checked with
      `file`), which the guide says to avoid. Ask for true lossless PNG/WebP exports and swap
      them in (rename the files when replacing: `/assets/*` is cached as immutable).
-   - Ask for an SVG master of the brain mark, then rebuild the generated lockups around it.
+   - The v4 wordmark and stacked-lockup SVGs set `IAM` as live `<text>` in Plus Jakarta Sans,
+     so PNG exports (and any machine without the font) fall back to a system sans. Ask for
+     versions with the text outlined to paths.
+   - v4 Milestone 3 leftovers: WebP conversion (only worth it from lossless sources), matching
+     the registration marks on the Fathom hero plate (an art request), and Open Graph tags
+     (skip while the data room is gated and noindex).
    - Reuse `IamHeroStage` on real per-product landing pages (mount + render with a product object).
    - Guide 6.3 optional: mount `particle-drift.js` behind the stage (restAlpha <= 0.38, speed <= 35).
    - The guide's `tips.js` was not added to `brand.html`: the portal has its own jargon glossary
-     (CPO, EAM, BESS, EVSE, MARSEC added), and loading both would double-wrap terms.
+     (v4 terms copied in: MARSEC, 33 CFR 105, TWIC, FSO, Home identity, canonical Home, explicit
+     membership), and loading both would double-wrap terms. The package's `optional-data-room/`
+     wrappers were not copied: this repo's `gate.js` / `nav.js` / `style.css` are the live ones.
 
 ---
 

@@ -364,7 +364,7 @@
   .stage-pin, .stage-choice { transition: none; }
 }
 
-/* Infrastructure & Field scene band (guide v2 section 4): same blend rules as the hero
+/* Infrastructure & Field scene band (guide v4 section 4): same blend rules as the hero
    plate, over a softer 20 to 30% pastel cloud wash. */
 .scene-band {
   max-width: 1140px;
