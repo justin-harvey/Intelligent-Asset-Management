@@ -57,9 +57,14 @@ Live assets:
   `SCENES` holds the Infrastructure + Field plates for all three products (v4 added EV's),
   rendered as a split band under the stage. HOME is a "Household Operating System" (v4
   sectors: Canonical Property, Household Roles, Durable Memory, Maintenance & Vendors,
-  Notifications & Channels). Logos come from `assets/logos/svg/` (v4 production vectors):
-  the header tile and tab favicon switch to the active product's favicon SVG, and the logo
-  section lists the lockups and favicons with SVG and PNG downloads. The interim generated
+  Notifications & Channels). Logos come from `assets/logos/svg/` (v5 production vectors, the
+  wireframe toroid that replaced the connected-node brain on 2026-12-20; the brain mark and
+  colorway sheet moved to `assets/logos/archive/`): the header tile and tab favicon switch to
+  the active product's favicon SVG, and the logo section lists the lockups and favicons with
+  SVG and PNG downloads, then the three toroid lifecycle card icons from
+  `assets/card-graphics/` (highlight recolored to the active accent in the preview).
+  Logo, favicon and nav/gate references carry `?v=5`: `/assets/*` is cached as immutable and
+  v5 re-saved those files at the same paths, so bump the query when they change again. The interim generated
   triangle lockups were removed. The asset bank lists all 9 plates.
   Gotcha: `.stage-plate-wrap` must not get a z-index, or the plate's blend mode stops reaching
   the aura canvas and the stage shows a hard edge.
@@ -101,10 +106,13 @@ Honest-labeling discipline already in place: pricing, ROI, and financials are ma
    - Every supplied plate and the colorway sheet are JPEG data under `.png` names (checked with
      `file`), which the guide says to avoid. Ask for true lossless PNG/WebP exports and swap
      them in (rename the files when replacing: `/assets/*` is cached as immutable).
-   - The v4 wordmark and stacked-lockup SVGs shipped `IAM` as live `<text>`; it is now outlined
+   - The v4 and v5 wordmark and stacked-lockup SVGs shipped `IAM` as live `<text>`; it is now outlined
      to paths here (Plus Jakarta Sans 800 static instance from the OFL variable font, shaped
      with HarfBuzz, -0.03em tracking, matched to the live-text render within a pixel). If the
      designer re-exports these files, outline the text again before replacing them.
+   - v5's `iam-card-triage-middle.svg` shipped with a raw `&` in its `aria-label`, which is
+     invalid XML and renders as a broken image; the copy here escapes it as `&amp;`. Tell the
+     designer so the next export is fixed at the source.
    - v4 Milestone 3 leftovers: WebP conversion (only worth it from lossless sources), matching
      the registration marks on the Fathom hero plate (an art request), and Open Graph tags
      (skip while the data room is gated and noindex).

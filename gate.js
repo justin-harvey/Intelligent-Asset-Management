@@ -33,7 +33,7 @@
       '<canvas id="dr-particles" style="position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0"></canvas>' +
       '<form id="dr-form" style="position:relative;z-index:1;width:320px;max-width:86vw;text-align:left">' +
       '<div style="display:flex;align-items:center;gap:10px;margin-bottom:22px">' +
-        '<img src="assets/logos/svg/iam-favicon-umbrella.svg" alt="" width="40" height="40" style="display:block"/>' +
+        '<img src="assets/logos/svg/iam-favicon-umbrella.svg?v=5" alt="" width="40" height="40" style="display:block"/>' +
         '<span style="font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1">IAM</span>' +
       '</div>' +
       '<div style="font-family:\'JetBrains Mono\',ui-monospace,SFMono-Regular,monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.14em;font-weight:500;color:#9DB4D6;margin-bottom:10px">Confidential · Data Room</div>' +

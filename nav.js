@@ -47,8 +47,8 @@
   }
   // Tab icon, unless the page sets its own (brand.html switches it per product).
   if (!document.querySelector('link[rel~="icon"]')) {
-    addLink({ rel: "icon", type: "image/svg+xml", href: "assets/logos/svg/iam-favicon-umbrella.svg" });
-    addLink({ rel: "icon", type: "image/png", sizes: "64x64", href: "assets/logos/favicon-64.png" });
+    addLink({ rel: "icon", type: "image/svg+xml", href: "assets/logos/svg/iam-favicon-umbrella.svg?v=5" });
+    addLink({ rel: "icon", type: "image/png", sizes: "64x64", href: "assets/logos/favicon-64.png?v=5" });
   }
 
   var CSS =
@@ -99,7 +99,7 @@
       var aria = cur ? ' aria-current="page"' : "";
       if (brand) {
         html += '<a href="' + file + '" class="' + cls + '"' + aria + ' aria-label="IAM data room home" title="' + esc(label) + ': data room home">' +
-          '<img src="assets/logos/svg/iam-favicon-umbrella.svg" alt="" width="26" height="26"/>' +
+          '<img src="assets/logos/svg/iam-favicon-umbrella.svg?v=5" alt="" width="26" height="26"/>' +
           '<span class="dr-word" aria-hidden="true">IAM</span><span class="dr-sub">Data Room</span></a>';
       } else {
         html += '<a href="' + file + '" class="' + cls + '"' + aria + '>' + esc(label) + '</a>';
